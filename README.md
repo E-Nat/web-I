@@ -1,101 +1,89 @@
-# nexora visionary — Creative Technology & Digital Design Studio
+# NEXORA VISIONARY — Minecraft Creeper Digital Experience
 
-A unique, premium, and immersive digital brand experience engineered with **Angular 22 (Standalone Components + Signals)**, **Three.js WebGL 3D**, and a dual-palette **Dark/Light Glassmorphism Design System**.
-
----
-
-## ✦ Brand Identity & Experience
-
-**nexora visionary** is an independent creative technology and digital experience studio. It operates at the vanguard where computational engineering, kinetic interaction, and real-time spatial computing converge into emotive digital storytelling.
-
-### Visual Foundations
-- **Green**: `#6BAF5D` — Core Brand Accent, Active Energy
-- **Brown**: `#B57A4E` — Earth Terrain, Secondary Structural Warmth
-- **Cream**: `#F5E6D3` — Neutral Highlight & Sensory Contrast
-- **Light Blue**: `#A7D8FF` — Atmospheric Glow & Daylight
-- **Off-White**: `#F9FAFB` — Light Surface & High-Contrast Light Mode
-- **Deep Charcoal**: `#101110` / `#1A1C19` — Dark Mode Background & Glass Surfaces
+A unique, premium, and iconic **Minecraft Creeper-inspired creative brand experience** built with **Angular 22 (Standalone Components + Signals)**, **Three.js WebGL 3D**, and an authentic **Dual-Contrast Minecraft Voxel Design System**.
 
 ---
 
-## 🌟 The Nexora Visionary Engine (Syntra-Inspired 3D Core)
+## 💥 Visual Identity & Creeper Aesthetics
 
-An isometric 3D layered architecture built directly in Angular with Three.js:
+**NEXORA VISIONARY** is a specialized creative technology laboratory drawing direct inspiration from the iconic Minecraft Creeper, plush merchandise, and vibrant gaming aesthetics.
 
-1. **Spatial & 3D WebGL** (`#6BAF5D` Green) — Procedural geometry synthesis, GLSL compute shaders, PBR materials, and WebGPU.
-2. **Kinetic Interaction & Motion** (`#A7D8FF` Blue) — Spring physics, magnetic gesture dynamics, and Web Audio acoustic feedback.
-3. **Distributed Reactive Architecture** (`#F5E6D3` Cream) — Angular Signals reactivity, streaming WebSocket telemetry, and resilient microservices.
-4. **Cloud & Global Edge Delivery** (`#B57A4E` Brown) — Multi-region edge compute, container orchestration, and zero-downtime routing.
-5. **Computational Design Systems** (`#F9FAFB` Off-White) — Semantic token governance, contrast compliance, and typography scale hierarchy.
+### Creeper Color Foundation
+- **Primary Green** (`#65B82E`) — Iconic Creeper skin voxel green
+- **Bright Lime** (`#8FE34B`) — Luminescent Creeper highlights & active energy
+- **Dark Forest Green** (`#183D19`) — Shadow voxels & border framing
+- **Deep Forest** (`#102610`) — Dark Mode background & atmospheric depth
+- **Creeper Black** (`#101510`) — Iconic stepped pixel mouth and eye voxels
+- **Light Lime** (`#C5F5A1`) — Soft tactile accents & hover glows
+- **Snow White** (`#F5F8F1`) — Clean whitespace & Daylight Meadow Mode
 
-**Interactive Features**:
-- **Exploded Architecture View**: Expands and separates layers along the Y-axis on hover, click, or HUD toggle.
-- **Orbital Rings**: Dual tilted rings with planetary satellites revolving around the core.
-- **Dynamic Particles & Floor Grid**: 140 volumetric floating particles with an animated isometric grid.
-- **Mouse Parallax**: Smooth lerp tracking cursor position with dynamic interactive spotlighting.
+---
+
+## 🟩 Interactive 3D Minecraft Creeper
+
+The hero centerpiece features an authentic 3D procedural Minecraft Creeper built in Three.js:
+
+- **Procedural Canvas Voxel Skin**: 8x8 mottled camouflage texture generator with the iconic black 2x2 eyes and stepped frowning mouth.
+- **Dynamic Gaze Tracking**: The Creeper's head smoothly tracks cursor coordinates across the screen (`lookAt`).
+- **Synchronized 4-Leg Gait**: Four independent corner legs walk with alternating pendulum physics.
+- **Volatile Swell Reaction ("Sssss...!")**: Clicking the Creeper or pressing the HUD button triggers a dramatic scale expansion, luminescent body flash, and emerald/lime particle dispersion.
+- **Orbiting Voxel Blocks**: Floating TNT block, Emerald block, Diamond block, and Grass block revolving around the Creeper.
+- **Voxel Floor Grid**: Minecraft block grid reflecting green atmospheric lighting.
 
 ---
 
 ## 🏛️ Website Experience Sections
 
-1. **Floating Glass Navigation (Only One Navbar)**:
-   - Nexora geometric glyph logo with live pulsing status indicator (`STUDIO // OPERATIONAL`).
-   - Active section tracking (`Home`, `Manifesto`, `Works`, `Disciplines`, `Trajectory`, `Insights`, `Commissions`).
-   - Dark/Light mode theme switch with `localStorage` memory and system preference support.
-   - Acoustic feedback toggle and mobile drawer menu.
+1. **Floating Minecraft HUD Navigation Bar**:
+   - Iconic Creeper face emblem with pulsing lime eyes.
+   - Links: `Spawn`, `Manifesto`, `Creations`, `Biome Labs`, `Chronicles`, `Field Notes`, `Transmit`.
+   - Minecraft inventory slot buttons for Biome Mode toggle (Deep Forest 🌲 vs. Daylight Meadow ☀️) and Audio FX.
+   - Responsive mobile drawer menu.
 
-2. **Hero Section**:
-   - Studio status telemetry badge.
-   - Headline: *"Inventing The Next Dimension."*
-   - Studio manifesto lead, dual CTAs (*Explore Selected Works*, *Commission a Vision*), and real-time metrics (*50M+ Interactions, 60 FPS Standard, 14 Accolades*).
-   - Embedded 3D Visionary Engine with layer deep-dive panel.
+2. **Hero Section ("The Creeper Core")**:
+   - Status badge: `CREEPER_ENGINE // CHARGED & NOMINAL`.
+   - Headline: *"BUILD. EXPLODE. INVENT THE NEXT DIGITAL REALM."*
+   - Interactive 3D Creeper character that watches your cursor.
+   - Minecraft stone/green beveled CTA buttons.
 
-3. **Studio Manifesto & Philosophy**:
-   - Editorial layout with the studio's founding principles: *Algorithmic Precision*, *Zero-Compromise 60 FPS*, and *Tactile Micro-interaction*.
-   - Architectural payload optimization highlights.
+3. **Creeper Manifesto ("Quiet Precision. Volatile Creative Impact.")**:
+   - Editorial card featuring the Creeper Mascot composition, philosophy quote, and studio principles (*01 // STEALTH PRECISION*, *02 // VOLATILE CREATIVITY*, *03 // UNCOMPROMISING PIXEL PERFECTION*).
 
-4. **Selected Works (Flagship Productions)**:
-   - Interactive case study showcases:
-     - **Windmill Haven Kinetic Systems** (Kinetic Architecture • WebGL Simulation)
-     - **Frostpeak Glacial Observatory** (Spatial 3D • Celestial Engine)
-     - **Sakura Grove Sanctuary** (Brand Experience • Water Caustics & Particle Physics)
-     - **Nether Forge Core System** (Reactive Systems • Streaming Telemetry)
-   - Filter tabs, performance metrics, client credits, and an inspection lightbox modal.
+4. **Flagship Creations (Selected Biome Worlds)**:
+   - Interactive biome cards:
+     - **Windmill Haven Kinetic Biome** (Plains Biome • Architecture)
+     - **Frostpeak Glacial Citadel** (Snowy Slopes • Celestial Engine)
+     - **Sakura Grove Blossom Pavilion** (Cherry Grove • Particle Simulation)
+     - **Nether Forge Molten Core** (Nether Wastes • Real-Time Telemetry)
+   - Filter tabs, block count estimates, live world launches, and an inspection lightbox modal.
 
-5. **Studio Disciplines (Technological Pillars)**:
-   - Matrix across Spatial & 3D, Interaction, Reactive Data, Cloud Systems, and Design Systems.
-   - Highlights production proficiencies and technical governance (no progress bars).
+5. **Biome Labs (Voxel Engineering & Crafting Tiers)**:
+   - Disciplines categorized by Minecraft tiers: *Emerald Tier* (3D & Shaders), *Redstone Tier* (Reactive Signals), *Diamond Tier* (Kinetic Motion), *Obsidian Tier* (Edge Cloud), and *Lapis Tier* (Pixel Design Systems).
 
-6. **Studio Trajectory & Milestones**:
-   - Interactive history timeline tracking the studio's evolution, enterprise deliverables, and international recognitions.
+6. **World Chronicles (Advancements & Milestones)**:
+   - Interactive advancement timeline tracking territorial deployments with Minecraft block icons (Emerald Block, Beacon, Redstone Wire, Crafting Table).
 
-7. **Research & Field Notes (Insights)**:
-   - Technical papers covering spatial WebGL architecture, kinetic micro-interaction design, and dual-contrast token governance.
+7. **Redstone Field Notes (Research & Papers)**:
+   - Technical papers covering the Creeper swell physics, dominant green contrast theory, and Redstone Signals architecture in Angular 22.
 
-8. **Commissions & Collaboration**:
-   - Studio consultation form for commercial spatial platforms and brand commissions.
+8. **Spawn Station (Commission Form)**:
+   - Interactive Minecraft transmission form to dispatch custom world briefs directly to the Creeper Spawn station.
 
 ---
 
 ## 🚀 Running the Application
 
-### Prerequisites
-- Node.js (v18+ or v20+)
-- npm
-
-### Local Development
-
 ```powershell
-# 1. Start Angular development server:
+# 1. Start development server:
 npm start
 
 # 2. Or instant preview server:
 npm run preview
 ```
-Navigate to **`http://localhost:4200/`** (or `http://localhost:4300/` for preview).
+Visit **`http://localhost:4200/`** (or `http://localhost:4300/` for preview).
 
-### Production Build
+### Building for Production
 ```powershell
 npm run build
 ```
-Optimized assets are compiled to `dist/blockfolio-app/browser/`.
+Optimized production output is compiled to `dist/blockfolio-app/browser/`.

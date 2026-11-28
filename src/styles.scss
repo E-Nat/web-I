@@ -1,108 +1,110 @@
 /* ==========================================================================
-   PREMIUM DEVELOPER PORTFOLIO - DESIGN TOKENS & SYSTEM
+   NEXORA VISIONARY — MINECRAFT CREEPER DESIGN SYSTEM & TOKENS
    ========================================================================== */
 
 :root,
 [data-theme='light'] {
-  /* Official Palette */
-  --palette-green: #6baf5d;
-  --palette-brown: #b57a4e;
-  --palette-cream: #f5e6d3;
-  --palette-light-blue: #a7d8ff;
-  --palette-off-white: #f9fafb;
+  /* Official Creeper Color Foundation */
+  --creeper-primary: #65b82e;
+  --creeper-bright: #8fe34b;
+  --creeper-dark: #183d19;
+  --creeper-deep: #102610;
+  --creeper-black: #101510;
+  --creeper-light: #c5f5a1;
+  --creeper-white: #f5f8f1;
+  --creeper-tnt: #e53e3e;
 
-  /* Light Theme Semantics */
-  --bg-primary: #f9fafb;
-  --bg-secondary: #f0f2f5;
+  /* Light Theme Semantics (Daylight Meadow Biome) */
+  --bg-primary: #f5f8f1;
+  --bg-secondary: #e9f2e3;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #ffffff;
-  --bg-surface-glass: rgba(255, 255, 255, 0.82);
-  --bg-glass-card: rgba(255, 255, 255, 0.7);
+  --bg-surface-elevated: #f0f7ea;
+  --bg-surface-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass-card: rgba(255, 255, 255, 0.82);
 
-  --text-primary: #171717;
-  --text-secondary: #666666;
-  --text-muted: #8c8c8c;
+  --text-primary: #101510;
+  --text-secondary: #2d452a;
+  --text-muted: #577353;
   --text-inverse: #ffffff;
 
-  --accent-primary: #6baf5d;
-  --accent-hover: #58994b;
-  --accent-glow: rgba(107, 175, 93, 0.22);
-  --accent-secondary: #b57a4e;
-  --accent-tertiary: #a7d8ff;
-  --accent-cream: #f5e6d3;
+  --accent-primary: #65b82e;
+  --accent-hover: #54a024;
+  --accent-glow: rgba(101, 184, 46, 0.35);
+  --accent-secondary: #183d19;
+  --accent-lime: #8fe34b;
 
-  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-subtle: rgba(24, 61, 25, 0.12);
+  --border-pixel: #183d19;
   --border-glass: rgba(255, 255, 255, 0.85);
-  --border-focus: rgba(107, 175, 93, 0.45);
+  --border-focus: #65b82e;
 
-  --nav-bg: rgba(255, 255, 255, 0.8);
-  --nav-border: rgba(0, 0, 0, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --nav-border: rgba(24, 61, 25, 0.15);
 
-  --grid-line: rgba(0, 0, 0, 0.035);
-  --hero-glow: radial-gradient(circle at 70% 30%, rgba(107, 175, 93, 0.12) 0%, transparent 60%);
+  --pixel-shadow: 4px 4px 0px rgba(16, 21, 16, 0.25);
+  --pixel-shadow-sm: 2px 2px 0px rgba(16, 21, 16, 0.2);
+  --pixel-shadow-lg: 6px 6px 0px rgba(16, 21, 16, 0.35);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.09), 0 0 1px rgba(0, 0, 0, 0.06);
-  --shadow-glass: 0 16px 40px -10px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --grid-line: rgba(101, 184, 46, 0.08);
 }
 
 [data-theme='dark'] {
-  /* Official Palette */
-  --palette-green: #6baf5d;
-  --palette-brown: #b57a4e;
-  --palette-cream: #f5e6d3;
-  --palette-light-blue: #a7d8ff;
-  --palette-off-white: #f9fafb;
+  /* Official Creeper Color Foundation */
+  --creeper-primary: #65b82e;
+  --creeper-bright: #8fe34b;
+  --creeper-dark: #183d19;
+  --creeper-deep: #102610;
+  --creeper-black: #101510;
+  --creeper-light: #c5f5a1;
+  --creeper-white: #f5f8f1;
+  --creeper-tnt: #e53e3e;
 
-  /* Dark Theme Semantics */
-  --bg-primary: #101110;
-  --bg-secondary: #161816;
-  --bg-surface: #1a1c19;
-  --bg-surface-elevated: #222521;
-  --bg-surface-glass: rgba(26, 28, 25, 0.82);
-  --bg-glass-card: rgba(26, 28, 25, 0.7);
+  /* Dark Theme Semantics (Deep Forest Biome) */
+  --bg-primary: #102610;
+  --bg-secondary: #0d1e0d;
+  --bg-surface: #132f13;
+  --bg-surface-elevated: #183d19;
+  --bg-surface-glass: rgba(19, 47, 19, 0.88);
+  --bg-glass-card: rgba(19, 47, 19, 0.82);
 
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
-  --text-muted: #6e726c;
-  --text-inverse: #101110;
+  --text-primary: #f5f8f1;
+  --text-secondary: #c5f5a1;
+  --text-muted: #8aa884;
+  --text-inverse: #101510;
 
-  --accent-primary: #6baf5d;
-  --accent-hover: #7fc871;
-  --accent-glow: rgba(107, 175, 93, 0.35);
-  --accent-secondary: #b57a4e;
-  --accent-tertiary: #a7d8ff;
-  --accent-cream: #f5e6d3;
+  --accent-primary: #65b82e;
+  --accent-hover: #8fe34b;
+  --accent-glow: rgba(143, 227, 75, 0.45);
+  --accent-secondary: #8fe34b;
+  --accent-lime: #8fe34b;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glass: rgba(255, 255, 255, 0.12);
-  --border-focus: rgba(107, 175, 93, 0.55);
+  --border-subtle: rgba(143, 227, 75, 0.16);
+  --border-pixel: #65b82e;
+  --border-glass: rgba(143, 227, 75, 0.25);
+  --border-focus: #8fe34b;
 
-  --nav-bg: rgba(16, 17, 16, 0.85);
-  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-bg: rgba(16, 38, 16, 0.92);
+  --nav-border: rgba(101, 184, 46, 0.25);
 
-  --grid-line: rgba(255, 255, 255, 0.035);
-  --hero-glow: radial-gradient(circle at 70% 30%, rgba(107, 175, 93, 0.18) 0%, transparent 65%);
+  --pixel-shadow: 4px 4px 0px rgba(0, 0, 0, 0.65);
+  --pixel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  --pixel-shadow-lg: 6px 6px 0px rgba(0, 0, 0, 0.85);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 10px 30px -6px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.75), 0 0 1px rgba(255, 255, 255, 0.1);
-  --shadow-glass: 0 16px 40px -10px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(143, 227, 75, 0.05);
 }
 
 :root {
   /* Fonts */
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-pixel: 'Pixelify Sans', 'Silkscreen', monospace;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-code: 'Silkscreen', monospace;
 
   /* Dimensions & Radius */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-full: 9999px;
   --max-width: 1240px;
 }
@@ -135,38 +137,45 @@ body {
   min-height: 100vh;
 }
 
-/* Background animated matrix / grid */
+/* Creeper Voxel Grid Backdrop */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+  background-image: 
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 32px 32px;
   pointer-events: none;
   z-index: -1;
-  mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.25) 100%);
 }
 
-/* Global scrollbar */
+/* Custom Creeper Green Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(107, 175, 93, 0.3);
-  border-radius: 4px;
+  background: var(--creeper-primary);
+  border: 2px solid var(--bg-primary);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: var(--creeper-bright);
 }
 
 /* Typography Utility Classes */
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: -0.01em;
+}
+
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .font-body {
@@ -175,66 +184,66 @@ body::before {
 
 .font-code {
   font-family: var(--font-code);
+  letter-spacing: 0.05em;
 }
 
-/* Glassmorphism Surface Utility */
-.glass-panel {
-  background: var(--bg-surface-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-glass);
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card {
+/* Minecraft Pixel Cards */
+.pixel-card {
   background: var(--bg-glass-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid var(--border-pixel);
+  box-shadow: var(--pixel-shadow);
+  border-radius: var(--radius-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    border-color: var(--border-focus);
-    box-shadow: var(--shadow-lg), 0 0 24px var(--accent-glow);
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: var(--pixel-shadow-lg), 0 0 20px var(--accent-glow);
+    border-color: var(--creeper-bright);
   }
 }
 
-/* Button System */
-.btn-primary {
-  background: var(--accent-primary);
+/* Minecraft Button System */
+.btn-minecraft {
+  font-family: var(--font-pixel);
+  background: var(--creeper-primary);
   color: #ffffff;
-  padding: 12px 26px;
-  border-radius: var(--radius-full);
-  font-size: 14.5px;
-  font-weight: 600;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border: none;
+  border: 2px solid #101510;
+  box-shadow: 
+    inset 2px 2px 0px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.35),
+    var(--pixel-shadow-sm);
   cursor: pointer;
-  box-shadow: 0 4px 18px var(--accent-glow);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
+  transition: all 0.15s ease;
+  user-select: none;
 
   &:hover {
-    background: var(--accent-hover);
-    box-shadow: 0 8px 26px var(--accent-glow);
+    background: var(--creeper-bright);
+    color: #101510;
     transform: translateY(-2px);
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.6),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+      var(--pixel-shadow);
   }
 
   &:active {
-    transform: translateY(0) scale(0.98);
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset -2px -2px 0px rgba(255, 255, 255, 0.4),
+      inset 2px 2px 0px rgba(0, 0, 0, 0.35);
   }
 
   .arrow-icon {
+    font-size: 16px;
     transition: transform 0.2s ease;
   }
   &:hover .arrow-icon {
@@ -242,91 +251,38 @@ body::before {
   }
 }
 
-.btn-secondary {
-  background: transparent;
+.btn-minecraft-dark {
+  @extend .btn-minecraft;
+  background: var(--bg-surface-elevated);
   color: var(--text-primary);
-  padding: 11px 24px;
-  border-radius: var(--radius-full);
-  font-size: 14.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--border-subtle);
-  cursor: pointer;
-  background-color: var(--bg-surface-glass);
-  backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
-  text-decoration: none;
+  border: 2px solid var(--border-pixel);
 
   &:hover {
-    background-color: var(--bg-surface-elevated);
-    border-color: var(--border-focus);
-    color: var(--accent-primary);
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0) scale(0.98);
+    background: var(--creeper-primary);
+    color: #ffffff;
+    border-color: #101510;
   }
 }
 
-.btn-icon-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+/* Pixel Badge */
+.creeper-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: var(--bg-surface-glass);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.25s ease;
-
-  &:hover {
-    color: var(--accent-primary);
-    border-color: var(--accent-primary);
-    background: var(--bg-surface-elevated);
-    transform: scale(1.06);
-  }
-}
-
-/* Badge & Tag */
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: var(--radius-full);
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(101, 184, 46, 0.15);
+  border: 1.5px solid var(--creeper-primary);
+  color: var(--creeper-bright);
+  font-family: var(--font-pixel);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(107, 175, 93, 0.12);
-  color: var(--accent-primary);
-  border: 1px solid rgba(107, 175, 93, 0.25);
+  box-shadow: var(--pixel-shadow-sm);
 
-  .dot-pulse {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--accent-primary);
-    box-shadow: 0 0 8px var(--accent-primary);
-    animation: pulseDot 2s infinite;
-  }
-}
-
-@keyframes pulseDot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.7);
+  .creeper-mini-face {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
   }
 }
 

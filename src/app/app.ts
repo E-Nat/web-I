@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PortfolioService, Project, TechSkill } from './services/portfolio.service';
+import { PortfolioService, Project, BiomeLabSkill } from './services/portfolio.service';
 import { SoundService } from './services/sound.service';
 import { DeveloperCoreComponent } from './components/developer-core/developer-core';
 
@@ -33,25 +33,25 @@ export class App implements OnInit {
   public isMobileMenuOpen = signal<boolean>(false);
   public isScrolled = signal<boolean>(false);
 
-  // Project filtering & modal
-  public selectedProjectCategory = signal<string>('All Works');
-  public projectCategories = ['All Works', 'Spatial 3D', 'Kinetic Architecture', 'Reactive Systems', 'Brand Experience'];
+  // Creations category filtering & modal
+  public selectedBiome = signal<string>('All Biomes');
+  public biomeCategories = ['All Biomes', 'Plains Biome', 'Snowy Slopes', 'Cherry Grove', 'Nether Wastes'];
   public activeModalProject = signal<Project | null>(null);
 
-  // Tech stack / studio disciplines category filtering
-  public selectedTechCategory = signal<string>('All Disciplines');
-  public techCategories = ['All Disciplines', 'Spatial & 3D', 'Interaction', 'Reactive Data', 'Cloud Systems', 'Design Systems'];
+  // Biome lab tier filtering
+  public selectedTier = signal<string>('All Tiers');
+  public skillTiers = ['All Tiers', 'Emerald Tier', 'Redstone Tier', 'Diamond Tier', 'Obsidian Tier', 'Lapis Tier'];
 
   // Toast notification
   public toastMessage = signal<string | null>(null);
   private toastTimer: any = null;
 
-  // Studio commission inquiry model
+  // Spawn station commission inquiry model
   public contactModel = {
-    brandName: '',
+    builderName: '',
     email: '',
-    scope: 'Spatial 3D Experience',
-    timeline: 'Q1 / Q2 2026',
+    biomeScope: 'Plains Biome (Kinetic Architecture)',
+    blockBudget: '15,000 - 50,000 Blocks',
     message: ''
   };
   public contactSending = signal<boolean>(false);
@@ -59,23 +59,23 @@ export class App implements OnInit {
 
   // Filtered projects computed
   public filteredProjects = computed(() => {
-    const cat = this.selectedProjectCategory();
+    const biome = this.selectedBiome();
     const list = this.portfolio.projects();
-    if (cat === 'All Works') return list;
-    return list.filter(p => p.category === cat);
+    if (biome === 'All Biomes') return list;
+    return list.filter(p => p.category === biome);
   });
 
-  // Filtered tech skills computed
-  public filteredTechSkills = computed(() => {
-    const cat = this.selectedTechCategory();
-    const list = this.portfolio.techSkills();
-    if (cat === 'All Disciplines') return list;
-    return list.filter(s => s.category === cat);
+  // Filtered biome skills computed
+  public filteredBiomeSkills = computed(() => {
+    const tier = this.selectedTier();
+    const list = this.portfolio.biomeSkills();
+    if (tier === 'All Tiers') return list;
+    return list.filter(s => s.category === tier);
   });
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      const savedTheme = localStorage.getItem('nexora_theme') as 'dark' | 'light' | null;
+      const savedTheme = localStorage.getItem('nexora_creeper_theme') as 'dark' | 'light' | null;
       if (savedTheme) {
         this.setTheme(savedTheme);
       } else {
@@ -85,19 +85,19 @@ export class App implements OnInit {
     }
   }
 
-  // Theme Toggle
+  // Theme Toggle (Dark Forest vs. Daylight Meadow)
   public toggleTheme(): void {
     this.sound.playClick();
     const next = this.currentTheme() === 'dark' ? 'light' : 'dark';
     this.setTheme(next);
-    this.showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Mode`);
+    this.showToast(next === 'dark' ? 'Deep Forest Biome Mode 🌲' : 'Daylight Meadow Biome Mode ☀️');
   }
 
   private setTheme(theme: 'dark' | 'light'): void {
     this.currentTheme.set(theme);
     if (isPlatformBrowser(this.platformId)) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('nexora_theme', theme);
+      localStorage.setItem('nexora_creeper_theme', theme);
     }
   }
 
@@ -123,18 +123,18 @@ export class App implements OnInit {
   // Audio FX toggle
   public toggleSound(): void {
     const enabled = this.sound.toggleSound();
-    this.showToast(enabled ? 'Acoustic Cues Enabled 🔊' : 'Acoustic Cues Muted 🔇');
+    this.showToast(enabled ? 'Minecraft Audio FX Enabled 🔊' : 'Audio FX Muted 🔇');
   }
 
   // Filter setters
-  public setProjectCategory(cat: string): void {
+  public setBiomeFilter(biome: string): void {
     this.sound.playPop();
-    this.selectedProjectCategory.set(cat);
+    this.selectedBiome.set(biome);
   }
 
-  public setTechCategory(cat: string): void {
+  public setTierFilter(tier: string): void {
     this.sound.playPop();
-    this.selectedTechCategory.set(cat);
+    this.selectedTier.set(tier);
   }
 
   // Project Modal
@@ -148,10 +148,10 @@ export class App implements OnInit {
     this.activeModalProject.set(null);
   }
 
-  // Commission inquiry submission
+  // Spawn station commission submission
   public submitContactForm(): void {
-    if (!this.contactModel.brandName || !this.contactModel.email || !this.contactModel.message) {
-      this.showToast('Please provide brand name, email, and project scope.');
+    if (!this.contactModel.builderName || !this.contactModel.email || !this.contactModel.message) {
+      this.showToast('Please provide your Builder Name, Email, and Project Details.');
       return;
     }
 
@@ -161,14 +161,14 @@ export class App implements OnInit {
     setTimeout(() => {
       this.contactSending.set(false);
       this.contactSent.set(true);
-      this.showToast('Commission inquiry transmitted to Nexora Studio! 🚀');
+      this.showToast('Transmission delivered to Creeper Spawn Station! 💥');
 
       setTimeout(() => {
         this.contactModel = {
-          brandName: '',
+          builderName: '',
           email: '',
-          scope: 'Spatial 3D Experience',
-          timeline: 'Q1 / Q2 2026',
+          biomeScope: 'Plains Biome (Kinetic Architecture)',
+          blockBudget: '15,000 - 50,000 Blocks',
           message: ''
         };
         this.contactSent.set(false);
@@ -191,12 +191,12 @@ export class App implements OnInit {
       this.isScrolled.set(window.scrollY > 40);
 
       // Section tracking
-      const sections = ['home', 'manifesto', 'works', 'disciplines', 'trajectory', 'insights', 'commissions'];
+      const sections = ['home', 'manifesto', 'creations', 'biomes', 'chronicles', 'notes', 'spawn'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 220 && rect.bottom >= 220) {
+          if (rect.top <= 240 && rect.bottom >= 240) {
             this.activeSection.set(id);
             break;
           }

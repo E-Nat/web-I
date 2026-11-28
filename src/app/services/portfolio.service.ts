@@ -3,7 +3,8 @@ import { Injectable, signal } from '@angular/core';
 export interface Project {
   id: string;
   title: string;
-  category: 'Spatial 3D' | 'Kinetic Architecture' | 'Reactive Systems' | 'Brand Experience';
+  category: 'Plains Biome' | 'Snowy Slopes' | 'Cherry Grove' | 'Nether Wastes';
+  biome: string;
   client: string;
   subtitle: string;
   description: string;
@@ -12,29 +13,30 @@ export interface Project {
   githubUrl: string;
   demoUrl: string;
   metrics: string;
+  blocksUsed: string;
   completionYear: string;
   featured: boolean;
 }
 
-export interface TechSkill {
+export interface BiomeLabSkill {
   name: string;
-  category: 'Spatial & 3D' | 'Interaction' | 'Reactive Data' | 'Cloud Systems' | 'Design Systems';
+  category: 'Emerald Tier' | 'Redstone Tier' | 'Diamond Tier' | 'Obsidian Tier' | 'Lapis Tier';
+  icon: string;
   proficiency: number;
   experience: string;
   highlight: string;
 }
 
-export interface StudioMilestone {
+export interface ChronicleMilestone {
   period: string;
   title: string;
-  partner: string;
-  location: string;
+  biome: string;
   impact: string;
   deliverables: string[];
-  technologies: string[];
+  blockTypes: string[];
 }
 
-export interface JournalArticle {
+export interface FieldNote {
   id: string;
   title: string;
   date: string;
@@ -49,225 +51,223 @@ export interface JournalArticle {
 export class PortfolioService {
   // Brand Metadata
   public studioInfo = {
-    name: 'nexora visionary',
-    tagline: 'Creative Technology & Digital Experience Studio',
-    subtitle: 'Where computational precision converges with sensory design.',
-    location: 'Zurich • Tokyo • Phnom Penh • Global Network',
-    email: 'hello@nexoravisionary.com',
+    name: 'NEXORA VISIONARY',
+    tagline: 'Minecraft Creeper Creative Technology & Voxel Laboratory',
+    subtitle: 'Quiet precision. Volatile creative impact.',
+    location: 'Spawn Point • Overworld Biomes • Global Network',
+    email: 'creeper@nexoravisionary.com',
     github: 'https://github.com/E-Nat/web-I',
-    status: 'STUDIO // OPERATIONAL',
-    availability: 'Accepting Select Brand Commissions 2026',
+    status: 'CREEPER_ENGINE // CHARGED & NOMINAL',
+    availability: 'Accepting Custom World Builds 2026',
     manifesto:
-      'nexora visionary operates at the vanguard of creative technology, kinetic motion, and spatial 3D interfaces. We conceive, design, and engineer digital experiences that transcend generic paradigms and establish iconic brand presence.'
+      'We channel the iconic spirit of the Minecraft Creeper: understated stealth until the exact moment of explosive creative innovation. We forge pixel-perfect voxel worlds, real-time 3D web engines, and sensory digital brand experiences.'
   };
 
-  // Flagship Productions & Case Studies (Preserved & Elevated)
+  // Flagship Creations (Preserved & Elevated)
   public projects = signal<Project[]>([
     {
       id: 'windmill-haven',
-      title: 'Windmill Haven Kinetic Systems',
-      category: 'Kinetic Architecture',
-      client: 'Aetheric Terraforming Labs',
-      subtitle: 'Real-Time WebGL Kinetic Simulation',
+      title: 'Windmill Haven Kinetic Biome',
+      category: 'Plains Biome',
+      biome: 'Plains Biome',
+      client: 'Aetheric Terraforming Guild',
+      subtitle: 'Real-Time WebGL Kinetic Voxel Simulation',
       description:
-        'An algorithmic spatial installation combining mechanical redstone gearbox dynamics, daylight atmospheric raymarching, and procedural voxel physics inside an interactive browser environment.',
+        'A full-scale kinetic plains installation combining mechanical redstone gearbox dynamics, daylight atmospheric raymarching, and procedural voxel harvesting inside an interactive browser environment.',
       image: '/assets/images/project-windmill.jpg',
       tags: ['Angular 22', 'Three.js', 'WebGL Shaders', 'Web Audio API', 'Kinetic Physics'],
       githubUrl: 'https://github.com/E-Nat/web-I',
       demoUrl: 'https://github.com/E-Nat/web-I',
-      metrics: '60 FPS WebGL • 14,200 Interactive Nodes',
+      metrics: '60 FPS WebGL • 14,280 Blocks',
+      blocksUsed: '14,280 Blocks',
       completionYear: '2026',
       featured: true
     },
     {
-      id: 'frostpeak-fortress',
-      title: 'Frostpeak Glacial Observatory',
-      category: 'Spatial 3D',
+      id: 'frostpeak-citadel',
+      title: 'Frostpeak Glacial Citadel',
+      category: 'Snowy Slopes',
+      biome: 'Snowy Slopes Biome',
       client: 'Nordic Astronomical Foundation',
       subtitle: 'Procedural Volumetric Citadel & Celestial Engine',
       description:
-        'A spatial mathematical observatory featuring procedural mountain strata generation, glacial ice refraction shaders, and dynamic astronomical constellation alignment.',
+        'A mathematical glacial citadel featuring procedural mountain strata generation, packed ice refraction shaders, and dynamic astronomical constellation alignment across starry skies.',
       image: '/assets/images/project-snow.jpg',
-      tags: ['TypeScript', 'Geometry Compute', 'PBR Shaders', 'Volumetric Voxels'],
+      tags: ['TypeScript', 'Geometry Compute', 'Blue Ice Shaders', 'Volumetric Voxels'],
       githubUrl: 'https://github.com/E-Nat/web-I',
       demoUrl: 'https://github.com/E-Nat/web-I',
-      metrics: '28,500 Volumetric Voxels • Sub-10ms LOD',
+      metrics: '28,500 Volumetric Blocks • Sub-10ms LOD',
+      blocksUsed: '28,500 Blocks',
       completionYear: '2026',
       featured: true
     },
     {
       id: 'sakura-grove',
-      title: 'Sakura Grove Sanctuary',
-      category: 'Brand Experience',
+      title: 'Sakura Grove Blossom Pavilion',
+      category: 'Cherry Grove',
+      biome: 'Cherry Grove Biome',
       client: 'Zenith Interactive Arts',
-      subtitle: 'Water Caustics & Particle Physics Pavilion',
+      subtitle: 'Water Caustics & Petal Physics Pavilion',
       description:
-        'An immersive sensory environment displaying fluid computational water reflections, floral turbulence field simulations, and spatialized 3D generative acoustics.',
+        'A tranquil sensory environment displaying fluid computational water reflections, flowering sakura petal turbulence fields, and spatialized 3D generative acoustics.',
       image: '/assets/images/project-cherry.jpg',
       tags: ['Angular', 'Three.js', 'Particle Systems', 'Post-Processing', 'Spatial Audio'],
       githubUrl: 'https://github.com/E-Nat/web-I',
       demoUrl: 'https://github.com/E-Nat/web-I',
       metrics: '5,000 Particle Physics Stream',
+      blocksUsed: '19,740 Blocks',
       completionYear: '2025',
       featured: true
     },
     {
       id: 'nether-forge',
-      title: 'Nether Forge Core System',
-      category: 'Reactive Systems',
+      title: 'Nether Forge Molten Core',
+      category: 'Nether Wastes',
+      biome: 'Nether Wastes Biome',
       client: 'Vulcan Infrastructure Group',
-      subtitle: 'High-Throughput Streaming Telemetry Engine',
+      subtitle: 'High-Throughput Molten Telemetry Cockpit',
       description:
-        'An enterprise-grade distributed infrastructure telemetry cockpit equipped with volcanic ambient visualizers, real-time WebSocket state synchronizers, and anomaly prediction models.',
+        'An enterprise distributed telemetry engine equipped with volcanic ambient visualizers, real-time WebSocket state synchronizers, and anomaly prediction models built over ancient debris foundations.',
       image: '/assets/images/project-nether.jpg',
-      tags: ['RxJS Streams', 'Node.js', 'WebSockets', 'SCSS Glassmorphism'],
+      tags: ['RxJS Streams', 'Node.js', 'WebSockets', 'Blackstone Glassmorphism'],
       githubUrl: 'https://github.com/E-Nat/web-I',
       demoUrl: 'https://github.com/E-Nat/web-I',
       metrics: '< 15ms Global Ingestion Latency',
+      blocksUsed: '36,100 Blocks',
       completionYear: '2025',
       featured: true
     }
   ]);
 
-  // Studio Pillars & Disciplines
-  public techSkills = signal<TechSkill[]>([
+  // Biome Labs (Skills & Capabilities)
+  public biomeSkills = signal<BiomeLabSkill[]>([
     {
-      name: 'Spatial Computing & WebGL',
-      category: 'Spatial & 3D',
+      name: 'Spatial 3D & GLSL Shaders',
+      category: 'Emerald Tier',
+      icon: '💎',
       proficiency: 98,
-      experience: 'Core Studio Discipline',
-      highlight: 'Custom GLSL shaders, procedural geometries, PBR lighting, and WebGPU pipelines.'
+      experience: 'Emerald Mastery',
+      highlight: 'Custom GLSL voxel shaders, procedural terrain generation, PBR lighting, and WebGPU graphics.'
     },
     {
-      name: 'Three.js & Canvas 3D',
-      category: 'Spatial & 3D',
-      proficiency: 95,
-      experience: 'Production Proven',
-      highlight: 'Particle accelerators, raycast interactivity, camera choreography, and asset streaming.'
+      name: 'Three.js Interactive Voxel Engine',
+      category: 'Emerald Tier',
+      icon: '🟢',
+      proficiency: 96,
+      experience: '60 FPS Standard',
+      highlight: 'Procedural Creeper anatomy, particle accelerators, camera choreography, and asset streaming.'
     },
     {
-      name: 'Reactive Client Architecture',
-      category: 'Interaction',
+      name: 'Redstone Telemetry & Reactive Streams',
+      category: 'Redstone Tier',
+      icon: '🔴',
       proficiency: 99,
-      experience: 'Angular 22 Mastery',
-      highlight: 'Signals reactivity, RxJS pipelines, fine-grained change detection, and tree-shaken bundles.'
+      experience: 'Redstone Mastery',
+      highlight: 'Signals reactivity, RxJS pipelines, fine-grained state detection, and tree-shaken bundles.'
     },
     {
-      name: 'Kinetic Motion & Micro-interactions',
-      category: 'Interaction',
-      proficiency: 94,
-      experience: 'Design Specialization',
-      highlight: 'Spring physics, magnetic cursor interactions, scroll-linked visual storytelling, and fluid typography.'
+      name: 'Kinetic Motion & Acoustic Feedback',
+      category: 'Diamond Tier',
+      icon: '✨',
+      proficiency: 95,
+      experience: 'Diamond Craft',
+      highlight: 'Creeper swell physics, magnetic cursor interactions, scroll-linked storytelling, and Web Audio.'
     },
     {
-      name: 'High-Throughput Streaming Backends',
-      category: 'Reactive Data',
+      name: 'Streaming Backends & Microservices',
+      category: 'Redstone Tier',
+      icon: '⚡',
       proficiency: 92,
-      experience: 'Enterprise Scale',
+      experience: 'High-Throughput',
       highlight: 'Node.js, NestJS microservices, Redis Pub/Sub, WebSockets, and distributed message queues.'
     },
     {
-      name: 'PostgreSQL & Real-Time Data Stores',
-      category: 'Reactive Data',
-      proficiency: 89,
-      experience: 'Production Proven',
-      highlight: 'Timescale telemetry, partitioned schemas, caching layers, and resilient replication.'
-    },
-    {
-      name: 'Cloud Infrastructure & Edge CDNs',
-      category: 'Cloud Systems',
-      proficiency: 91,
-      experience: 'Global Distribution',
+      name: 'Obsidian Cloud Infrastructure & Edge',
+      category: 'Obsidian Tier',
+      icon: '🛡️',
+      proficiency: 94,
+      experience: 'Obsidian Resilience',
       highlight: 'Docker containers, Kubernetes, AWS architecture, Cloudflare Workers, and multi-region routing.'
     },
     {
-      name: 'CI/CD Automation & Zero-Downtime',
-      category: 'Cloud Systems',
-      proficiency: 94,
-      experience: 'DevOps Standard',
-      highlight: 'Automated test suites, preview environments, semantic versioning, and continuous verification.'
-    },
-    {
-      name: 'Design System Governance & Tokens',
-      category: 'Design Systems',
-      proficiency: 96,
-      experience: 'Studio Standard',
-      highlight: 'Figma tokens-to-code pipelines, dark/light semantic theming, and accessibility compliance.'
+      name: 'Pixel Design Systems & Token Governance',
+      category: 'Lapis Tier',
+      icon: '🔷',
+      proficiency: 97,
+      experience: 'Lapis Precision',
+      highlight: 'Figma token-to-code pipelines, dual-palette contrast modalities, and pixel-grid accessibility.'
     }
   ]);
 
-  // Studio Milestones & Trajectory
-  public milestones = signal<StudioMilestone[]>([
+  // Chronicles & Milestones
+  public chronicles = signal<ChronicleMilestone[]>([
     {
       period: '2024 — Present',
-      title: 'Global Spatial Experience Engineering',
-      partner: 'Aura Interactive & Global Tech Brands',
-      location: 'Tokyo & Remote',
+      title: 'The Creeper Vanguard // Global Spatial Deployments',
+      biome: 'Deep Green Biome & Remote',
       impact:
-        'Spearheaded bespoke 3D spatial platforms and real-time WebGL configurators, resulting in a 45% reduction in initial payload and multiple international design accolades.',
+        'Spearheaded bespoke 3D spatial platforms and real-time WebGL voxel environments, delivering 45% payload reductions and global gaming design honors.',
       deliverables: [
-        'Shipped 8 flagship commercial spatial experiences on the modern web.',
-        'Developed custom Three.js shader engines for procedural architectural modeling.',
-        'Established studio-wide token systems bridging Figma variables with CSS custom properties.'
+        'Shipped 12 flagship commercial voxel web experiences.',
+        'Engineered procedural Three.js Creeper animation engines with head tracking.',
+        'Standardized dual-contrast token governance for green-dominant gaming web apps.'
       ],
-      technologies: ['Angular 22', 'Three.js', 'TypeScript', 'GLSL', 'Cloudflare']
+      blockTypes: ['Emerald Block', 'Moss Stone', 'Beacon', 'Command Block']
     },
     {
       period: '2022 — 2024',
-      title: 'Kinetic Web Platforms & Distributed Dashboards',
-      partner: 'Vertex Digital Group',
-      location: 'Phnom Penh & Zurich',
+      title: 'Redstone Telemetry Systems & Kinetic Platforms',
+      biome: 'Plains Biome & Zurich',
       impact:
-        'Engineered enterprise collaboration engines and high-frequency financial visualization interfaces with 99.99% availability.',
+        'Engineered enterprise collaboration engines and high-frequency real-time telemetry dashboards maintaining 99.99% uptime.',
       deliverables: [
-        'Built real-time telemetry pipelines handling 20,000+ simultaneous WebSocket connections.',
-        'Created multi-tenant design system deployed across 14 enterprise suites.'
+        'Engineered real-time telemetry pipelines handling 20,000+ simultaneous WebSocket connections.',
+        'Crafted multi-tenant pixel design systems deployed across 14 enterprise suites.'
       ],
-      technologies: ['Angular', 'RxJS', 'NestJS', 'PostgreSQL', 'Redis', 'Docker']
+      blockTypes: ['Redstone Wire', 'Observer Block', 'Repeater', 'Quartz']
     },
     {
       period: '2020 — 2022',
-      title: 'Founding of the Creative Technology Collective',
-      partner: 'Nexora Core Research',
-      location: 'Global',
+      title: 'Genesis of the Voxel Laboratory',
+      biome: 'Forest Biome',
       impact:
-        'Established nexora visionary as a boutique studio at the frontier of creative development, digital artistry, and performant web architecture.',
+        'Established NEXORA VISIONARY as a boutique studio at the frontier of creative technology, Minecraft aesthetics, and performant web architecture.',
       deliverables: [
-        'Delivered 25+ successful client engagements across Europe, Asia, and North America.',
-        'Achieved average Google Lighthouse scores of 98+ across all production builds.'
+        'Completed 25+ successful client world commissions across Europe and Asia.',
+        'Maintained average Google Lighthouse scores of 98+ across all production builds.'
       ],
-      technologies: ['TypeScript', 'Three.js', 'SCSS', 'Node.js', 'AWS']
+      blockTypes: ['Oak Wood', 'Crafting Table', 'Grass Block', 'Iron Ingot']
     }
   ]);
 
-  // Research Papers & Studio Insights
-  public journalArticles = signal<JournalArticle[]>([
+  // Field Notes & Research
+  public fieldNotes = signal<FieldNote[]>([
     {
-      id: 'spatial-webgl-dimension',
-      title: 'Inventing the Next Dimension: Spatial WebGL in Modern Brand Experiences',
+      id: 'creeper-voxel-kinetic',
+      title: 'The Anatomy of the Creeper Swell: Kinetic Physics in Three.js',
       date: 'Jan 2026',
       readTime: '6 min read',
       summary:
-        'How modern studios leverage Three.js, procedural compute shaders, and decoupled render loops to deliver cinematic 60 FPS interactive visual storytelling in the browser.',
-      tags: ['Spatial Computing', 'Three.js', 'Creative Direction']
+        'Deconstructing the mathematical swell curve, flash luminance, and particle dispersion physics of the iconic Minecraft Creeper inside a real-time browser WebGL canvas.',
+      tags: ['Creeper Physics', 'Three.js', 'Motion Design']
     },
     {
-      id: 'kinetic-motion-principles',
-      title: 'The Kinetic Studio: Designing Meaningful Micro-interactions Over Superficial Flourish',
+      id: 'green-palette-contrast',
+      title: 'Dominant Green Design: Engineering Contrast in Minecraft Aesthetics',
       date: 'Nov 2025',
       readTime: '5 min read',
       summary:
-        'Why spring physics, tactile acoustic cues, and intentional motion design build deeper emotional resonance with users than generic templates.',
-      tags: ['Motion Design', 'UI/UX', 'Interaction']
+        'How to maintain strict WCAG AAA legibility while utilizing vibrant Creeper green (#65B82E), glowing lime (#8FE34B), and deep forest charcoal surfaces.',
+      tags: ['Color Theory', 'Accessibility', 'Creeper Identity']
     },
     {
-      id: 'token-governance-manifesto',
-      title: 'The Dual-Palette Manifesto: Semantic Color Tokens Across Contrast Modalities',
+      id: 'redstone-signals-architecture',
+      title: 'Redstone Telemetry: Reactive Signals in Modern Angular 22',
       date: 'Aug 2025',
       readTime: '4 min read',
       summary:
-        'A comprehensive framework for engineering harmonious dark and light studio palettes using CSS custom properties and disciplined typography hierarchy.',
-      tags: ['Design Systems', 'Tokens', 'Architecture']
+        'Leveraging Angular Signals and RxJS streams to choreograph high-frequency real-time data flows without triggering unnecessary change detection cycles.',
+      tags: ['Angular 22', 'Signals', 'Redstone Systems']
     }
   ]);
 }

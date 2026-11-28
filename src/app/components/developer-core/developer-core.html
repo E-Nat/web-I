@@ -3,53 +3,61 @@
   <div class="canvas-viewport" #canvasContainer>
     <!-- Viewport overlay controls -->
     <div class="viewport-hud">
-      <div class="hud-status">
-        <span class="hud-indicator"></span>
-        <span class="hud-text font-code">VISIONARY_ENGINE // 60_FPS</span>
+      <div class="hud-status creeper-badge">
+        <svg viewBox="0 0 16 16" class="creeper-mini-face">
+          <rect width="16" height="16" fill="#65B82E" />
+          <!-- Eyes -->
+          <rect x="2" y="3" width="3" height="3" fill="#101510" />
+          <rect x="11" y="3" width="3" height="3" fill="#101510" />
+          <!-- Nose & Mouth -->
+          <rect x="6" y="6" width="4" height="4" fill="#101510" />
+          <rect x="4" y="8" width="2" height="6" fill="#101510" />
+          <rect x="10" y="8" width="2" height="6" fill="#101510" />
+          <rect x="6" y="10" width="4" height="2" fill="#101510" />
+        </svg>
+        <span class="hud-text font-pixel">CREEPER_STATUS // {{ isPrimed() ? 'CHARGING!!' : 'NOMINAL' }}</span>
       </div>
 
       <button
         type="button"
-        class="explode-toggle-btn font-code"
-        [class.active]="isExploded()"
-        (click)="toggleExploded()"
-        title="Toggle Exploded Architecture View"
+        class="explode-toggle-btn btn-minecraft"
+        (click)="triggerCreeperSwell()"
+        title="Charge Creeper Energy"
       >
-        <span class="btn-glyph">{{ isExploded() ? '⊟' : '⊞' }}</span>
-        <span>{{ isExploded() ? 'COLLAPSE ENGINE' : 'EXPLODE ARCHITECTURE' }}</span>
+        <span>{{ isPrimed() ? '💥 SSSSSS...!' : '⚡ PRIME CREEPER' }}</span>
       </button>
     </div>
 
     <!-- Interactive Hint -->
-    <div class="interactive-hint font-code">
-      <span>✦ DRAG / HOVER TO ROTATE // CLICK TO EXPAND</span>
+    <div class="interactive-hint font-pixel">
+      <span>✦ HEAD TRACKS CURSOR // CLICK CREEPER TO CHARGE &amp; SWELL</span>
     </div>
   </div>
 
-  <!-- Layer Selection Tabs & Details Card -->
-  <div class="core-details-panel glass-card">
-    <!-- Layer Tabs -->
+  <!-- Creeper Traits & Lore Panel -->
+  <div class="core-details-panel pixel-card">
+    <!-- Trait Tabs -->
     <div class="layer-tabs" role="tablist">
-      @for (layer of layers; track layer.id; let idx = $index) {
+      @for (trait of traits; track trait.id; let idx = $index) {
         <button
           type="button"
-          class="layer-tab-btn"
-          [class.active]="idx === activeLayerIndex()"
-          (click)="selectLayer(idx)"
-          [style.--layer-color]="layer.color"
+          class="layer-tab-btn font-pixel"
+          [class.active]="idx === activeTraitIndex()"
+          (click)="selectTrait(idx)"
+          [style.--trait-color]="trait.color"
         >
-          <span class="tab-number font-code">0{{ layer.id }}</span>
-          <span class="tab-label">{{ layer.name }}</span>
+          <span class="tab-number font-code">0{{ trait.id }}</span>
+          <span class="tab-label">{{ trait.name }}</span>
         </button>
       }
     </div>
 
-    <!-- Active Layer Deep Dive -->
-    @let current = layers[activeLayerIndex()];
+    <!-- Active Trait Deep Dive -->
+    @let current = traits[activeTraitIndex()];
     <div class="active-layer-info">
       <div class="layer-header">
         <div class="layer-title-group">
-          <span class="layer-category font-code" [style.color]="current.color">
+          <span class="layer-category font-pixel" [style.color]="current.color">
             // {{ current.category }}
           </span>
           <h4 class="layer-name font-display">{{ current.name }}</h4>
@@ -60,8 +68,8 @@
       <p class="layer-desc font-body">{{ current.description }}</p>
 
       <div class="layer-tech-pills">
-        @for (tech of current.technologies; track tech) {
-          <span class="tech-pill font-code">{{ tech }}</span>
+        @for (item of current.lore; track item) {
+          <span class="tech-pill font-pixel">{{ item }}</span>
         }
       </div>
     </div>
