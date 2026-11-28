@@ -1,54 +1,52 @@
-# Blockfolio — Creative Minecraft Portfolio Website (Angular)
+# E-Nat — Senior Developer Portfolio (Angular 22 + Three.js)
 
-An authentic, pixel-perfect recreation and implementation of the **Blockfolio** Minecraft-themed creative portfolio website built with modern **Angular 22 (Standalone Components + Signals)**.
+A premium, minimalist, creative, and futuristic personal developer portfolio built with modern **Angular 22 (Standalone Components + Signals)**, **Three.js WebGL 3D**, and an elegant **Dark/Light Glassmorphism Design System**.
 
 ---
 
-## 🌟 Visual & Structural Features
+## 🌟 Highlights & Architecture
 
-1. **Immersive Minecraft Framing**:
-   - The central showcase card floats over a panoramic Minecraft voxel landscape.
-   - Rounded card with soft ambient drop shadows and subtle border lighting.
+### 1. Interactive 3D Developer Core (Syntra Concept)
+- **Isometric 3D Layered Core**: Five extruded floating layers with rounded edges and circuit wireframe detailing.
+- **Five Disciplines**:
+  1. `Frontend Development` (`#6BAF5D` Primary Green)
+  2. `Mobile Development` (`#A7D8FF` Light Blue)
+  3. `Backend Development` (`#F5E6D3` Cream)
+  4. `DevOps & Infrastructure` (`#B57A4E` Secondary Brown)
+  5. `Tools & Engineering` (`#F9FAFB` Off White / Platinum)
+- **Exploded-View Interaction**: Expands and separates layers along the Y axis on hover/click or via the HUD button.
+- **Orbital Rings & Satellites**: Dual revolving orbital rings with planetary nodes.
+- **Dynamic Particles & Floor Grid**: Upward floating particles and an animated isometric floor grid.
+- **Mouse Parallax**: Smooth lerp interpolation tracking cursor coordinates and interactive spotlighting.
 
-2. **Header & Navigation**:
-   - 3D Isometric Grass Block logo with hover tilt and shadow.
-   - Navigation links: `Home`, `Projects`, `About`, `Journal`, `Contact`.
-   - Audio effects toggle button (synthesizes nostalgic 8-bit / wooden block sounds via Web Audio API).
-   - "Let's Build ↗" primary CTA pill button opening an interactive inquiry modal.
+### 2. Design Identity & Color Tokens
+- Minimalist + Creative + Futuristic visual identity.
+- **Official Palette**:
+  - Primary Green: `#6BAF5D`
+  - Secondary Brown: `#B57A4E`
+  - Cream: `#F5E6D3`
+  - Light Blue: `#A7D8FF`
+  - Off White: `#F9FAFB`
+- **Dynamic Themes**:
+  - **Dark Mode**: `#101110` background, `#FFFFFF` text, `#1A1C19` surface, `#6BAF5D` primary accent.
+  - **Light Mode**: `#F9FAFB` background, `#171717` text, `#FFFFFF` surface, `#6BAF5D` primary accent.
+  - Stored in `localStorage` with automated system color-scheme detection.
 
-3. **Hero Section**:
-   - Tagline: `A CREATIVE PORTFOLIO`.
-   - Headline: `Build Create Explore 🌿` with pixel font and animated floating leaf.
-   - Description paragraph.
-   - Action buttons: "Explore Projects →" (smooth scroll) & "Watch Reel" (opens cinematic showcase modal).
-   - High-definition Minecraft landscape artwork featuring the cliffside explorer, dog, castle, and waterfall.
+### 3. Floating Glass Navigation (Single Navbar)
+- Glassmorphism navigation bar with `backdrop-filter: blur(20px)` and active section indicator.
+- Interactive Theme Toggle (Dark / Light with sun/moon SVG glyphs).
+- Nostalgic Sound FX Toggle (synthesized via Web Audio API).
+- Smooth scrolling to `#home`, `#about`, `#projects`, `#tech-stack`, `#experience`, `#journal`, `#contact`.
+- Responsive mobile drawer menu.
 
-4. **About Me Section**:
-   - Overlapping visual cards: Illuminated cozy wooden cabin with warm lanterns + floating Creeper mascot card with gentle tilt.
-   - Tagline: `ABOUT ME`.
-   - Heading: `A Creative Builder`.
-   - Description & interactive "Know More →" button.
-   - Subtle pixelated pickaxe watermark in the background.
-   - Builder stats tracker: Hours Built, Biomes Mastered, Blocks Placed.
-
-5. **Featured Projects Showcase**:
-   - Header with flanking separator rules: `FEATURED PROJECTS`.
-   - Interactive carousel cards:
-     - **Windmill Haven** (Plains Biome • Architecture)
-     - **Frostpeak Fortress** (Snowy Slopes • Citadel)
-     - **Sakura Grove Sanctuary** (Cherry Grove • Zen Pavilion)
-     - **Nether Forge Sanctuary** (Basalt Deltas • Nether Citadel)
-   - Circular next button (`→`) and modal inspection on card click.
-
-6. **Quote / Callout Banner**:
-   - Giant green quotation mark `“`.
-   - Headline quote: *"Build small ideas into big worlds. —"* in pixel typography.
-   - Panoramic mountain landscape vista.
-
-7. **Design System / Style Guide Footer**:
-   - **Color Palette**: 5 color chips (`#6BAF5D`, `#B57A4E`, `#F5E6D3`, `#A7D8FF`, `#F9FAFB`) with interactive click-to-copy hex codes and toast alert!
-   - **Typography**: Minecraftia (`Pixelify Sans`) for Headings, `Inter` for Body & UI.
-   - **UI Components**: Interactive Primary Button, Secondary Button, Circular navigation buttons (`←`, `→`, `▶`), and pagination indicator dots.
+### 4. Interactive Sections
+- **Hero**: Introduction, "Building Digital Experiences." headline, action CTAs, and 3D Developer Core.
+- **About**: Editorial layout, developer philosophy, core principles (*Performance First, Resilient Architecture, Accessible Motion*), and metric highlights.
+- **Projects**: Category filter tabs (`All`, `Web Applications`, `Creative 3D`, `Architecture`, `Cloud Systems`), large project preview images, metrics, tech tags, GitHub links, Live Demo links, and an inspection modal.
+- **Tech Stack**: Interactive showcase across Frontend, Mobile, Backend, DevOps, and Tools with proficiency levels and highlight badges (no boring progress bars!).
+- **Experience & Education**: Professional trajectory timeline with deliverables alongside academic background.
+- **Journal**: Technical articles on Angular 3D architecture, Signals state management, and design tokens.
+- **Contact**: Interactive glassmorphism transmission form with validation and quick coordinates.
 
 ---
 
@@ -58,33 +56,19 @@ An authentic, pixel-perfect recreation and implementation of the **Blockfolio** 
 - Node.js (v18+ or v20+)
 - npm
 
-### Installation & Running
+### Running the Application
 
-1. **Development Server**:
-   ```bash
-   npm start
-   ```
-   Navigate to `http://localhost:4200/` in your browser.
+```powershell
+# 1. Start development server with live reload:
+npm start
 
-2. **Production Build**:
-   ```bash
-   npm run build
-   ```
+# 2. Or start instant preview:
+npm run preview
+```
+Visit **`http://localhost:4200/`** (or `http://localhost:4300/` for preview).
 
-3. **Instant Preview Server**:
-   ```bash
-   npm run preview
-   ```
-   Runs the standalone server at `http://127.0.0.1:4200/`.
-
----
-
-## 🎨 Color Tokens & Assets
-
-| Color Name | Hex Code | Purpose |
-|------------|----------|---------|
-| Grass Green | `#6BAF5D` | Primary accent, CTA buttons, badges |
-| Oak Brown | `#B57A4E` | Secondary warm tone, terrain accents |
-| Sand Cream | `#F5E6D3` | Warm neutral highlight |
-| Sky Blue | `#A7D8FF` | Atmospheric sky accents |
-| Snow Light | `#F9FAFB` | Card surfaces and whitespace |
+### Building for Production
+```powershell
+npm run build
+```
+The optimized bundle is output to `dist/blockfolio-app/browser/`.

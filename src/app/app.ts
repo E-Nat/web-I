@@ -1,185 +1,214 @@
-import { Component, inject, signal, computed, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  inject,
+  signal,
+  computed,
+  HostListener,
+  OnInit,
+  PLATFORM_ID
+} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PortfolioService, Project, ColorSwatch } from './services/portfolio.service';
+import { PortfolioService, Project, TechSkill } from './services/portfolio.service';
 import { SoundService } from './services/sound.service';
+import { DeveloperCoreComponent } from './components/developer-core/developer-core';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DeveloperCoreComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  private portfolioService = inject(PortfolioService);
+export class App implements OnInit {
+  public portfolio = inject(PortfolioService);
   public sound = inject(SoundService);
+  private platformId = inject(PLATFORM_ID);
 
-  // Data from service
-  public projects = this.portfolioService.projects;
-  public colorSwatches = this.portfolioService.colorSwatches;
+  // Theme signal ('dark' | 'light')
+  public currentTheme = signal<'dark' | 'light'>('dark');
 
-  // Active navigation section
-  public activeNav = signal<string>('home');
+  // Navigation state
+  public activeSection = signal<string>('home');
+  public isMobileMenuOpen = signal<boolean>(false);
+  public isScrolled = signal<boolean>(false);
 
-  // Carousel index for featured projects
-  public activeProjectIndex = signal<number>(0);
+  // Project filtering & modal
+  public selectedProjectCategory = signal<string>('All');
+  public projectCategories = ['All', 'Web Applications', 'Creative 3D', 'Architecture', 'Cloud Systems'];
+  public activeModalProject = signal<Project | null>(null);
 
-  // Modals state
-  public selectedProject = signal<Project | null>(null);
-  public isReelOpen = signal<boolean>(false);
-  public isContactOpen = signal<boolean>(false);
-  public isAboutModalOpen = signal<boolean>(false);
+  // Tech stack category filtering
+  public selectedTechCategory = signal<string>('All');
+  public techCategories = ['All', 'Frontend', 'Mobile', 'Backend', 'DevOps', 'Tools'];
 
   // Toast notification
   public toastMessage = signal<string | null>(null);
-  private toastTimeout: any = null;
+  private toastTimer: any = null;
 
   // Contact form model
-  public contactForm = {
+  public contactModel = {
     name: '',
     email: '',
-    biome: 'Plains Biome',
+    service: 'Full-Stack Architecture',
+    budget: '$5k - $15k',
     message: ''
   };
-  public contactSubmitted = signal<boolean>(false);
+  public contactSending = signal<boolean>(false);
+  public contactSent = signal<boolean>(false);
 
-  // Pagination dots in UI components demo
-  public activeDotIndex = signal<number>(0);
-
-  // Active tab in projects modal or filter
-  public selectedFilter = signal<string>('All');
-  public filters = ['All', 'Architecture', 'Survival', 'Landscape', 'Nether'];
-
+  // Filtered projects computed
   public filteredProjects = computed(() => {
-    const filter = this.selectedFilter();
-    const all = this.projects();
-    if (filter === 'All') return all;
-    return all.filter(p => p.tags.includes(filter) || p.biome.includes(filter));
+    const cat = this.selectedProjectCategory();
+    const list = this.portfolio.projects();
+    if (cat === 'All') return list;
+    return list.filter(p => p.category === cat);
   });
 
-  // Sound toggle helper
+  // Filtered tech skills computed
+  public filteredTechSkills = computed(() => {
+    const cat = this.selectedTechCategory();
+    const list = this.portfolio.techSkills();
+    if (cat === 'All') return list;
+    return list.filter(s => s.category === cat);
+  });
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      // Restore theme preference
+      const savedTheme = localStorage.getItem('blockfolio_theme') as 'dark' | 'light' | null;
+      if (savedTheme) {
+        this.setTheme(savedTheme);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        this.setTheme(prefersDark ? 'dark' : 'dark');
+      }
+    }
+  }
+
+  // Theme Toggle
+  public toggleTheme(): void {
+    this.sound.playClick();
+    const next = this.currentTheme() === 'dark' ? 'light' : 'dark';
+    this.setTheme(next);
+    this.showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Mode`);
+  }
+
+  private setTheme(theme: 'dark' | 'light'): void {
+    this.currentTheme.set(theme);
+    if (isPlatformBrowser(this.platformId)) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('blockfolio_theme', theme);
+    }
+  }
+
+  // Smooth scroll navigation
+  public scrollTo(sectionId: string): void {
+    this.sound.playClick();
+    this.activeSection.set(sectionId);
+    this.isMobileMenuOpen.set(false);
+
+    if (isPlatformBrowser(this.platformId)) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }
+
+  public toggleMobileMenu(): void {
+    this.sound.playClick();
+    this.isMobileMenuOpen.update(v => !v);
+  }
+
+  // Audio FX toggle
   public toggleSound(): void {
     const enabled = this.sound.toggleSound();
     this.showToast(enabled ? 'Sound FX Enabled 🔊' : 'Sound FX Muted 🔇');
   }
 
-  // Navigation click
-  public navigateTo(sectionId: string): void {
-    this.sound.playClick();
-    this.activeNav.set(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  // Carousel navigation
-  public nextProject(): void {
-    this.sound.playClick();
-    const count = this.projects().length;
-    this.activeProjectIndex.update(idx => (idx + 1) % count);
-    this.activeDotIndex.set(this.activeProjectIndex());
-  }
-
-  public prevProject(): void {
-    this.sound.playClick();
-    const count = this.projects().length;
-    this.activeProjectIndex.update(idx => (idx - 1 + count) % count);
-    this.activeDotIndex.set(this.activeProjectIndex());
-  }
-
-  public setProjectIndex(idx: number): void {
-    this.sound.playClick();
-    this.activeProjectIndex.set(idx);
-    this.activeDotIndex.set(idx);
-  }
-
-  // Open modals
-  public openProject(project: Project): void {
+  // Filter setters
+  public setProjectCategory(cat: string): void {
     this.sound.playPop();
-    this.selectedProject.set(project);
+    this.selectedProjectCategory.set(cat);
+  }
+
+  public setTechCategory(cat: string): void {
+    this.sound.playPop();
+    this.selectedTechCategory.set(cat);
+  }
+
+  // Project Modal
+  public openProjectModal(project: Project): void {
+    this.sound.playPop();
+    this.activeModalProject.set(project);
   }
 
   public closeProjectModal(): void {
     this.sound.playClick();
-    this.selectedProject.set(null);
+    this.activeModalProject.set(null);
   }
 
-  public openReel(): void {
-    this.sound.playSuccess();
-    this.isReelOpen.set(true);
-  }
-
-  public closeReel(): void {
-    this.sound.playClick();
-    this.isReelOpen.set(false);
-  }
-
-  public openContact(): void {
-    this.sound.playPop();
-    this.isContactOpen.set(true);
-    this.contactSubmitted.set(false);
-  }
-
-  public closeContact(): void {
-    this.sound.playClick();
-    this.isContactOpen.set(false);
-  }
-
-  public openAboutModal(): void {
-    this.sound.playPop();
-    this.isAboutModalOpen.set(true);
-  }
-
-  public closeAboutModal(): void {
-    this.sound.playClick();
-    this.isAboutModalOpen.set(false);
-  }
-
-  public submitContact(): void {
-    this.sound.playSuccess();
-    this.contactSubmitted.set(true);
-    this.showToast('Message sent to builder! 🛠️');
-    setTimeout(() => {
-      this.closeContact();
-      this.contactForm = { name: '', email: '', biome: 'Plains Biome', message: '' };
-      this.contactSubmitted.set(false);
-    }, 2000);
-  }
-
-  // Copy Color to clipboard
-  public copyColor(color: ColorSwatch): void {
-    this.sound.playPop();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(color.hex);
+  // Contact form submission
+  public submitContactForm(): void {
+    if (!this.contactModel.name || !this.contactModel.email || !this.contactModel.message) {
+      this.showToast('Please fill in all required fields.');
+      return;
     }
-    this.colorSwatches.update(swatches =>
-      swatches.map(s => (s.hex === color.hex ? { ...s, copied: true } : { ...s, copied: false }))
-    );
-    this.showToast(`Copied ${color.name} (${color.hex})!`);
+
+    this.sound.playSuccess();
+    this.contactSending.set(true);
 
     setTimeout(() => {
-      this.colorSwatches.update(swatches =>
-        swatches.map(s => ({ ...s, copied: false }))
-      );
-    }, 2200);
+      this.contactSending.set(false);
+      this.contactSent.set(true);
+      this.showToast('Message transmitted successfully! 🚀');
+
+      setTimeout(() => {
+        this.contactModel = {
+          name: '',
+          email: '',
+          service: 'Full-Stack Architecture',
+          budget: '$5k - $15k',
+          message: ''
+        };
+        this.contactSent.set(false);
+      }, 3500);
+    }, 1000);
   }
 
-  // Toast Helper
+  // Toast notification helper
   public showToast(msg: string): void {
-    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+    if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastMessage.set(msg);
-    this.toastTimeout = setTimeout(() => {
+    this.toastTimer = setTimeout(() => {
       this.toastMessage.set(null);
-    }, 3000);
+    }, 3200);
+  }
+
+  @HostListener('window:scroll')
+  public onWindowScroll(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isScrolled.set(window.scrollY > 40);
+
+      // Section tracking
+      const sections = ['home', 'about', 'projects', 'tech-stack', 'experience', 'journal', 'contact'];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200 && rect.bottom >= 200) {
+            this.activeSection.set(id);
+            break;
+          }
+        }
+      }
+    }
   }
 
   @HostListener('document:keydown.escape')
   public onEsc(): void {
-    if (this.selectedProject()) this.closeProjectModal();
-    if (this.isReelOpen()) this.closeReel();
-    if (this.isContactOpen()) this.closeContact();
-    if (this.isAboutModalOpen()) this.closeAboutModal();
+    if (this.activeModalProject()) this.closeProjectModal();
+    if (this.isMobileMenuOpen()) this.isMobileMenuOpen.set(false);
   }
 }

@@ -1,0 +1,69 @@
+<div class="developer-core-wrapper">
+  <!-- 3D Canvas Viewport -->
+  <div class="canvas-viewport" #canvasContainer>
+    <!-- Viewport overlay controls -->
+    <div class="viewport-hud">
+      <div class="hud-status">
+        <span class="hud-indicator"></span>
+        <span class="hud-text font-code">CORE_STATUS // ACTIVE</span>
+      </div>
+
+      <button
+        type="button"
+        class="explode-toggle-btn font-code"
+        [class.active]="isExploded()"
+        (click)="toggleExploded()"
+        title="Toggle Exploded Layer View"
+      >
+        <span class="btn-glyph">{{ isExploded() ? '⊟' : '⊞' }}</span>
+        <span>{{ isExploded() ? 'COLLAPSE' : 'EXPLODE LAYERS' }}</span>
+      </button>
+    </div>
+
+    <!-- Interactive Hint -->
+    <div class="interactive-hint font-code">
+      <span>✦ DRAG / HOVER TO ROTATE // CLICK TO EXPAND</span>
+    </div>
+  </div>
+
+  <!-- Layer Selection Tabs & Details Card -->
+  <div class="core-details-panel glass-card">
+    <!-- Layer Tabs -->
+    <div class="layer-tabs" role="tablist">
+      @for (layer of layers; track layer.id; let idx = $index) {
+        <button
+          type="button"
+          class="layer-tab-btn"
+          [class.active]="idx === activeLayerIndex()"
+          (click)="selectLayer(idx)"
+          [style.--layer-color]="layer.color"
+        >
+          <span class="tab-number font-code">0{{ layer.id }}</span>
+          <span class="tab-label">{{ layer.name }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Active Layer Deep Dive -->
+    @let current = layers[activeLayerIndex()];
+    <div class="active-layer-info">
+      <div class="layer-header">
+        <div class="layer-title-group">
+          <span class="layer-category font-code" [style.color]="current.color">
+            // {{ current.category }}
+          </span>
+          <h4 class="layer-name font-display">{{ current.name }}</h4>
+        </div>
+        <div class="layer-swatch" [style.background-color]="current.color"></div>
+      </div>
+
+      <p class="layer-desc font-body">{{ current.description }}</p>
+
+      <div class="layer-tech-pills">
+        @for (tech of current.technologies; track tech) {
+          <span class="tech-pill font-code">{{ tech }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</div>

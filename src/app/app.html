@@ -1,87 +1,127 @@
-<!-- Floating Toast Notification -->
+<!-- ==========================================================================
+     FLOATING TOAST NOTIFICATION
+     ========================================================================== -->
 @if (toastMessage()) {
-  <div class="toast-popup" role="status" aria-live="polite">
+  <div class="toast-popup glass-panel" role="status" aria-live="polite">
     <span class="toast-icon">✨</span>
-    <span class="toast-text">{{ toastMessage() }}</span>
+    <span class="toast-text font-body">{{ toastMessage() }}</span>
   </div>
 }
 
-<!-- Central Portfolio Card -->
-<main class="portfolio-container" id="home">
-  <!-- NAVIGATION BAR -->
-  <header class="navbar">
-    <div class="nav-brand" (click)="navigateTo('home')">
-      <!-- 3D Isometric Grass Block Logo -->
-      <div class="grass-block-logo" aria-hidden="true">
-        <svg viewBox="0 0 32 32" class="block-svg">
-          <!-- Top Grass Face -->
-          <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
-          <polygon points="12,6 18,9 16,10 10,7" fill="#80C872" />
-          <polygon points="20,7 24,9 22,10 18,8" fill="#56944A" />
-          <!-- Left Dirt Face -->
-          <polygon points="2,9 16,16 16,29 2,22" fill="#865731" />
-          <!-- Left Grass Overhang -->
-          <polygon points="2,9 16,16 16,19 12,17 10,18 6,15 2,16" fill="#6BAF5D" />
-          <!-- Right Dirt Face -->
-          <polygon points="16,16 30,9 30,22 16,29" fill="#6B4323" />
-          <!-- Right Grass Overhang -->
-          <polygon points="16,16 30,9 30,16 26,14 24,16 20,14 16,18" fill="#56944A" />
-        </svg>
+<!-- ==========================================================================
+     FLOATING GLASS NAVIGATION (ONLY ONE NAVBAR)
+     ========================================================================== -->
+<header class="floating-nav-container" [class.scrolled]="isScrolled()">
+  <nav class="glass-nav glass-panel">
+    <!-- Brand Logo -->
+    <a href="javascript:void(0)" class="nav-brand" (click)="scrollTo('home')">
+      <div class="brand-monogram">
+        <span class="monogram-text font-display">EN</span>
+        <span class="brand-pulse-dot"></span>
       </div>
-      <span class="brand-text">Blockfolio</span>
+      <div class="brand-meta">
+        <span class="brand-name font-display">E-Nat</span>
+        <span class="brand-role font-code">SENIOR DEV</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links">
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'home'"
+        (click)="scrollTo('home')"
+      >
+        <span>Home</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'about'"
+        (click)="scrollTo('about')"
+      >
+        <span>About</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'projects'"
+        (click)="scrollTo('projects')"
+      >
+        <span>Projects</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'tech-stack'"
+        (click)="scrollTo('tech-stack')"
+      >
+        <span>Tech Stack</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'experience'"
+        (click)="scrollTo('experience')"
+      >
+        <span>Experience</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'journal'"
+        (click)="scrollTo('journal')"
+      >
+        <span>Journal</span>
+      </button>
+      <button
+        type="button"
+        class="nav-link font-body"
+        [class.active]="activeSection() === 'contact'"
+        (click)="scrollTo('contact')"
+      >
+        <span>Contact</span>
+      </button>
     </div>
 
-    <!-- Navigation Links -->
-    <nav class="nav-links">
-      <a
-        href="javascript:void(0)"
-        class="nav-item"
-        [class.active]="activeNav() === 'home'"
-        (click)="navigateTo('home')"
-      >
-        Home
-      </a>
-      <a
-        href="javascript:void(0)"
-        class="nav-item"
-        [class.active]="activeNav() === 'projects'"
-        (click)="navigateTo('projects')"
-      >
-        Projects
-      </a>
-      <a
-        href="javascript:void(0)"
-        class="nav-item"
-        [class.active]="activeNav() === 'about'"
-        (click)="navigateTo('about')"
-      >
-        About
-      </a>
-      <a
-        href="javascript:void(0)"
-        class="nav-item"
-        [class.active]="activeNav() === 'design-system'"
-        (click)="navigateTo('design-system')"
-      >
-        Journal
-      </a>
-      <a
-        href="javascript:void(0)"
-        class="nav-item"
-        [class.active]="activeNav() === 'contact'"
-        (click)="openContact()"
-      >
-        Contact
-      </a>
-    </nav>
-
-    <!-- Nav Actions -->
+    <!-- Nav Utilities & CTA -->
     <div class="nav-actions">
+      <!-- Theme Toggle (Dark / Light) -->
+      <button
+        type="button"
+        class="btn-icon-circle theme-toggle-btn"
+        (click)="toggleTheme()"
+        [title]="'Switch to ' + (currentTheme() === 'dark' ? 'Light' : 'Dark') + ' Mode'"
+        aria-label="Toggle Theme"
+      >
+        @if (currentTheme() === 'dark') {
+          <!-- Sun Icon -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        } @else {
+          <!-- Moon Icon -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        }
+      </button>
+
       <!-- Audio FX Toggle -->
       <button
-        class="sound-toggle-btn"
+        type="button"
+        class="btn-icon-circle sound-toggle-btn"
         (click)="toggleSound()"
-        [title]="sound.isSoundEnabled() ? 'Mute Sound FX' : 'Enable Sound FX'"
+        [title]="sound.isSoundEnabled() ? 'Mute Interaction Sounds' : 'Enable Interaction Sounds'"
         aria-label="Toggle Sound Effects"
       >
         @if (sound.isSoundEnabled()) {
@@ -95,564 +135,639 @@
         }
       </button>
 
-      <!-- Let's Build CTA -->
-      <button class="btn-primary lets-build-btn" (click)="openContact()">
-        <span>Let's Build</span>
-        <span class="cta-arrow">↗</span>
+      <!-- Let's Talk CTA Button -->
+      <button type="button" class="btn-primary nav-cta-btn" (click)="scrollTo('contact')">
+        <span>Let's Talk</span>
+        <span class="arrow-icon">↗</span>
+      </button>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        type="button"
+        class="mobile-menu-toggle btn-icon-circle"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle Mobile Menu"
+      >
+        <span class="hamburger-bar" [class.open]="isMobileMenuOpen()"></span>
       </button>
     </div>
-  </header>
+  </nav>
 
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-    <div class="hero-content">
-      <span class="section-tagline">A CREATIVE PORTFOLIO</span>
+  <!-- Mobile Drawer Menu -->
+  @if (isMobileMenuOpen()) {
+    <div class="mobile-drawer-backdrop" (click)="isMobileMenuOpen.set(false)">
+      <div class="mobile-drawer glass-panel" (click)="$event.stopPropagation()">
+        <div class="mobile-drawer-header">
+          <span class="brand-name font-display">Navigation</span>
+          <button type="button" class="btn-icon-circle" (click)="isMobileMenuOpen.set(false)">✕</button>
+        </div>
 
-      <h1 class="hero-title font-pixel">
-        <span class="line-build">Build</span>
-        <span class="line-create">Create</span>
-        <span class="line-explore">
-          Explore
-          <!-- Pixel Leaf Icon -->
-          <span class="pixel-leaf" aria-hidden="true">
-            <svg viewBox="0 0 20 20" class="leaf-svg">
-              <rect x="8" y="2" width="4" height="4" fill="#6BAF5D" />
-              <rect x="12" y="2" width="4" height="4" fill="#80C872" />
-              <rect x="4" y="6" width="4" height="4" fill="#56944A" />
-              <rect x="8" y="6" width="4" height="4" fill="#6BAF5D" />
-              <rect x="12" y="6" width="4" height="4" fill="#80C872" />
-              <rect x="16" y="6" width="4" height="4" fill="#6BAF5D" />
-              <rect x="4" y="10" width="4" height="4" fill="#56944A" />
-              <rect x="8" y="10" width="4" height="4" fill="#6BAF5D" />
-              <rect x="12" y="10" width="4" height="4" fill="#56944A" />
-              <rect x="8" y="14" width="4" height="4" fill="#3E6B34" />
-            </svg>
-          </span>
-        </span>
-      </h1>
+        <div class="mobile-drawer-links">
+          <button type="button" (click)="scrollTo('home')">Home</button>
+          <button type="button" (click)="scrollTo('about')">About</button>
+          <button type="button" (click)="scrollTo('projects')">Projects</button>
+          <button type="button" (click)="scrollTo('tech-stack')">Tech Stack</button>
+          <button type="button" (click)="scrollTo('experience')">Experience</button>
+          <button type="button" (click)="scrollTo('journal')">Journal</button>
+          <button type="button" (click)="scrollTo('contact')">Contact</button>
+        </div>
 
-      <p class="hero-description">
-        A portfolio crafted with the spirit of creativity, exploration and building new ideas.
-      </p>
-
-      <div class="hero-actions">
-        <button class="btn-primary" (click)="navigateTo('projects')">
-          <span>Explore Projects</span>
-          <span class="arrow-icon">→</span>
-        </button>
-
-        <button class="btn-reel" (click)="openReel()">
-          <span class="play-circle">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-              <polygon points="7,4 20,12 7,20" />
-            </svg>
-          </span>
-          <span class="reel-text">Watch Reel</span>
-        </button>
+        <div class="mobile-drawer-footer">
+          <button type="button" class="btn-primary w-full" (click)="scrollTo('contact')">
+            <span>Contact Me</span>
+            <span class="arrow-icon">→</span>
+          </button>
+        </div>
       </div>
     </div>
+  }
+</header>
 
-    <!-- Hero Artwork Landscape -->
-    <div class="hero-visual">
-      <div class="hero-image-wrapper">
-        <img
-          src="/assets/images/hero-landscape.jpg"
-          alt="Minecraft character in red cape sitting with loyal wolf on a cliff overlooking a mountain castle and waterfall"
-          class="hero-artwork-img"
-        />
-        <!-- Atmospheric lighting gradient overlay -->
-        <div class="artwork-overlay"></div>
+<!-- ==========================================================================
+     MAIN PORTFOLIO CONTENT
+     ========================================================================== -->
+<main class="portfolio-main">
+
+  <!-- ========================================================================
+       1. HERO SECTION
+       ======================================================================== -->
+  <section class="hero-section" id="home">
+    <div class="section-container hero-grid">
+      <!-- Left Column: Introduction & Headline -->
+      <div class="hero-text-col">
+        <div class="badge-pill hero-status-badge">
+          <span class="dot-pulse"></span>
+          <span>{{ portfolio.developerInfo.availability }}</span>
+        </div>
+
+        <h1 class="hero-headline font-display">
+          Building<br />
+          <span class="headline-gradient">Digital</span><br />
+          Experiences.
+        </h1>
+
+        <p class="hero-summary font-body">
+          {{ portfolio.developerInfo.bio }}
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hero-cta-group">
+          <button type="button" class="btn-primary" (click)="scrollTo('projects')">
+            <span>Explore Projects</span>
+            <span class="arrow-icon">→</span>
+          </button>
+
+          <button type="button" class="btn-secondary" (click)="scrollTo('contact')">
+            <span>Contact Me</span>
+          </button>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="hero-metrics-strip">
+          <div class="metric-item">
+            <span class="metric-value font-display">6+</span>
+            <span class="metric-label font-body">Years Engineering</span>
+          </div>
+          <div class="metric-separator"></div>
+          <div class="metric-item">
+            <span class="metric-value font-display">30+</span>
+            <span class="metric-label font-body">Shipped Apps</span>
+          </div>
+          <div class="metric-separator"></div>
+          <div class="metric-item">
+            <span class="metric-value font-display">99.9%</span>
+            <span class="metric-label font-body">System Uptime</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive 3D Developer Core -->
+      <div class="hero-3d-col">
+        <app-developer-core></app-developer-core>
       </div>
     </div>
   </section>
 
-  <!-- WAVE DIVIDER -->
-  <div class="section-divider-curve">
-    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-      <path d="M0,0 C300,45 800,55 1200,10 L1200,60 L0,60 Z" fill="#ffffff" />
-    </svg>
-  </div>
+  <!-- ========================================================================
+       2. ABOUT SECTION
+       ======================================================================== -->
+  <section class="about-section section-padding" id="about">
+    <div class="section-container about-grid">
+      <!-- Left: Profile Composition Card -->
+      <div class="about-profile-col">
+        <div class="profile-composition-card glass-panel">
+          <div class="profile-header">
+            <div class="avatar-ring">
+              <span class="avatar-initials font-display">EN</span>
+            </div>
+            <div class="profile-meta">
+              <h3 class="profile-name font-display">{{ portfolio.developerInfo.name }}</h3>
+              <span class="profile-title font-code">{{ portfolio.developerInfo.title }}</span>
+            </div>
+          </div>
 
-  <!-- ABOUT ME SECTION -->
-  <section class="about-section" id="about">
-    <!-- Left: Overlapping Cabin & Creeper Cards -->
-    <div class="about-visuals">
-      <div class="cabin-card" (click)="openAboutModal()">
-        <img
-          src="/assets/images/cabin.jpg"
-          alt="Warm illuminated wooden Minecraft cabin with lanterns and fence"
-          class="cabin-img"
-        />
-        <div class="cabin-badge font-pixel">Cozy Haven</div>
-      </div>
+          <div class="philosophy-quote">
+            <span class="quote-glyph">“</span>
+            <p class="quote-text font-body">
+              Code as Craft: where algorithmic precision meets human-centered kinetic design. Every micro-interaction is an opportunity to delight.
+            </p>
+          </div>
 
-      <div class="creeper-card" (click)="openAboutModal()" title="Meet our peaceful mascot!">
-        <img
-          src="/assets/images/creeper.jpg"
-          alt="Cute green Minecraft Creeper face card in meadow"
-          class="creeper-img"
-        />
-        <div class="pulse-ring"></div>
-      </div>
-    </div>
-
-    <!-- Right: Content & Pickaxe Watermark -->
-    <div class="about-content">
-      <!-- Pixel Pickaxe Watermark -->
-      <div class="pickaxe-watermark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" class="pickaxe-svg">
-          <!-- Stepped Pixel Pickaxe head -->
-          <rect x="50" y="10" width="8" height="8" fill="#EAE3D9" />
-          <rect x="58" y="10" width="8" height="8" fill="#EAE3D9" />
-          <rect x="66" y="14" width="8" height="8" fill="#EAE3D9" />
-          <rect x="74" y="20" width="8" height="8" fill="#EAE3D9" />
-          <rect x="80" y="28" width="8" height="8" fill="#EAE3D9" />
-          <rect x="82" y="36" width="8" height="8" fill="#EAE3D9" />
-          
-          <rect x="42" y="14" width="8" height="8" fill="#EAE3D9" />
-          <rect x="36" y="20" width="8" height="8" fill="#EAE3D9" />
-          <rect x="28" y="28" width="8" height="8" fill="#EAE3D9" />
-          <rect x="22" y="36" width="8" height="8" fill="#EAE3D9" />
-
-          <!-- Pickaxe Handle -->
-          <rect x="50" y="26" width="8" height="8" fill="#D8CFBF" />
-          <rect x="44" y="34" width="8" height="8" fill="#D8CFBF" />
-          <rect x="38" y="42" width="8" height="8" fill="#D8CFBF" />
-          <rect x="32" y="50" width="8" height="8" fill="#D8CFBF" />
-          <rect x="26" y="58" width="8" height="8" fill="#D8CFBF" />
-          <rect x="20" y="66" width="8" height="8" fill="#D8CFBF" />
-          <rect x="14" y="74" width="8" height="8" fill="#D8CFBF" />
-        </svg>
-      </div>
-
-      <span class="section-tagline">ABOUT ME</span>
-
-      <h2 class="about-title font-pixel">A Creative Builder</h2>
-
-      <p class="about-description">
-        Designing, developing and bringing ideas to life, one block at a time.
-      </p>
-
-      <button class="know-more-btn" (click)="openAboutModal()">
-        <span>Know More</span>
-        <span class="arrow-right">→</span>
-      </button>
-
-      <!-- Mini stats strip -->
-      <div class="builder-stats">
-        <div class="stat-item">
-          <span class="stat-number font-pixel">1,400+</span>
-          <span class="stat-label">Hours Built</span>
+          <!-- Core Values -->
+          <div class="core-values-list">
+            <div class="value-item">
+              <span class="value-dot"></span>
+              <span class="value-title font-code">01 // PERFORMANCE FIRST</span>
+            </div>
+            <div class="value-item">
+              <span class="value-dot"></span>
+              <span class="value-title font-code">02 // RESILIENT ARCHITECTURE</span>
+            </div>
+            <div class="value-item">
+              <span class="value-dot"></span>
+              <span class="value-title font-code">03 // ACCESSIBLE MOTION DESIGN</span>
+            </div>
+          </div>
         </div>
-        <div class="stat-item">
-          <span class="stat-number font-pixel">85+</span>
-          <span class="stat-label">Biomes Mastered</span>
+      </div>
+
+      <!-- Right: Narrative & Engineering Focus -->
+      <div class="about-narrative-col">
+        <span class="section-prefix font-code">// 01. ABOUT ME</span>
+        <h2 class="section-heading font-display">
+          Bridging Structural Rigor With Expressive Interaction
+        </h2>
+
+        <div class="narrative-body font-body">
+          <p>
+            With over six years of professional experience across modern web and mobile platforms, I specialize in building high-performance single-page architectures, distributed reactive microservices, and immersive 3D WebGL interfaces.
+          </p>
+          <p>
+            My engineering philosophy centers around maintainable TypeScript codebases, clean design system token governance, and pushing the boundaries of what is possible in the browser with Angular Signals, RxJS streams, and custom Three.js shaders.
+          </p>
         </div>
-        <div class="stat-item">
-          <span class="stat-number font-pixel">120K</span>
-          <span class="stat-label">Blocks Placed</span>
+
+        <!-- Highlights Grid -->
+        <div class="about-highlights-grid">
+          <div class="highlight-box glass-card">
+            <span class="highlight-number font-display">45%</span>
+            <span class="highlight-desc font-body">Average bundle reduction on legacy Angular enterprise migrations</span>
+          </div>
+          <div class="highlight-box glass-card">
+            <span class="highlight-number font-display">60 FPS</span>
+            <span class="highlight-desc font-body">Target performance standard across all 3D WebGL scenes</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED PROJECTS SECTION -->
-  <section class="projects-section" id="projects">
-    <!-- Header with flanking divider lines -->
-    <div class="section-header-centered">
-      <div class="divider-line"></div>
-      <h3 class="section-title-sm">FEATURED PROJECTS</h3>
-      <div class="divider-line"></div>
-    </div>
+  <!-- ========================================================================
+       3. PROJECTS SECTION
+       ======================================================================== -->
+  <section class="projects-section section-padding" id="projects">
+    <div class="section-container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-prefix font-code">// 02. SELECTED WORKS</span>
+          <h2 class="section-heading font-display">Featured Projects & Systems</h2>
+        </div>
 
-    <!-- Projects Grid / Carousel -->
-    <div class="projects-carousel-container">
-      <div class="projects-grid">
-        @for (project of projects(); track project.id; let idx = $index) {
-          <div
-            class="project-card"
-            [class.active-card]="idx === activeProjectIndex()"
-            (click)="openProject(project)"
-            tabindex="0"
-            (keydown.enter)="openProject(project)"
-          >
-            <div class="project-img-container">
-              <img [src]="project.image" [alt]="project.title" class="project-img" />
-              <div class="project-card-overlay">
-                <span class="view-tag font-pixel">Inspect</span>
+        <!-- Category Filters -->
+        <div class="category-filters" role="tablist">
+          @for (cat of projectCategories; track cat) {
+            <button
+              type="button"
+              class="filter-tab-btn font-code"
+              [class.active]="selectedProjectCategory() === cat"
+              (click)="setProjectCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-showcase-grid">
+        @for (project of filteredProjects(); track project.id) {
+          <article class="project-showcase-card glass-card">
+            <!-- Project Image Banner -->
+            <div class="project-media-wrapper" (click)="openProjectModal(project)">
+              <img [src]="project.image" [alt]="project.title" class="project-preview-img" />
+              <div class="project-media-overlay">
+                <span class="btn-primary inspect-btn font-code">INSPECT CASE STUDY ↗</span>
+              </div>
+              <span class="project-category-badge font-code">{{ project.category }}</span>
+            </div>
+
+            <!-- Project Body -->
+            <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-metric font-code">{{ project.metrics }}</span>
+                <span class="project-year font-code">{{ project.completionYear }}</span>
+              </div>
+
+              <h3 class="project-title font-display" (click)="openProjectModal(project)">
+                {{ project.title }}
+              </h3>
+
+              <p class="project-desc font-body">
+                {{ project.description }}
+              </p>
+
+              <!-- Tags -->
+              <div class="project-tags">
+                @for (tag of project.tags; track tag) {
+                  <span class="tech-tag font-code">{{ tag }}</span>
+                }
+              </div>
+
+              <!-- Action Links -->
+              <div class="project-actions">
+                <a
+                  [href]="project.demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn"
+                >
+                  <span>Live Demo</span>
+                  <span class="arrow-glyph">↗</span>
+                </a>
+                <a
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn secondary"
+                >
+                  <span>GitHub</span>
+                  <span class="arrow-glyph">↗</span>
+                </a>
               </div>
             </div>
-            <div class="project-info">
-              <h4 class="project-card-title font-pixel">{{ project.title }}</h4>
-              <span class="project-card-biome">{{ project.biome }}</span>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. TECH STACK SECTION
+       ======================================================================== -->
+  <section class="tech-section section-padding" id="tech-stack">
+    <div class="section-container">
+      <div class="section-header-centered">
+        <span class="section-prefix font-code">// 03. CAPABILITIES</span>
+        <h2 class="section-heading font-display">Interactive Technology Showcase</h2>
+        <p class="section-subheading font-body">
+          A disciplined production skillset spanning client-side reactive architectures, cross-platform mobile, distributed backends, and cloud infrastructure.
+        </p>
+
+        <!-- Tech Category Tabs -->
+        <div class="tech-filter-tabs">
+          @for (cat of techCategories; track cat) {
+            <button
+              type="button"
+              class="tech-tab-btn font-code"
+              [class.active]="selectedTechCategory() === cat"
+              (click)="setTechCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="skills-showcase-grid">
+        @for (skill of filteredTechSkills(); track skill.name) {
+          <div class="skill-card glass-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box">
+                <span class="skill-icon-bullet">✦</span>
+              </div>
+              <div class="skill-meta">
+                <h4 class="skill-name font-display">{{ skill.name }}</h4>
+                <span class="skill-domain font-code">{{ skill.category }} • {{ skill.experience }}</span>
+              </div>
+            </div>
+
+            <p class="skill-highlight font-body">
+              {{ skill.highlight }}
+            </p>
+
+            <div class="skill-tier-footer">
+              <span class="tier-badge font-code">
+                PROFICIENCY: {{ skill.proficiency }}%
+              </span>
             </div>
           </div>
         }
       </div>
-
-      <!-- Carousel Right Arrow Button -->
-      <button
-        class="carousel-next-btn btn-circle-solid"
-        (click)="nextProject()"
-        title="Next Project"
-        aria-label="Next Project"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
-        </svg>
-      </button>
     </div>
   </section>
 
-  <!-- QUOTE CALLOUT BANNER -->
-  <section class="quote-banner-section">
-    <div class="quote-card">
-      <div class="quote-content">
-        <!-- Giant Green Quote Mark -->
-        <span class="quote-mark">“</span>
-        
-        <h3 class="quote-text font-pixel">
-          Build small<br />
-          ideas into<br />
-          big worlds. <span class="quote-dash">—</span>
-        </h3>
-      </div>
+  <!-- ========================================================================
+       5. EXPERIENCE & EDUCATION SECTION
+       ======================================================================== -->
+  <section class="experience-section section-padding" id="experience">
+    <div class="section-container experience-grid">
+      <!-- Left: Professional Timeline -->
+      <div class="timeline-col">
+        <span class="section-prefix font-code">// 04. TRAJECTORY</span>
+        <h2 class="section-heading font-display">Professional Experience</h2>
 
-      <!-- Panoramic Mountain Biome Image -->
-      <div class="quote-visual">
-        <img
-          src="/assets/images/quote-landscape.jpg"
-          alt="Sprawling panoramic Minecraft mountain peaks with green hills and pine forests"
-          class="quote-landscape-img"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- DESIGN SYSTEM / STYLE GUIDE FOOTER CARD -->
-  <footer class="design-system-card" id="design-system">
-    <div class="design-system-grid">
-      <!-- 1. COLOR PALETTE -->
-      <div class="ds-column ds-palette">
-        <h4 class="ds-header">COLOR PALETTE</h4>
-        <div class="palette-swatches">
-          @for (color of colorSwatches(); track color.hex) {
-            <div
-              class="swatch-item"
-              (click)="copyColor(color)"
-              [title]="'Click to copy ' + color.hex"
-            >
-              <div
-                class="swatch-chip"
-                [style.background-color]="color.hex"
-                [class.swatch-border]="color.hex === '#F9FAFB'"
-              >
-                @if (color.copied) {
-                  <span class="swatch-check">✓</span>
-                }
+        <div class="timeline-container">
+          @for (item of portfolio.experience(); track item.company) {
+            <div class="timeline-item glass-card">
+              <div class="timeline-indicator">
+                <div class="indicator-dot"></div>
+                <div class="indicator-line"></div>
               </div>
-              <span class="swatch-hex font-inter">{{ color.hex }}</span>
+
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <span class="timeline-period font-code">{{ item.period }} • {{ item.type }}</span>
+                  <h3 class="timeline-role font-display">{{ item.role }}</h3>
+                  <h4 class="timeline-company font-body">{{ item.company }} // {{ item.location }}</h4>
+                </div>
+
+                <p class="timeline-desc font-body">{{ item.description }}</p>
+
+                <ul class="timeline-achievements font-body">
+                  @for (ach of item.achievements; track ach) {
+                    <li>{{ ach }}</li>
+                  }
+                </ul>
+
+                <div class="timeline-tags">
+                  @for (tech of item.techStack; track tech) {
+                    <span class="tech-tag font-code">{{ tech }}</span>
+                  }
+                </div>
+              </div>
             </div>
           }
         </div>
       </div>
 
-      <!-- 2. TYPOGRAPHY -->
-      <div class="ds-column ds-typography">
-        <h4 class="ds-header">TYPOGRAPHY</h4>
-        
-        <div class="typo-group">
-          <div class="typo-row">
-            <span class="typo-sample font-pixel">Aa</span>
-            <div class="typo-meta">
-              <strong class="font-pixel typo-name">Minecraftia</strong>
-              <span class="typo-usage">(Headings)</span>
+      <!-- Right: Education & Certifications -->
+      <div class="education-col">
+        <span class="section-prefix font-code">// ACCREDITATIONS</span>
+        <h2 class="section-heading font-display">Education & Credentials</h2>
+
+        <div class="education-cards">
+          @for (edu of portfolio.education(); track edu.degree) {
+            <div class="edu-card glass-card">
+              <span class="edu-period font-code">{{ edu.period }}</span>
+              <h3 class="edu-degree font-display">{{ edu.degree }}</h3>
+              <h4 class="edu-inst font-body">{{ edu.institution }}</h4>
+              <p class="edu-details font-body">{{ edu.details }}</p>
             </div>
-          </div>
-
-          <div class="typo-row">
-            <span class="typo-sample font-inter">Aa</span>
-            <div class="typo-meta">
-              <strong class="font-inter typo-name">Inter</strong>
-              <span class="typo-usage">(Body &amp; UI)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. UI COMPONENTS -->
-      <div class="ds-column ds-components">
-        <h4 class="ds-header">UI COMPONENTS</h4>
-
-        <!-- Buttons Row -->
-        <div class="components-buttons-row">
-          <button class="btn-primary" (click)="openContact()">
-            <span>Primary Button</span>
-            <span class="arrow-icon">→</span>
-          </button>
-
-          <button class="btn-secondary" (click)="openAboutModal()">
-            <span>Secondary</span>
-          </button>
-        </div>
-
-        <!-- Controls Row: Arrows, Play, Pagination Dots -->
-        <div class="components-controls-row">
-          <div class="circle-buttons-group">
-            <button
-              class="btn-circle"
-              (click)="prevProject()"
-              title="Previous Item"
-              aria-label="Previous"
-            >
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-              </svg>
-            </button>
-
-            <button
-              class="btn-circle"
-              (click)="nextProject()"
-              title="Next Item"
-              aria-label="Next"
-            >
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
-              </svg>
-            </button>
-
-            <button
-              class="btn-circle"
-              (click)="openReel()"
-              title="Watch Reel"
-              aria-label="Play"
-            >
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                <polygon points="8,5 19,12 8,19"/>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Pagination Dots matching mockup -->
-          <div class="pagination-dots">
-            @for (project of projects(); track project.id; let idx = $index) {
-              <button
-                class="dot"
-                [class.active]="idx === activeDotIndex()"
-                (click)="setProjectIndex(idx)"
-                [attr.aria-label]="'Go to item ' + (idx + 1)"
-              ></button>
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-</main>
-
-<!-- PROJECT DETAILS MODAL -->
-@if (selectedProject()) {
-  <div class="modal-backdrop" (click)="closeProjectModal()">
-    <div class="modal-card" (click)="$event.stopPropagation()">
-      <button class="modal-close-btn" (click)="closeProjectModal()">✕</button>
-      
-      <div class="modal-media">
-        <img [src]="selectedProject()!.image" [alt]="selectedProject()!.title" class="modal-img" />
-        <span class="modal-biome-tag font-pixel">{{ selectedProject()!.biome }}</span>
-      </div>
-
-      <div class="modal-body">
-        <h2 class="modal-title font-pixel">{{ selectedProject()!.title }}</h2>
-        <h4 class="modal-subtitle">{{ selectedProject()!.subtitle }}</h4>
-        
-        <p class="modal-desc">{{ selectedProject()!.description }}</p>
-
-        <div class="modal-stats-grid">
-          <div class="modal-stat">
-            <span class="stat-title">Blocks Estimated</span>
-            <span class="stat-value font-pixel">{{ selectedProject()!.blocksUsed }}</span>
-          </div>
-          <div class="modal-stat">
-            <span class="stat-title">Completion Time</span>
-            <span class="stat-value font-pixel">{{ selectedProject()!.completionTime }}</span>
-          </div>
-        </div>
-
-        <div class="modal-tags">
-          @for (tag of selectedProject()!.tags; track tag) {
-            <span class="tag-pill">#{{ tag }}</span>
           }
         </div>
-
-        <div class="modal-actions">
-          <button class="btn-primary" (click)="openContact(); closeProjectModal()">
-            <span>Inquire About Similar Build</span>
-            <span class="arrow-icon">→</span>
-          </button>
-          <button class="btn-secondary" (click)="closeProjectModal()">Close</button>
-        </div>
       </div>
     </div>
-  </div>
-}
+  </section>
 
-<!-- WATCH REEL MODAL -->
-@if (isReelOpen()) {
-  <div class="modal-backdrop" (click)="closeReel()">
-    <div class="modal-card reel-modal" (click)="$event.stopPropagation()">
-      <button class="modal-close-btn" (click)="closeReel()">✕</button>
-      
-      <div class="reel-container">
-        <div class="reel-video-placeholder">
-          <img
-            src="/assets/images/hero-landscape.jpg"
-            alt="Cinematic Minecraft World Reel"
-            class="reel-poster"
-          />
-          <div class="reel-play-overlay">
-            <div class="animated-soundwave">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <p class="reel-status font-pixel">Cinematic Showcase Playing</p>
-            <p class="reel-caption font-inter">"Crafting worlds, capturing light and storytelling in blocks."</p>
-          </div>
-        </div>
+  <!-- ========================================================================
+       6. JOURNAL / INSIGHTS SECTION
+       ======================================================================== -->
+  <section class="journal-section section-padding" id="journal">
+    <div class="section-container">
+      <div class="section-header-centered">
+        <span class="section-prefix font-code">// 05. THOUGHT LEADERSHIP</span>
+        <h2 class="section-heading font-display">Engineering Articles & Notes</h2>
       </div>
 
-      <div class="modal-body">
-        <h3 class="modal-title font-pixel">Blockfolio Creative Reel 2026</h3>
-        <p class="modal-desc">
-          A showcase compilation of architectural landmarks, redstone automation contraptions, and breathtaking custom terraformed biomes.
+      <div class="articles-grid">
+        @for (art of portfolio.journalArticles(); track art.id) {
+          <article class="article-card glass-card">
+            <div class="article-meta font-code">
+              <span>{{ art.date }}</span>
+              <span>•</span>
+              <span>{{ art.readTime }}</span>
+            </div>
+
+            <h3 class="article-title font-display">{{ art.title }}</h3>
+            <p class="article-summary font-body">{{ art.summary }}</p>
+
+            <div class="article-tags">
+              @for (tag of art.tags; track tag) {
+                <span class="tech-tag font-code">{{ tag }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. CONTACT SECTION
+       ======================================================================== -->
+  <section class="contact-section section-padding" id="contact">
+    <div class="section-container contact-wrapper glass-panel">
+      <!-- Left: Contact Coordinates -->
+      <div class="contact-info-col">
+        <span class="section-prefix font-code">// 06. INITIATE TRANSMISSION</span>
+        <h2 class="section-heading font-display">Let's Build Something Exceptional</h2>
+        <p class="contact-sub font-body">
+          Currently open to high-impact Staff / Senior engineering roles, technical advisory, and bespoke creative development projects.
         </p>
-        <div class="modal-actions">
-          <button class="btn-primary" (click)="closeReel(); openContact()">
-            <span>Commission a Build</span>
-            <span class="arrow-icon">→</span>
-          </button>
+
+        <div class="contact-channels">
+          <div class="channel-row">
+            <span class="channel-label font-code">DIRECT EMAIL</span>
+            <a [href]="'mailto:' + portfolio.developerInfo.email" class="channel-link font-display">
+              {{ portfolio.developerInfo.email }} ↗
+            </a>
+          </div>
+
+          <div class="channel-row">
+            <span class="channel-label font-code">GITHUB</span>
+            <a [href]="portfolio.developerInfo.github" target="_blank" rel="noopener noreferrer" class="channel-link font-display">
+              github.com/E-Nat ↗
+            </a>
+          </div>
+
+          <div class="channel-row">
+            <span class="channel-label font-code">LOCATION</span>
+            <span class="channel-text font-body">{{ portfolio.developerInfo.location }}</span>
+          </div>
+
+          <div class="channel-row">
+            <span class="channel-label font-code">RESPONSE TIME</span>
+            <span class="channel-text font-body">&lt; 24 Hours Guaranteed</span>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-}
 
-<!-- LET'S BUILD CONTACT MODAL -->
-@if (isContactOpen()) {
-  <div class="modal-backdrop" (click)="closeContact()">
-    <div class="modal-card contact-modal" (click)="$event.stopPropagation()">
-      <button class="modal-close-btn" (click)="closeContact()">✕</button>
-
-      <div class="modal-body">
-        <div class="contact-header">
-          <div class="grass-block-logo" aria-hidden="true">
-            <svg viewBox="0 0 32 32" class="block-svg">
-              <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
-              <polygon points="2,9 16,16 16,29 2,22" fill="#865731" />
-              <polygon points="16,16 30,9 30,22 16,29" fill="#6B4323" />
-            </svg>
-          </div>
-          <h2 class="modal-title font-pixel">Let's Build Together</h2>
-          <p class="modal-desc">Tell me about your world, server project, or architectural vision.</p>
-        </div>
-
-        @if (!contactSubmitted()) {
-          <form (submit)="submitContact(); $event.preventDefault()" class="contact-form">
+      <!-- Right: Interactive Contact Form -->
+      <div class="contact-form-col">
+        @if (!contactSent()) {
+          <form class="glass-form" (submit)="submitContactForm(); $event.preventDefault()">
             <div class="form-group">
-              <label for="c-name" class="form-label">Your Name / Gamertag</label>
+              <label for="form-name" class="form-label font-code">YOUR NAME *</label>
               <input
                 type="text"
-                id="c-name"
+                id="form-name"
                 name="name"
-                class="form-input"
-                [(ngModel)]="contactForm.name"
-                placeholder="e.g. Steve_Builder"
+                class="form-input font-body"
+                placeholder="Steve Jobs / Alex Chen"
+                [(ngModel)]="contactModel.name"
                 required
               />
             </div>
 
             <div class="form-group">
-              <label for="c-email" class="form-label">Email Address</label>
+              <label for="form-email" class="form-label font-code">YOUR EMAIL *</label>
               <input
                 type="email"
-                id="c-email"
+                id="form-email"
                 name="email"
-                class="form-input"
-                [(ngModel)]="contactForm.email"
-                placeholder="steve@minecraft.net"
+                class="form-input font-body"
+                placeholder="alex@company.com"
+                [(ngModel)]="contactModel.email"
                 required
               />
             </div>
 
             <div class="form-group">
-              <label for="c-biome" class="form-label">Desired Biome / Theme</label>
+              <label for="form-service" class="form-label font-code">COLLABORATION SCOPE</label>
               <select
-                id="c-biome"
-                name="biome"
-                class="form-select"
-                [(ngModel)]="contactForm.biome"
+                id="form-service"
+                name="service"
+                class="form-select font-body"
+                [(ngModel)]="contactModel.service"
               >
-                <option value="Plains Biome">Plains / Medieval Castle</option>
-                <option value="Cherry Biome">Cherry Grove / Japanese Pagoda</option>
-                <option value="Snowy Biome">Snowy Slopes / Ice Citadel</option>
-                <option value="Nether Biome">Nether / Blackstone Fortress</option>
-                <option value="Custom Terraforming">Full Custom Terraform Map</option>
+                <option value="Full-Stack Architecture">Full-Stack Web Architecture (Angular / Node)</option>
+                <option value="3D WebGL Development">3D WebGL / Three.js Interactive Development</option>
+                <option value="Mobile Application">Mobile Application (Flutter / Native)</option>
+                <option value="Enterprise Consulting">Senior Technical Consulting / Staff Role</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="c-message" class="form-label">Project Details</label>
+              <label for="form-message" class="form-label font-code">PROJECT DETAILS *</label>
               <textarea
-                id="c-message"
+                id="form-message"
                 name="message"
                 rows="4"
-                class="form-textarea"
-                [(ngModel)]="contactForm.message"
-                placeholder="Describe the scale, blocks, lore and features..."
+                class="form-textarea font-body"
+                placeholder="Outline your timeline, architectural challenges, or product vision..."
+                [(ngModel)]="contactModel.message"
                 required
               ></textarea>
             </div>
 
-            <div class="modal-actions">
-              <button type="submit" class="btn-primary w-full">
-                <span>Dispatch Carrier Pigeon 🕊️</span>
+            <button
+              type="submit"
+              class="btn-primary w-full submit-btn"
+              [disabled]="contactSending()"
+            >
+              @if (contactSending()) {
+                <span>TRANSMITTING MESSAGE...</span>
+              } @else {
+                <span>DISPATCH TRANSMISSION</span>
                 <span class="arrow-icon">→</span>
-              </button>
-            </div>
+              }
+            </button>
           </form>
         } @else {
-          <div class="success-message">
-            <div class="success-icon">⛏️</div>
-            <h4 class="font-pixel">Request Delivered!</h4>
-            <p>Your blueprint inquiry has been placed into the chest. I will respond within 24 hours!</p>
+          <div class="contact-success-state">
+            <div class="success-glyph font-display">✓</div>
+            <h3 class="success-heading font-display">Transmission Received</h3>
+            <p class="success-desc font-body">
+              Thank you for reaching out. Your message has been logged, and I will reply to you within 24 hours.
+            </p>
           </div>
         }
       </div>
     </div>
-  </div>
-}
+  </section>
 
-<!-- ABOUT BUILDER MODAL -->
-@if (isAboutModalOpen()) {
-  <div class="modal-backdrop" (click)="closeAboutModal()">
-    <div class="modal-card about-modal" (click)="$event.stopPropagation()">
-      <button class="modal-close-btn" (click)="closeAboutModal()">✕</button>
-
-      <div class="modal-media-duo">
-        <img src="/assets/images/cabin.jpg" alt="Cabin" class="modal-duo-img" />
-        <img src="/assets/images/creeper.jpg" alt="Creeper" class="modal-duo-avatar" />
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="portfolio-footer">
+    <div class="section-container footer-content">
+      <div class="footer-brand">
+        <div class="brand-monogram">
+          <span class="monogram-text font-display">EN</span>
+        </div>
+        <div class="footer-text">
+          <span class="footer-name font-display">E-Nat</span>
+          <span class="footer-copy font-body">Crafted with Angular 22 &amp; Three.js • 2026</span>
+        </div>
       </div>
 
-      <div class="modal-body">
-        <h2 class="modal-title font-pixel">About Blockfolio Creator</h2>
-        <h4 class="modal-subtitle">Architect • Level Designer • Terraformer</h4>
-        <p class="modal-desc">
-          Passionate about blending functional survival builds with breathtaking artistic aesthetics. Specialized in large-scale medieval fortresses, Asian traditional pagoda complexes, complex redstone sorting mechanisms, and fantasy biome terraforming.
+      <div class="footer-nav">
+        <button type="button" (click)="scrollTo('home')">Home</button>
+        <button type="button" (click)="scrollTo('about')">About</button>
+        <button type="button" (click)="scrollTo('projects')">Projects</button>
+        <button type="button" (click)="scrollTo('tech-stack')">Tech Stack</button>
+        <button type="button" (click)="scrollTo('contact')">Contact</button>
+      </div>
+
+      <button type="button" class="back-to-top-btn font-code" (click)="scrollTo('home')">
+        <span>↑ TOP</span>
+      </button>
+    </div>
+  </footer>
+</main>
+
+<!-- ==========================================================================
+     PROJECT CASE STUDY MODAL
+     ========================================================================== -->
+@if (activeModalProject()) {
+  <div class="modal-backdrop" (click)="closeProjectModal()">
+    <div class="modal-window glass-panel" (click)="$event.stopPropagation()">
+      <button type="button" class="btn-icon-circle modal-close-btn" (click)="closeProjectModal()">✕</button>
+
+      <div class="modal-hero-img-wrap">
+        <img [src]="activeModalProject()!.image" [alt]="activeModalProject()!.title" class="modal-hero-img" />
+        <span class="modal-category-tag font-code">{{ activeModalProject()!.category }}</span>
+      </div>
+
+      <div class="modal-body-content">
+        <div class="modal-header-meta font-code">
+          <span>{{ activeModalProject()!.metrics }}</span>
+          <span>// {{ activeModalProject()!.completionYear }}</span>
+        </div>
+
+        <h2 class="modal-title font-display">{{ activeModalProject()!.title }}</h2>
+        <h4 class="modal-subtitle font-code">{{ activeModalProject()!.subtitle }}</h4>
+
+        <p class="modal-description font-body">
+          {{ activeModalProject()!.description }}
         </p>
-        <div class="modal-actions">
-          <button class="btn-primary" (click)="closeAboutModal(); openContact()">
-            <span>Start a Project</span>
-            <span class="arrow-icon">→</span>
-          </button>
-          <button class="btn-secondary" (click)="closeAboutModal()">Close</button>
+
+        <div class="modal-tech-tags">
+          @for (tag of activeModalProject()!.tags; track tag) {
+            <span class="tech-tag font-code">{{ tag }}</span>
+          }
+        </div>
+
+        <div class="modal-action-row">
+          <a
+            [href]="activeModalProject()!.demoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            <span>Launch Live Experience</span>
+            <span class="arrow-icon">↗</span>
+          </a>
+          <a
+            [href]="activeModalProject()!.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            <span>View Source Code</span>
+            <span class="arrow-icon">↗</span>
+          </a>
         </div>
       </div>
     </div>
