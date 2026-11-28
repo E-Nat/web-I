@@ -14,7 +14,7 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
 
-export interface LayerInfo {
+export interface VisionaryLayer {
   id: number;
   name: string;
   category: string;
@@ -42,47 +42,52 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   public activeLayerIndex = signal<number>(0);
   public isLoaded = signal<boolean>(false);
 
-  // Five layers metadata matching user prompt
-  public readonly layers: LayerInfo[] = [
+  // Five Nexora Visionary architectural layers
+  public readonly layers: VisionaryLayer[] = [
     {
       id: 1,
-      name: 'Frontend Development',
-      category: 'User Interfaces & WebGL',
+      name: 'Spatial & 3D WebGL',
+      category: 'Real-Time Environments',
       color: '#6BAF5D',
-      description: 'Reactive client architecture, custom animations, 3D canvases, and fluid component systems.',
-      technologies: ['Angular 22', 'TypeScript', 'Three.js', 'RxJS', 'SCSS', 'Tailwind']
+      description:
+        'Procedural geometry synthesis, custom GLSL compute shaders, PBR physical materials, and volumetric lighting.',
+      technologies: ['Three.js', 'WebGL 2.0', 'GLSL Shaders', 'WebGPU', 'Spatial Meshes']
     },
     {
       id: 2,
-      name: 'Mobile Development',
-      category: 'Cross-Platform & Native',
+      name: 'Kinetic Interaction & Motion',
+      category: 'Sensory Micro-interactions',
       color: '#A7D8FF',
-      description: 'Adaptive touch UX, offline data synchronization, native mobile hardware bridges.',
-      technologies: ['Flutter', 'React Native', 'Ionic / Capacitor', 'Swift UI', 'Kotlin']
+      description:
+        'Spring physics, magnetic gesture dynamics, spatialized Web Audio feedback, and tactile micro-interactions.',
+      technologies: ['Angular 22', 'Kinetic Motion', 'Web Audio API', 'Fluid Typography', 'Touch Ergonomics']
     },
     {
       id: 3,
-      name: 'Backend Development',
-      category: 'APIs & Microservices',
+      name: 'Distributed Reactive Architecture',
+      category: 'Real-Time Telemetry',
       color: '#F5E6D3',
-      description: 'Fault-tolerant distributed backends, REST & GraphQL endpoints, real-time WebSockets.',
-      technologies: ['Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'Python / FastAPI', 'GraphQL']
+      description:
+        'Fine-grained reactive signals, streaming WebSocket telemetry pipelines, and resilient distributed microservices.',
+      technologies: ['Signals Engine', 'RxJS Streams', 'Node.js', 'Redis Pub/Sub', 'PostgreSQL']
     },
     {
       id: 4,
-      name: 'DevOps & Infrastructure',
-      category: 'Cloud & Containers',
+      name: 'Cloud & Global Edge Delivery',
+      category: 'Distributed Infrastructure',
       color: '#B57A4E',
-      description: 'Automated CI/CD pipelines, container orchestration, edge delivery, observability.',
-      technologies: ['Docker', 'Kubernetes', 'AWS', 'GitHub Actions', 'Cloudflare', 'Terraform']
+      description:
+        'Multi-region edge compute, automated verification pipelines, container orchestration, and zero-downtime routing.',
+      technologies: ['Cloudflare Workers', 'Docker', 'Kubernetes', 'AWS Global Architecture', 'CI/CD Pipelines']
     },
     {
       id: 5,
-      name: 'Tools & Engineering',
-      category: 'System Architecture & DX',
+      name: 'Computational Design Systems',
+      category: 'Design Governance',
       color: '#F9FAFB',
-      description: 'Design system governance, automated testing suites, monorepo architectures, code quality.',
-      technologies: ['Figma', 'Git', 'Vite / Webpack', 'Jest / Playwright', 'Postman', 'Nx']
+      description:
+        'Semantic design token governance, dual-contrast modal styling, typography hierarchy, and accessible component suites.',
+      technologies: ['Token Engines', 'Figma Variables', 'SCSS Architecture', 'A11y Standards', 'Design Systems']
     }
   ];
 
@@ -159,7 +164,7 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     container.appendChild(this.renderer.domElement);
 
     // 4. Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
     this.scene.add(ambientLight);
 
     const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
@@ -167,15 +172,15 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     dirLight.castShadow = true;
     this.scene.add(dirLight);
 
-    const greenFillLight = new THREE.DirectionalLight(0x6baf5d, 1.2);
+    const greenFillLight = new THREE.DirectionalLight(0x6baf5d, 1.3);
     greenFillLight.position.set(-8, 6, -8);
     this.scene.add(greenFillLight);
 
-    this.centralCoreLight = new THREE.PointLight(0x6baf5d, 2.5, 8);
+    this.centralCoreLight = new THREE.PointLight(0x6baf5d, 2.8, 8);
     this.centralCoreLight.position.set(0, 0, 0);
     this.scene.add(this.centralCoreLight);
 
-    this.mouseSpotlight = new THREE.PointLight(0xa7d8ff, 1.5, 12);
+    this.mouseSpotlight = new THREE.PointLight(0xa7d8ff, 1.6, 12);
     this.mouseSpotlight.position.set(0, 4, 0);
     this.scene.add(this.mouseSpotlight);
 
@@ -205,7 +210,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   private buildLayers(): void {
     const layerColors = [0x6baf5d, 0xa7d8ff, 0xf5e6d3, 0xb57a4e, 0xf9fafb];
 
-    // Rounded slab shape
     const shape = new THREE.Shape();
     const size = 2.4;
     const radius = 0.45;
@@ -251,17 +255,17 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
       mesh.position.y = this.layerCurrentY[i];
       mesh.userData = { layerIndex: i };
 
-      // Add tech circuit wireframe outline on each layer
+      // Circuit wireframe outline
       const wireGeo = new THREE.EdgesGeometry(geometry, 25);
       const wireMat = new THREE.LineBasicMaterial({
         color: 0xffffff,
         transparent: true,
-        opacity: 0.4
+        opacity: 0.45
       });
       const wireframe = new THREE.LineSegments(wireGeo, wireMat);
       mesh.add(wireframe);
 
-      // Mini corner tech nodes
+      // Corner technical nodes
       const nodeGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
       const nodeMat = new THREE.MeshBasicMaterial({ color: 0x6baf5d });
       const offsets = [
@@ -309,7 +313,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
       ringMesh.rotation.x = Math.PI / 2 + (idx === 0 ? 0.35 : -0.4);
       ringGroup.add(ringMesh);
 
-      // Orbiting satellite node
       const satelliteGeo = new THREE.SphereGeometry(0.1, 12, 12);
       const satelliteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       const satellite = new THREE.Mesh(satelliteGeo, satelliteMat);
@@ -361,7 +364,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     this.scene.add(this.floorGrid);
   }
 
-  // Interaction handlers
   public toggleExploded(): void {
     const next = !this.isExploded();
     this.isExploded.set(next);
@@ -407,7 +409,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     this.mouseVector.x = x;
     this.mouseVector.y = y;
 
-    // Raycast hover detection
     this.raycaster.setFromCamera(this.mouseVector, this.camera);
     const intersects = this.raycaster.intersectObjects(this.layerMeshes);
     if (intersects.length > 0) {
@@ -451,7 +452,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     const loop = () => {
       this.animationFrameId = requestAnimationFrame(loop);
 
-      // Smooth mouse follow parallax
       this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.05;
       this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.05;
 
@@ -462,24 +462,20 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
       this.mouseSpotlight.position.x = this.mouse.x * 4;
       this.mouseSpotlight.position.z = this.mouse.y * 4;
 
-      // Rotate orbital rings
       if (this.orbitalRings.length >= 2) {
         this.orbitalRings[0].rotation.y += 0.008;
         this.orbitalRings[1].rotation.y -= 0.006;
       }
 
-      // Float layers towards target Y with spring lerp
       for (let i = 0; i < 5; i++) {
         const mesh = this.layerMeshes[i];
         if (mesh) {
           this.layerCurrentY[i] += (this.layerTargetY[i] - this.layerCurrentY[i]) * 0.08;
           mesh.position.y = this.layerCurrentY[i];
-          // subtle idle rotation
           mesh.rotation.z = Math.sin(Date.now() * 0.001 + i) * 0.04;
         }
       }
 
-      // Floating particles motion
       if (this.particlesMesh) {
         this.particlesMesh.rotation.y += 0.001;
         const positions = this.particlesMesh.geometry.attributes['position'].array as Float32Array;
@@ -492,7 +488,6 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
         this.particlesMesh.geometry.attributes['position'].needsUpdate = true;
       }
 
-      // Floor grid pulse
       if (this.floorGrid) {
         this.floorGrid.rotation.y += 0.0005;
       }

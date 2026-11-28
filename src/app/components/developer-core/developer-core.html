@@ -5,7 +5,7 @@
     <div class="viewport-hud">
       <div class="hud-status">
         <span class="hud-indicator"></span>
-        <span class="hud-text font-code">CORE_STATUS // ACTIVE</span>
+        <span class="hud-text font-code">VISIONARY_ENGINE // 60_FPS</span>
       </div>
 
       <button
@@ -13,10 +13,10 @@
         class="explode-toggle-btn font-code"
         [class.active]="isExploded()"
         (click)="toggleExploded()"
-        title="Toggle Exploded Layer View"
+        title="Toggle Exploded Architecture View"
       >
         <span class="btn-glyph">{{ isExploded() ? '⊟' : '⊞' }}</span>
-        <span>{{ isExploded() ? 'COLLAPSE' : 'EXPLODE LAYERS' }}</span>
+        <span>{{ isExploded() ? 'COLLAPSE ENGINE' : 'EXPLODE ARCHITECTURE' }}</span>
       </button>
     </div>
 

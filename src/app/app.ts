@@ -34,24 +34,24 @@ export class App implements OnInit {
   public isScrolled = signal<boolean>(false);
 
   // Project filtering & modal
-  public selectedProjectCategory = signal<string>('All');
-  public projectCategories = ['All', 'Web Applications', 'Creative 3D', 'Architecture', 'Cloud Systems'];
+  public selectedProjectCategory = signal<string>('All Works');
+  public projectCategories = ['All Works', 'Spatial 3D', 'Kinetic Architecture', 'Reactive Systems', 'Brand Experience'];
   public activeModalProject = signal<Project | null>(null);
 
-  // Tech stack category filtering
-  public selectedTechCategory = signal<string>('All');
-  public techCategories = ['All', 'Frontend', 'Mobile', 'Backend', 'DevOps', 'Tools'];
+  // Tech stack / studio disciplines category filtering
+  public selectedTechCategory = signal<string>('All Disciplines');
+  public techCategories = ['All Disciplines', 'Spatial & 3D', 'Interaction', 'Reactive Data', 'Cloud Systems', 'Design Systems'];
 
   // Toast notification
   public toastMessage = signal<string | null>(null);
   private toastTimer: any = null;
 
-  // Contact form model
+  // Studio commission inquiry model
   public contactModel = {
-    name: '',
+    brandName: '',
     email: '',
-    service: 'Full-Stack Architecture',
-    budget: '$5k - $15k',
+    scope: 'Spatial 3D Experience',
+    timeline: 'Q1 / Q2 2026',
     message: ''
   };
   public contactSending = signal<boolean>(false);
@@ -61,7 +61,7 @@ export class App implements OnInit {
   public filteredProjects = computed(() => {
     const cat = this.selectedProjectCategory();
     const list = this.portfolio.projects();
-    if (cat === 'All') return list;
+    if (cat === 'All Works') return list;
     return list.filter(p => p.category === cat);
   });
 
@@ -69,14 +69,13 @@ export class App implements OnInit {
   public filteredTechSkills = computed(() => {
     const cat = this.selectedTechCategory();
     const list = this.portfolio.techSkills();
-    if (cat === 'All') return list;
+    if (cat === 'All Disciplines') return list;
     return list.filter(s => s.category === cat);
   });
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      // Restore theme preference
-      const savedTheme = localStorage.getItem('blockfolio_theme') as 'dark' | 'light' | null;
+      const savedTheme = localStorage.getItem('nexora_theme') as 'dark' | 'light' | null;
       if (savedTheme) {
         this.setTheme(savedTheme);
       } else {
@@ -98,7 +97,7 @@ export class App implements OnInit {
     this.currentTheme.set(theme);
     if (isPlatformBrowser(this.platformId)) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('blockfolio_theme', theme);
+      localStorage.setItem('nexora_theme', theme);
     }
   }
 
@@ -124,7 +123,7 @@ export class App implements OnInit {
   // Audio FX toggle
   public toggleSound(): void {
     const enabled = this.sound.toggleSound();
-    this.showToast(enabled ? 'Sound FX Enabled 🔊' : 'Sound FX Muted 🔇');
+    this.showToast(enabled ? 'Acoustic Cues Enabled 🔊' : 'Acoustic Cues Muted 🔇');
   }
 
   // Filter setters
@@ -149,10 +148,10 @@ export class App implements OnInit {
     this.activeModalProject.set(null);
   }
 
-  // Contact form submission
+  // Commission inquiry submission
   public submitContactForm(): void {
-    if (!this.contactModel.name || !this.contactModel.email || !this.contactModel.message) {
-      this.showToast('Please fill in all required fields.');
+    if (!this.contactModel.brandName || !this.contactModel.email || !this.contactModel.message) {
+      this.showToast('Please provide brand name, email, and project scope.');
       return;
     }
 
@@ -162,14 +161,14 @@ export class App implements OnInit {
     setTimeout(() => {
       this.contactSending.set(false);
       this.contactSent.set(true);
-      this.showToast('Message transmitted successfully! 🚀');
+      this.showToast('Commission inquiry transmitted to Nexora Studio! 🚀');
 
       setTimeout(() => {
         this.contactModel = {
-          name: '',
+          brandName: '',
           email: '',
-          service: 'Full-Stack Architecture',
-          budget: '$5k - $15k',
+          scope: 'Spatial 3D Experience',
+          timeline: 'Q1 / Q2 2026',
           message: ''
         };
         this.contactSent.set(false);
@@ -192,12 +191,12 @@ export class App implements OnInit {
       this.isScrolled.set(window.scrollY > 40);
 
       // Section tracking
-      const sections = ['home', 'about', 'projects', 'tech-stack', 'experience', 'journal', 'contact'];
+      const sections = ['home', 'manifesto', 'works', 'disciplines', 'trajectory', 'insights', 'commissions'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
+          if (rect.top <= 220 && rect.bottom >= 220) {
             this.activeSection.set(id);
             break;
           }

@@ -16,12 +16,15 @@
     <!-- Brand Logo -->
     <a href="javascript:void(0)" class="nav-brand" (click)="scrollTo('home')">
       <div class="brand-monogram">
-        <span class="monogram-text font-display">EN</span>
+        <svg viewBox="0 0 32 32" class="nexora-glyph">
+          <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="currentColor" stroke-width="2.2" />
+          <polygon points="16,8 24,13 24,19 16,24 8,19 8,13" fill="var(--accent-primary)" opacity="0.85" />
+        </svg>
         <span class="brand-pulse-dot"></span>
       </div>
       <div class="brand-meta">
-        <span class="brand-name font-display">E-Nat</span>
-        <span class="brand-role font-code">SENIOR DEV</span>
+        <span class="brand-name font-display">nexora visionary</span>
+        <span class="brand-role font-code">CREATIVE STUDIO</span>
       </div>
     </a>
 
@@ -38,50 +41,50 @@
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'about'"
-        (click)="scrollTo('about')"
+        [class.active]="activeSection() === 'manifesto'"
+        (click)="scrollTo('manifesto')"
       >
-        <span>About</span>
+        <span>Manifesto</span>
       </button>
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'projects'"
-        (click)="scrollTo('projects')"
+        [class.active]="activeSection() === 'works'"
+        (click)="scrollTo('works')"
       >
-        <span>Projects</span>
+        <span>Works</span>
       </button>
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'tech-stack'"
-        (click)="scrollTo('tech-stack')"
+        [class.active]="activeSection() === 'disciplines'"
+        (click)="scrollTo('disciplines')"
       >
-        <span>Tech Stack</span>
+        <span>Disciplines</span>
       </button>
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'experience'"
-        (click)="scrollTo('experience')"
+        [class.active]="activeSection() === 'trajectory'"
+        (click)="scrollTo('trajectory')"
       >
-        <span>Experience</span>
+        <span>Trajectory</span>
       </button>
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'journal'"
-        (click)="scrollTo('journal')"
+        [class.active]="activeSection() === 'insights'"
+        (click)="scrollTo('insights')"
       >
-        <span>Journal</span>
+        <span>Insights</span>
       </button>
       <button
         type="button"
         class="nav-link font-body"
-        [class.active]="activeSection() === 'contact'"
-        (click)="scrollTo('contact')"
+        [class.active]="activeSection() === 'commissions'"
+        (click)="scrollTo('commissions')"
       >
-        <span>Contact</span>
+        <span>Commissions</span>
       </button>
     </div>
 
@@ -96,7 +99,6 @@
         aria-label="Toggle Theme"
       >
         @if (currentTheme() === 'dark') {
-          <!-- Sun Icon -->
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -109,20 +111,19 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         } @else {
-          <!-- Moon Icon -->
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         }
       </button>
 
-      <!-- Audio FX Toggle -->
+      <!-- Acoustic FX Toggle -->
       <button
         type="button"
         class="btn-icon-circle sound-toggle-btn"
         (click)="toggleSound()"
-        [title]="sound.isSoundEnabled() ? 'Mute Interaction Sounds' : 'Enable Interaction Sounds'"
-        aria-label="Toggle Sound Effects"
+        [title]="sound.isSoundEnabled() ? 'Mute Acoustic Cues' : 'Enable Acoustic Cues'"
+        aria-label="Toggle Audio Feedback"
       >
         @if (sound.isSoundEnabled()) {
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -135,9 +136,9 @@
         }
       </button>
 
-      <!-- Let's Talk CTA Button -->
-      <button type="button" class="btn-primary nav-cta-btn" (click)="scrollTo('contact')">
-        <span>Let's Talk</span>
+      <!-- Commission CTA Button -->
+      <button type="button" class="btn-primary nav-cta-btn" (click)="scrollTo('commissions')">
+        <span>Commission Vision</span>
         <span class="arrow-icon">↗</span>
       </button>
 
@@ -158,23 +159,23 @@
     <div class="mobile-drawer-backdrop" (click)="isMobileMenuOpen.set(false)">
       <div class="mobile-drawer glass-panel" (click)="$event.stopPropagation()">
         <div class="mobile-drawer-header">
-          <span class="brand-name font-display">Navigation</span>
+          <span class="brand-name font-display">nexora visionary</span>
           <button type="button" class="btn-icon-circle" (click)="isMobileMenuOpen.set(false)">✕</button>
         </div>
 
         <div class="mobile-drawer-links">
           <button type="button" (click)="scrollTo('home')">Home</button>
-          <button type="button" (click)="scrollTo('about')">About</button>
-          <button type="button" (click)="scrollTo('projects')">Projects</button>
-          <button type="button" (click)="scrollTo('tech-stack')">Tech Stack</button>
-          <button type="button" (click)="scrollTo('experience')">Experience</button>
-          <button type="button" (click)="scrollTo('journal')">Journal</button>
-          <button type="button" (click)="scrollTo('contact')">Contact</button>
+          <button type="button" (click)="scrollTo('manifesto')">Manifesto</button>
+          <button type="button" (click)="scrollTo('works')">Works</button>
+          <button type="button" (click)="scrollTo('disciplines')">Disciplines</button>
+          <button type="button" (click)="scrollTo('trajectory')">Trajectory</button>
+          <button type="button" (click)="scrollTo('insights')">Insights</button>
+          <button type="button" (click)="scrollTo('commissions')">Commissions</button>
         </div>
 
         <div class="mobile-drawer-footer">
-          <button type="button" class="btn-primary w-full" (click)="scrollTo('contact')">
-            <span>Contact Me</span>
+          <button type="button" class="btn-primary w-full" (click)="scrollTo('commissions')">
+            <span>Initiate Commission</span>
             <span class="arrow-icon">→</span>
           </button>
         </div>
@@ -184,7 +185,7 @@
 </header>
 
 <!-- ==========================================================================
-     MAIN PORTFOLIO CONTENT
+     MAIN BRAND EXPERIENCE
      ========================================================================== -->
 <main class="portfolio-main">
 
@@ -193,55 +194,55 @@
        ======================================================================== -->
   <section class="hero-section" id="home">
     <div class="section-container hero-grid">
-      <!-- Left Column: Introduction & Headline -->
+      <!-- Left Column: Vision Statement & Headline -->
       <div class="hero-text-col">
         <div class="badge-pill hero-status-badge">
           <span class="dot-pulse"></span>
-          <span>{{ portfolio.developerInfo.availability }}</span>
+          <span>{{ portfolio.studioInfo.status }} // {{ portfolio.studioInfo.availability }}</span>
         </div>
 
         <h1 class="hero-headline font-display">
-          Building<br />
-          <span class="headline-gradient">Digital</span><br />
-          Experiences.
+          Inventing<br />
+          <span class="headline-gradient">The Next</span><br />
+          Dimension.
         </h1>
 
         <p class="hero-summary font-body">
-          {{ portfolio.developerInfo.bio }}
+          {{ portfolio.studioInfo.manifesto }}
         </p>
 
         <!-- CTA Action Buttons -->
         <div class="hero-cta-group">
-          <button type="button" class="btn-primary" (click)="scrollTo('projects')">
-            <span>Explore Projects</span>
+          <button type="button" class="btn-primary" (click)="scrollTo('works')">
+            <span>Explore Selected Works</span>
             <span class="arrow-icon">→</span>
           </button>
 
-          <button type="button" class="btn-secondary" (click)="scrollTo('contact')">
-            <span>Contact Me</span>
+          <button type="button" class="btn-secondary" (click)="scrollTo('commissions')">
+            <span>Commission a Vision</span>
           </button>
         </div>
 
-        <!-- Key Metrics Strip -->
+        <!-- Telemetry Metrics Strip -->
         <div class="hero-metrics-strip">
           <div class="metric-item">
-            <span class="metric-value font-display">6+</span>
-            <span class="metric-label font-body">Years Engineering</span>
+            <span class="metric-value font-display">50M+</span>
+            <span class="metric-label font-body">Sensory Interactions</span>
           </div>
           <div class="metric-separator"></div>
           <div class="metric-item">
-            <span class="metric-value font-display">30+</span>
-            <span class="metric-label font-body">Shipped Apps</span>
+            <span class="metric-value font-display">60 FPS</span>
+            <span class="metric-label font-body">Real-Time Standard</span>
           </div>
           <div class="metric-separator"></div>
           <div class="metric-item">
-            <span class="metric-value font-display">99.9%</span>
-            <span class="metric-label font-body">System Uptime</span>
+            <span class="metric-value font-display">14</span>
+            <span class="metric-label font-body">Global Accolades</span>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Interactive 3D Developer Core -->
+      <!-- Right Column: Interactive 3D Visionary Engine (Syntra Concept) -->
       <div class="hero-3d-col">
         <app-developer-core></app-developer-core>
       </div>
@@ -249,61 +250,61 @@
   </section>
 
   <!-- ========================================================================
-       2. ABOUT SECTION
+       2. MANIFESTO & PHILOSOPHY SECTION
        ======================================================================== -->
-  <section class="about-section section-padding" id="about">
+  <section class="about-section section-padding" id="manifesto">
     <div class="section-container about-grid">
-      <!-- Left: Profile Composition Card -->
+      <!-- Left: Studio Composition Card -->
       <div class="about-profile-col">
         <div class="profile-composition-card glass-panel">
           <div class="profile-header">
             <div class="avatar-ring">
-              <span class="avatar-initials font-display">EN</span>
+              <span class="avatar-initials font-display">NV</span>
             </div>
             <div class="profile-meta">
-              <h3 class="profile-name font-display">{{ portfolio.developerInfo.name }}</h3>
-              <span class="profile-title font-code">{{ portfolio.developerInfo.title }}</span>
+              <h3 class="profile-name font-display">{{ portfolio.studioInfo.name }}</h3>
+              <span class="profile-title font-code">{{ portfolio.studioInfo.tagline }}</span>
             </div>
           </div>
 
           <div class="philosophy-quote">
             <span class="quote-glyph">“</span>
             <p class="quote-text font-body">
-              Code as Craft: where algorithmic precision meets human-centered kinetic design. Every micro-interaction is an opportunity to delight.
+              We reject generic digital templates. We believe true innovation occurs when computational engineering is elevated into an emotive spatial experience.
             </p>
           </div>
 
-          <!-- Core Values -->
+          <!-- Studio Principles -->
           <div class="core-values-list">
             <div class="value-item">
               <span class="value-dot"></span>
-              <span class="value-title font-code">01 // PERFORMANCE FIRST</span>
+              <span class="value-title font-code">01 // ALGORITHMIC PRECISION</span>
             </div>
             <div class="value-item">
               <span class="value-dot"></span>
-              <span class="value-title font-code">02 // RESILIENT ARCHITECTURE</span>
+              <span class="value-title font-code">02 // ZERO-COMPROMISE 60 FPS</span>
             </div>
             <div class="value-item">
               <span class="value-dot"></span>
-              <span class="value-title font-code">03 // ACCESSIBLE MOTION DESIGN</span>
+              <span class="value-title font-code">03 // TACTILE MICRO-INTERACTION</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Narrative & Engineering Focus -->
+      <!-- Right: Manifesto Narrative -->
       <div class="about-narrative-col">
-        <span class="section-prefix font-code">// 01. ABOUT ME</span>
+        <span class="section-prefix font-code">// 01. STUDIO MANIFESTO</span>
         <h2 class="section-heading font-display">
-          Bridging Structural Rigor With Expressive Interaction
+          Where Computational Precision Converges With Sensory Design
         </h2>
 
         <div class="narrative-body font-body">
           <p>
-            With over six years of professional experience across modern web and mobile platforms, I specialize in building high-performance single-page architectures, distributed reactive microservices, and immersive 3D WebGL interfaces.
+            Founded as an independent creative design and technology studio, <strong>nexora visionary</strong> collaborates with forward-thinking enterprises, culture shapers, and technology leaders to build defining digital brand experiences.
           </p>
           <p>
-            My engineering philosophy centers around maintainable TypeScript codebases, clean design system token governance, and pushing the boundaries of what is possible in the browser with Angular Signals, RxJS streams, and custom Three.js shaders.
+            By harmonizing custom Three.js WebGL shaders, reactive Angular Signals architecture, and mathematically rigorous layout systems, we engineer interfaces that engage audiences not merely as passive observers, but as active participants in a living brand world.
           </p>
         </div>
 
@@ -311,11 +312,11 @@
         <div class="about-highlights-grid">
           <div class="highlight-box glass-card">
             <span class="highlight-number font-display">45%</span>
-            <span class="highlight-desc font-body">Average bundle reduction on legacy Angular enterprise migrations</span>
+            <span class="highlight-desc font-body">Average payload optimization achieved on enterprise interactive platforms</span>
           </div>
           <div class="highlight-box glass-card">
-            <span class="highlight-number font-display">60 FPS</span>
-            <span class="highlight-desc font-body">Target performance standard across all 3D WebGL scenes</span>
+            <span class="highlight-number font-display">Zero</span>
+            <span class="highlight-desc font-body">Cumulative layout shift standard across all responsive screen viewports</span>
           </div>
         </div>
       </div>
@@ -323,14 +324,14 @@
   </section>
 
   <!-- ========================================================================
-       3. PROJECTS SECTION
+       3. SELECTED WORKS SECTION
        ======================================================================== -->
-  <section class="projects-section section-padding" id="projects">
+  <section class="projects-section section-padding" id="works">
     <div class="section-container">
       <div class="section-header-row">
         <div>
-          <span class="section-prefix font-code">// 02. SELECTED WORKS</span>
-          <h2 class="section-heading font-display">Featured Projects & Systems</h2>
+          <span class="section-prefix font-code">// 02. FLAGSHIP PRODUCTIONS</span>
+          <h2 class="section-heading font-display">Selected Interactive Case Studies</h2>
         </div>
 
         <!-- Category Filters -->
@@ -361,12 +362,14 @@
               <span class="project-category-badge font-code">{{ project.category }}</span>
             </div>
 
-            <!-- Project Body -->
+            <!-- Project Content -->
             <div class="project-content">
               <div class="project-meta-row">
                 <span class="project-metric font-code">{{ project.metrics }}</span>
                 <span class="project-year font-code">{{ project.completionYear }}</span>
               </div>
+
+              <span class="project-client font-code">{{ project.client }}</span>
 
               <h3 class="project-title font-display" (click)="openProjectModal(project)">
                 {{ project.title }}
@@ -391,7 +394,7 @@
                   rel="noopener noreferrer"
                   class="project-link-btn"
                 >
-                  <span>Live Demo</span>
+                  <span>Launch Experience</span>
                   <span class="arrow-glyph">↗</span>
                 </a>
                 <a
@@ -400,7 +403,7 @@
                   rel="noopener noreferrer"
                   class="project-link-btn secondary"
                 >
-                  <span>GitHub</span>
+                  <span>Engineering Specs</span>
                   <span class="arrow-glyph">↗</span>
                 </a>
               </div>
@@ -412,15 +415,15 @@
   </section>
 
   <!-- ========================================================================
-       4. TECH STACK SECTION
+       4. STUDIO DISCIPLINES & CAPABILITIES SECTION
        ======================================================================== -->
-  <section class="tech-section section-padding" id="tech-stack">
+  <section class="tech-section section-padding" id="disciplines">
     <div class="section-container">
       <div class="section-header-centered">
-        <span class="section-prefix font-code">// 03. CAPABILITIES</span>
-        <h2 class="section-heading font-display">Interactive Technology Showcase</h2>
+        <span class="section-prefix font-code">// 03. TECHNOLOGICAL PILLARS</span>
+        <h2 class="section-heading font-display">Core Disciplines &amp; Innovation Matrix</h2>
         <p class="section-subheading font-body">
-          A disciplined production skillset spanning client-side reactive architectures, cross-platform mobile, distributed backends, and cloud infrastructure.
+          Our cross-disciplinary practice converges real-time computer graphics, fine-grained reactive engineering, and global cloud infrastructure.
         </p>
 
         <!-- Tech Category Tabs -->
@@ -458,7 +461,7 @@
 
             <div class="skill-tier-footer">
               <span class="tier-badge font-code">
-                PROFICIENCY: {{ skill.proficiency }}%
+                DISCIPLINE PROFICIENCY: {{ skill.proficiency }}%
               </span>
             </div>
           </div>
@@ -468,17 +471,17 @@
   </section>
 
   <!-- ========================================================================
-       5. EXPERIENCE & EDUCATION SECTION
+       5. STUDIO TRAJECTORY & MILESTONES SECTION
        ======================================================================== -->
-  <section class="experience-section section-padding" id="experience">
+  <section class="experience-section section-padding" id="trajectory">
     <div class="section-container experience-grid">
-      <!-- Left: Professional Timeline -->
+      <!-- Left: Studio Milestones -->
       <div class="timeline-col">
         <span class="section-prefix font-code">// 04. TRAJECTORY</span>
-        <h2 class="section-heading font-display">Professional Experience</h2>
+        <h2 class="section-heading font-display">Studio Milestones &amp; Impact</h2>
 
         <div class="timeline-container">
-          @for (item of portfolio.experience(); track item.company) {
+          @for (item of portfolio.milestones(); track item.title) {
             <div class="timeline-item glass-card">
               <div class="timeline-indicator">
                 <div class="indicator-dot"></div>
@@ -487,21 +490,21 @@
 
               <div class="timeline-content">
                 <div class="timeline-header">
-                  <span class="timeline-period font-code">{{ item.period }} • {{ item.type }}</span>
-                  <h3 class="timeline-role font-display">{{ item.role }}</h3>
-                  <h4 class="timeline-company font-body">{{ item.company }} // {{ item.location }}</h4>
+                  <span class="timeline-period font-code">{{ item.period }} • {{ item.location }}</span>
+                  <h3 class="timeline-role font-display">{{ item.title }}</h3>
+                  <h4 class="timeline-company font-body">{{ item.partner }}</h4>
                 </div>
 
-                <p class="timeline-desc font-body">{{ item.description }}</p>
+                <p class="timeline-desc font-body">{{ item.impact }}</p>
 
                 <ul class="timeline-achievements font-body">
-                  @for (ach of item.achievements; track ach) {
-                    <li>{{ ach }}</li>
+                  @for (del of item.deliverables; track del) {
+                    <li>{{ del }}</li>
                   }
                 </ul>
 
                 <div class="timeline-tags">
-                  @for (tech of item.techStack; track tech) {
+                  @for (tech of item.technologies; track tech) {
                     <span class="tech-tag font-code">{{ tech }}</span>
                   }
                 </div>
@@ -511,33 +514,42 @@
         </div>
       </div>
 
-      <!-- Right: Education & Certifications -->
+      <!-- Right: Visionary Frameworks & Philosophy -->
       <div class="education-col">
-        <span class="section-prefix font-code">// ACCREDITATIONS</span>
-        <h2 class="section-heading font-display">Education & Credentials</h2>
+        <span class="section-prefix font-code">// STANDARDS</span>
+        <h2 class="section-heading font-display">Studio Governance</h2>
 
         <div class="education-cards">
-          @for (edu of portfolio.education(); track edu.degree) {
-            <div class="edu-card glass-card">
-              <span class="edu-period font-code">{{ edu.period }}</span>
-              <h3 class="edu-degree font-display">{{ edu.degree }}</h3>
-              <h4 class="edu-inst font-body">{{ edu.institution }}</h4>
-              <p class="edu-details font-body">{{ edu.details }}</p>
-            </div>
-          }
+          <div class="edu-card glass-card">
+            <span class="edu-period font-code">ARCHITECTURAL STANDARD</span>
+            <h3 class="edu-degree font-display">Zero-Compromise 60 FPS WebGL</h3>
+            <h4 class="edu-inst font-body">High-Performance Browser Compute</h4>
+            <p class="edu-details font-body">
+              All 3D canvases decouple render loops from the Angular change-detection zone to avoid micro-stutters and memory leaks under heavy particle loads.
+            </p>
+          </div>
+
+          <div class="edu-card glass-card">
+            <span class="edu-period font-code">DESIGN METHODOLOGY</span>
+            <h3 class="edu-degree font-display">Dual-Palette Semantic Token Systems</h3>
+            <h4 class="edu-inst font-body">Universal Contrast Accessibility</h4>
+            <p class="edu-details font-body">
+              Every design token maintains mathematically verified WCAG AAA contrast ratios across dark charcoal surfaces and crisp daylight modes.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       6. JOURNAL / INSIGHTS SECTION
+       6. RESEARCH & FIELD NOTES SECTION
        ======================================================================== -->
-  <section class="journal-section section-padding" id="journal">
+  <section class="journal-section section-padding" id="insights">
     <div class="section-container">
       <div class="section-header-centered">
-        <span class="section-prefix font-code">// 05. THOUGHT LEADERSHIP</span>
-        <h2 class="section-heading font-display">Engineering Articles & Notes</h2>
+        <span class="section-prefix font-code">// 05. FIELD NOTES &amp; RESEARCH</span>
+        <h2 class="section-heading font-display">Insights on Spatial Computing &amp; Engineering</h2>
       </div>
 
       <div class="articles-grid">
@@ -564,98 +576,112 @@
   </section>
 
   <!-- ========================================================================
-       7. CONTACT SECTION
+       7. COMMISSIONS / COLLABORATION SECTION
        ======================================================================== -->
-  <section class="contact-section section-padding" id="contact">
+  <section class="contact-section section-padding" id="commissions">
     <div class="section-container contact-wrapper glass-panel">
-      <!-- Left: Contact Coordinates -->
+      <!-- Left: Studio Coordinates -->
       <div class="contact-info-col">
-        <span class="section-prefix font-code">// 06. INITIATE TRANSMISSION</span>
+        <span class="section-prefix font-code">// 06. INITIATE COMMISSION</span>
         <h2 class="section-heading font-display">Let's Build Something Exceptional</h2>
         <p class="contact-sub font-body">
-          Currently open to high-impact Staff / Senior engineering roles, technical advisory, and bespoke creative development projects.
+          nexora visionary accepts select commissions each quarter for commercial spatial web platforms, kinetic brand experiences, and technological creative direction.
         </p>
 
         <div class="contact-channels">
           <div class="channel-row">
-            <span class="channel-label font-code">DIRECT EMAIL</span>
-            <a [href]="'mailto:' + portfolio.developerInfo.email" class="channel-link font-display">
-              {{ portfolio.developerInfo.email }} ↗
+            <span class="channel-label font-code">STUDIO INQUIRIES</span>
+            <a [href]="'mailto:' + portfolio.studioInfo.email" class="channel-link font-display">
+              {{ portfolio.studioInfo.email }} ↗
             </a>
           </div>
 
           <div class="channel-row">
-            <span class="channel-label font-code">GITHUB</span>
-            <a [href]="portfolio.developerInfo.github" target="_blank" rel="noopener noreferrer" class="channel-link font-display">
-              github.com/E-Nat ↗
+            <span class="channel-label font-code">OPEN SOURCE LAB</span>
+            <a [href]="portfolio.studioInfo.github" target="_blank" rel="noopener noreferrer" class="channel-link font-display">
+              github.com/E-Nat/web-I ↗
             </a>
           </div>
 
           <div class="channel-row">
-            <span class="channel-label font-code">LOCATION</span>
-            <span class="channel-text font-body">{{ portfolio.developerInfo.location }}</span>
+            <span class="channel-label font-code">GLOBAL HUBS</span>
+            <span class="channel-text font-body">{{ portfolio.studioInfo.location }}</span>
           </div>
 
           <div class="channel-row">
-            <span class="channel-label font-code">RESPONSE TIME</span>
+            <span class="channel-label font-code">COMMISSION RESPONSE</span>
             <span class="channel-text font-body">&lt; 24 Hours Guaranteed</span>
           </div>
         </div>
       </div>
 
-      <!-- Right: Interactive Contact Form -->
+      <!-- Right: Commission Transmission Form -->
       <div class="contact-form-col">
         @if (!contactSent()) {
           <form class="glass-form" (submit)="submitContactForm(); $event.preventDefault()">
             <div class="form-group">
-              <label for="form-name" class="form-label font-code">YOUR NAME *</label>
+              <label for="form-brand" class="form-label font-code">BRAND / ORGANIZATION *</label>
               <input
                 type="text"
-                id="form-name"
-                name="name"
+                id="form-brand"
+                name="brandName"
                 class="form-input font-body"
-                placeholder="Steve Jobs / Alex Chen"
-                [(ngModel)]="contactModel.name"
+                placeholder="Aetheric Labs / Monolith Global"
+                [(ngModel)]="contactModel.brandName"
                 required
               />
             </div>
 
             <div class="form-group">
-              <label for="form-email" class="form-label font-code">YOUR EMAIL *</label>
+              <label for="form-email" class="form-label font-code">DIRECT EMAIL *</label>
               <input
                 type="email"
                 id="form-email"
                 name="email"
                 class="form-input font-body"
-                placeholder="alex@company.com"
+                placeholder="director@brand.com"
                 [(ngModel)]="contactModel.email"
                 required
               />
             </div>
 
             <div class="form-group">
-              <label for="form-service" class="form-label font-code">COLLABORATION SCOPE</label>
+              <label for="form-scope" class="form-label font-code">COMMISSION SCOPE</label>
               <select
-                id="form-service"
-                name="service"
+                id="form-scope"
+                name="scope"
                 class="form-select font-body"
-                [(ngModel)]="contactModel.service"
+                [(ngModel)]="contactModel.scope"
               >
-                <option value="Full-Stack Architecture">Full-Stack Web Architecture (Angular / Node)</option>
-                <option value="3D WebGL Development">3D WebGL / Three.js Interactive Development</option>
-                <option value="Mobile Application">Mobile Application (Flutter / Native)</option>
-                <option value="Enterprise Consulting">Senior Technical Consulting / Staff Role</option>
+                <option value="Spatial 3D Experience">Spatial 3D WebGL / Three.js Experience</option>
+                <option value="Kinetic Brand Platform">Full-Scale Kinetic Brand Platform</option>
+                <option value="Reactive Telemetry System">Distributed Telemetry &amp; Reactive System</option>
+                <option value="Creative Direction">Creative Direction &amp; Technological Advisory</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="form-message" class="form-label font-code">PROJECT DETAILS *</label>
+              <label for="form-timeline" class="form-label font-code">ESTIMATED TIMELINE</label>
+              <select
+                id="form-timeline"
+                name="timeline"
+                class="form-select font-body"
+                [(ngModel)]="contactModel.timeline"
+              >
+                <option value="Q1 / Q2 2026">Q1 / Q2 2026</option>
+                <option value="H2 2026">H2 2026</option>
+                <option value="Immediate Commission">Immediate Commission (Priority Dispatch)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message" class="form-label font-code">VISION OUTLINE *</label>
               <textarea
                 id="form-message"
                 name="message"
                 rows="4"
                 class="form-textarea font-body"
-                placeholder="Outline your timeline, architectural challenges, or product vision..."
+                placeholder="Describe your creative brief, technical parameters, or architectural vision..."
                 [(ngModel)]="contactModel.message"
                 required
               ></textarea>
@@ -667,9 +693,9 @@
               [disabled]="contactSending()"
             >
               @if (contactSending()) {
-                <span>TRANSMITTING MESSAGE...</span>
+                <span>TRANSMITTING COMMISSION BRIEF...</span>
               } @else {
-                <span>DISPATCH TRANSMISSION</span>
+                <span>DISPATCH COMMISSION BRIEF</span>
                 <span class="arrow-icon">→</span>
               }
             </button>
@@ -677,9 +703,9 @@
         } @else {
           <div class="contact-success-state">
             <div class="success-glyph font-display">✓</div>
-            <h3 class="success-heading font-display">Transmission Received</h3>
+            <h3 class="success-heading font-display">Brief Transmitted</h3>
             <p class="success-desc font-body">
-              Thank you for reaching out. Your message has been logged, and I will reply to you within 24 hours.
+              Your inquiry has been logged in the Nexora Visionary queue. A creative director will connect with you within 24 hours.
             </p>
           </div>
         }
@@ -688,26 +714,29 @@
   </section>
 
   <!-- ========================================================================
-       8. FOOTER
+       8. COLOPHON & FOOTER
        ======================================================================== -->
   <footer class="portfolio-footer">
     <div class="section-container footer-content">
       <div class="footer-brand">
         <div class="brand-monogram">
-          <span class="monogram-text font-display">EN</span>
+          <svg viewBox="0 0 32 32" class="nexora-glyph-sm">
+            <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="currentColor" stroke-width="2" />
+            <polygon points="16,8 24,13 24,19 16,24 8,19 8,13" fill="var(--accent-primary)" opacity="0.85" />
+          </svg>
         </div>
         <div class="footer-text">
-          <span class="footer-name font-display">E-Nat</span>
-          <span class="footer-copy font-body">Crafted with Angular 22 &amp; Three.js • 2026</span>
+          <span class="footer-name font-display">nexora visionary</span>
+          <span class="footer-copy font-body">Creative Technology &amp; Digital Experience Studio • 2026</span>
         </div>
       </div>
 
       <div class="footer-nav">
         <button type="button" (click)="scrollTo('home')">Home</button>
-        <button type="button" (click)="scrollTo('about')">About</button>
-        <button type="button" (click)="scrollTo('projects')">Projects</button>
-        <button type="button" (click)="scrollTo('tech-stack')">Tech Stack</button>
-        <button type="button" (click)="scrollTo('contact')">Contact</button>
+        <button type="button" (click)="scrollTo('manifesto')">Manifesto</button>
+        <button type="button" (click)="scrollTo('works')">Works</button>
+        <button type="button" (click)="scrollTo('disciplines')">Disciplines</button>
+        <button type="button" (click)="scrollTo('commissions')">Commissions</button>
       </div>
 
       <button type="button" class="back-to-top-btn font-code" (click)="scrollTo('home')">
@@ -733,6 +762,7 @@
       <div class="modal-body-content">
         <div class="modal-header-meta font-code">
           <span>{{ activeModalProject()!.metrics }}</span>
+          <span>// CLIENT: {{ activeModalProject()!.client }}</span>
           <span>// {{ activeModalProject()!.completionYear }}</span>
         </div>
 
@@ -765,7 +795,7 @@
             rel="noopener noreferrer"
             class="btn-secondary"
           >
-            <span>View Source Code</span>
+            <span>View Architecture</span>
             <span class="arrow-icon">↗</span>
           </a>
         </div>

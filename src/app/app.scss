@@ -1,5 +1,5 @@
 /* ==========================================================================
-   APP COMPONENT STYLES - SENIOR DEVELOPER PORTFOLIO
+   APP COMPONENT STYLES - NEXORA VISIONARY BRAND EXPERIENCE
    ========================================================================== */
 
 /* Toast Notification */
@@ -62,7 +62,7 @@
 .glass-nav {
   pointer-events: auto;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1140px;
   height: 64px;
   display: flex;
   align-items: center;
@@ -97,12 +97,12 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      transition: transform 0.3s ease;
 
-      .monogram-text {
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: -0.04em;
-        color: var(--accent-primary);
+      .nexora-glyph {
+        width: 22px;
+        height: 22px;
+        color: var(--text-primary);
       }
 
       .brand-pulse-dot {
@@ -117,12 +117,16 @@
       }
     }
 
+    &:hover .brand-monogram {
+      transform: scale(1.06) rotate(6deg);
+    }
+
     .brand-meta {
       display: flex;
       flex-direction: column;
 
       .brand-name {
-        font-size: 15px;
+        font-size: 15.5px;
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--text-primary);
@@ -131,7 +135,7 @@
       .brand-role {
         font-size: 9px;
         font-weight: 600;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.14em;
         color: var(--text-muted);
       }
     }
@@ -142,7 +146,7 @@
     align-items: center;
     gap: 6px;
 
-    @media (max-width: 900px) {
+    @media (max-width: 940px) {
       display: none;
     }
 
@@ -178,7 +182,8 @@
 
     .nav-cta-btn {
       padding: 9px 20px;
-      font-size: 13.5px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
 
       @media (max-width: 640px) {
         display: none;
@@ -187,7 +192,7 @@
 
     .mobile-menu-toggle {
       display: none;
-      @media (max-width: 900px) {
+      @media (max-width: 940px) {
         display: inline-flex;
       }
 
@@ -234,7 +239,7 @@
 .mobile-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(10px);
   pointer-events: auto;
   z-index: 1001;
@@ -416,7 +421,7 @@
       font-size: 16px;
       line-height: 1.65;
       color: var(--text-secondary);
-      max-width: 500px;
+      max-width: 520px;
       margin-bottom: 34px;
     }
 
@@ -467,7 +472,7 @@
 }
 
 /* ==========================================================================
-   2. ABOUT SECTION
+   2. MANIFESTO & PHILOSOPHY SECTION
    ========================================================================== */
 .about-grid {
   display: grid;
@@ -504,6 +509,7 @@
       .avatar-initials {
         font-size: 20px;
         font-weight: 800;
+        letter-spacing: 0.05em;
       }
     }
 
@@ -616,7 +622,7 @@
 }
 
 /* ==========================================================================
-   3. PROJECTS SECTION
+   3. SELECTED WORKS SECTION
    ========================================================================== */
 .category-filters {
   display: flex;
@@ -726,7 +732,7 @@
     .project-meta-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
 
       .project-metric {
         font-size: 11px;
@@ -737,6 +743,14 @@
         font-size: 11px;
         color: var(--text-muted);
       }
+    }
+
+    .project-client {
+      font-size: 11px;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      display: block;
     }
 
     .project-title {
@@ -814,7 +828,7 @@
 }
 
 /* ==========================================================================
-   4. TECH STACK SECTION
+   4. STUDIO DISCIPLINES & CAPABILITIES SECTION
    ========================================================================== */
 .tech-filter-tabs {
   display: flex;
@@ -916,7 +930,7 @@
 }
 
 /* ==========================================================================
-   5. EXPERIENCE & EDUCATION SECTION
+   5. STUDIO TRAJECTORY & MILESTONES SECTION
    ========================================================================== */
 .experience-grid {
   display: grid;
@@ -1036,7 +1050,7 @@
 }
 
 /* ==========================================================================
-   6. JOURNAL / INSIGHTS SECTION
+   6. RESEARCH & FIELD NOTES SECTION
    ========================================================================== */
 .articles-grid {
   display: grid;
@@ -1090,7 +1104,7 @@
 }
 
 /* ==========================================================================
-   7. CONTACT SECTION
+   7. COMMISSIONS / COLLABORATION SECTION
    ========================================================================== */
 .contact-wrapper {
   padding: 50px 54px;
@@ -1226,7 +1240,7 @@
 }
 
 /* ==========================================================================
-   8. FOOTER
+   8. COLOPHON & FOOTER
    ========================================================================== */
 .portfolio-footer {
   padding: 40px 0;
@@ -1254,9 +1268,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--accent-primary);
+
+        .nexora-glyph-sm {
+          width: 20px;
+          height: 20px;
+          color: var(--text-primary);
+        }
       }
 
       .footer-text {
