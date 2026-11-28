@@ -1,0 +1,660 @@
+<!-- Floating Toast Notification -->
+@if (toastMessage()) {
+  <div class="toast-popup" role="status" aria-live="polite">
+    <span class="toast-icon">✨</span>
+    <span class="toast-text">{{ toastMessage() }}</span>
+  </div>
+}
+
+<!-- Central Portfolio Card -->
+<main class="portfolio-container" id="home">
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-brand" (click)="navigateTo('home')">
+      <!-- 3D Isometric Grass Block Logo -->
+      <div class="grass-block-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" class="block-svg">
+          <!-- Top Grass Face -->
+          <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
+          <polygon points="12,6 18,9 16,10 10,7" fill="#80C872" />
+          <polygon points="20,7 24,9 22,10 18,8" fill="#56944A" />
+          <!-- Left Dirt Face -->
+          <polygon points="2,9 16,16 16,29 2,22" fill="#865731" />
+          <!-- Left Grass Overhang -->
+          <polygon points="2,9 16,16 16,19 12,17 10,18 6,15 2,16" fill="#6BAF5D" />
+          <!-- Right Dirt Face -->
+          <polygon points="16,16 30,9 30,22 16,29" fill="#6B4323" />
+          <!-- Right Grass Overhang -->
+          <polygon points="16,16 30,9 30,16 26,14 24,16 20,14 16,18" fill="#56944A" />
+        </svg>
+      </div>
+      <span class="brand-text">Blockfolio</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      <a
+        href="javascript:void(0)"
+        class="nav-item"
+        [class.active]="activeNav() === 'home'"
+        (click)="navigateTo('home')"
+      >
+        Home
+      </a>
+      <a
+        href="javascript:void(0)"
+        class="nav-item"
+        [class.active]="activeNav() === 'projects'"
+        (click)="navigateTo('projects')"
+      >
+        Projects
+      </a>
+      <a
+        href="javascript:void(0)"
+        class="nav-item"
+        [class.active]="activeNav() === 'about'"
+        (click)="navigateTo('about')"
+      >
+        About
+      </a>
+      <a
+        href="javascript:void(0)"
+        class="nav-item"
+        [class.active]="activeNav() === 'design-system'"
+        (click)="navigateTo('design-system')"
+      >
+        Journal
+      </a>
+      <a
+        href="javascript:void(0)"
+        class="nav-item"
+        [class.active]="activeNav() === 'contact'"
+        (click)="openContact()"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      <!-- Audio FX Toggle -->
+      <button
+        class="sound-toggle-btn"
+        (click)="toggleSound()"
+        [title]="sound.isSoundEnabled() ? 'Mute Sound FX' : 'Enable Sound FX'"
+        aria-label="Toggle Sound Effects"
+      >
+        @if (sound.isSoundEnabled()) {
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5-1.23L6.5 6H2v12h4.5l5 4V2z"/>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Let's Build CTA -->
+      <button class="btn-primary lets-build-btn" (click)="openContact()">
+        <span>Let's Build</span>
+        <span class="cta-arrow">↗</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="section-tagline">A CREATIVE PORTFOLIO</span>
+
+      <h1 class="hero-title font-pixel">
+        <span class="line-build">Build</span>
+        <span class="line-create">Create</span>
+        <span class="line-explore">
+          Explore
+          <!-- Pixel Leaf Icon -->
+          <span class="pixel-leaf" aria-hidden="true">
+            <svg viewBox="0 0 20 20" class="leaf-svg">
+              <rect x="8" y="2" width="4" height="4" fill="#6BAF5D" />
+              <rect x="12" y="2" width="4" height="4" fill="#80C872" />
+              <rect x="4" y="6" width="4" height="4" fill="#56944A" />
+              <rect x="8" y="6" width="4" height="4" fill="#6BAF5D" />
+              <rect x="12" y="6" width="4" height="4" fill="#80C872" />
+              <rect x="16" y="6" width="4" height="4" fill="#6BAF5D" />
+              <rect x="4" y="10" width="4" height="4" fill="#56944A" />
+              <rect x="8" y="10" width="4" height="4" fill="#6BAF5D" />
+              <rect x="12" y="10" width="4" height="4" fill="#56944A" />
+              <rect x="8" y="14" width="4" height="4" fill="#3E6B34" />
+            </svg>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero-description">
+        A portfolio crafted with the spirit of creativity, exploration and building new ideas.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" (click)="navigateTo('projects')">
+          <span>Explore Projects</span>
+          <span class="arrow-icon">→</span>
+        </button>
+
+        <button class="btn-reel" (click)="openReel()">
+          <span class="play-circle">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+              <polygon points="7,4 20,12 7,20" />
+            </svg>
+          </span>
+          <span class="reel-text">Watch Reel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Artwork Landscape -->
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <img
+          src="/assets/images/hero-landscape.jpg"
+          alt="Minecraft character in red cape sitting with loyal wolf on a cliff overlooking a mountain castle and waterfall"
+          class="hero-artwork-img"
+        />
+        <!-- Atmospheric lighting gradient overlay -->
+        <div class="artwork-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="section-divider-curve">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,0 C300,45 800,55 1200,10 L1200,60 L0,60 Z" fill="#ffffff" />
+    </svg>
+  </div>
+
+  <!-- ABOUT ME SECTION -->
+  <section class="about-section" id="about">
+    <!-- Left: Overlapping Cabin & Creeper Cards -->
+    <div class="about-visuals">
+      <div class="cabin-card" (click)="openAboutModal()">
+        <img
+          src="/assets/images/cabin.jpg"
+          alt="Warm illuminated wooden Minecraft cabin with lanterns and fence"
+          class="cabin-img"
+        />
+        <div class="cabin-badge font-pixel">Cozy Haven</div>
+      </div>
+
+      <div class="creeper-card" (click)="openAboutModal()" title="Meet our peaceful mascot!">
+        <img
+          src="/assets/images/creeper.jpg"
+          alt="Cute green Minecraft Creeper face card in meadow"
+          class="creeper-img"
+        />
+        <div class="pulse-ring"></div>
+      </div>
+    </div>
+
+    <!-- Right: Content & Pickaxe Watermark -->
+    <div class="about-content">
+      <!-- Pixel Pickaxe Watermark -->
+      <div class="pickaxe-watermark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="pickaxe-svg">
+          <!-- Stepped Pixel Pickaxe head -->
+          <rect x="50" y="10" width="8" height="8" fill="#EAE3D9" />
+          <rect x="58" y="10" width="8" height="8" fill="#EAE3D9" />
+          <rect x="66" y="14" width="8" height="8" fill="#EAE3D9" />
+          <rect x="74" y="20" width="8" height="8" fill="#EAE3D9" />
+          <rect x="80" y="28" width="8" height="8" fill="#EAE3D9" />
+          <rect x="82" y="36" width="8" height="8" fill="#EAE3D9" />
+          
+          <rect x="42" y="14" width="8" height="8" fill="#EAE3D9" />
+          <rect x="36" y="20" width="8" height="8" fill="#EAE3D9" />
+          <rect x="28" y="28" width="8" height="8" fill="#EAE3D9" />
+          <rect x="22" y="36" width="8" height="8" fill="#EAE3D9" />
+
+          <!-- Pickaxe Handle -->
+          <rect x="50" y="26" width="8" height="8" fill="#D8CFBF" />
+          <rect x="44" y="34" width="8" height="8" fill="#D8CFBF" />
+          <rect x="38" y="42" width="8" height="8" fill="#D8CFBF" />
+          <rect x="32" y="50" width="8" height="8" fill="#D8CFBF" />
+          <rect x="26" y="58" width="8" height="8" fill="#D8CFBF" />
+          <rect x="20" y="66" width="8" height="8" fill="#D8CFBF" />
+          <rect x="14" y="74" width="8" height="8" fill="#D8CFBF" />
+        </svg>
+      </div>
+
+      <span class="section-tagline">ABOUT ME</span>
+
+      <h2 class="about-title font-pixel">A Creative Builder</h2>
+
+      <p class="about-description">
+        Designing, developing and bringing ideas to life, one block at a time.
+      </p>
+
+      <button class="know-more-btn" (click)="openAboutModal()">
+        <span>Know More</span>
+        <span class="arrow-right">→</span>
+      </button>
+
+      <!-- Mini stats strip -->
+      <div class="builder-stats">
+        <div class="stat-item">
+          <span class="stat-number font-pixel">1,400+</span>
+          <span class="stat-label">Hours Built</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number font-pixel">85+</span>
+          <span class="stat-label">Biomes Mastered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number font-pixel">120K</span>
+          <span class="stat-label">Blocks Placed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS SECTION -->
+  <section class="projects-section" id="projects">
+    <!-- Header with flanking divider lines -->
+    <div class="section-header-centered">
+      <div class="divider-line"></div>
+      <h3 class="section-title-sm">FEATURED PROJECTS</h3>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Projects Grid / Carousel -->
+    <div class="projects-carousel-container">
+      <div class="projects-grid">
+        @for (project of projects(); track project.id; let idx = $index) {
+          <div
+            class="project-card"
+            [class.active-card]="idx === activeProjectIndex()"
+            (click)="openProject(project)"
+            tabindex="0"
+            (keydown.enter)="openProject(project)"
+          >
+            <div class="project-img-container">
+              <img [src]="project.image" [alt]="project.title" class="project-img" />
+              <div class="project-card-overlay">
+                <span class="view-tag font-pixel">Inspect</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-card-title font-pixel">{{ project.title }}</h4>
+              <span class="project-card-biome">{{ project.biome }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Carousel Right Arrow Button -->
+      <button
+        class="carousel-next-btn btn-circle-solid"
+        (click)="nextProject()"
+        title="Next Project"
+        aria-label="Next Project"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- QUOTE CALLOUT BANNER -->
+  <section class="quote-banner-section">
+    <div class="quote-card">
+      <div class="quote-content">
+        <!-- Giant Green Quote Mark -->
+        <span class="quote-mark">“</span>
+        
+        <h3 class="quote-text font-pixel">
+          Build small<br />
+          ideas into<br />
+          big worlds. <span class="quote-dash">—</span>
+        </h3>
+      </div>
+
+      <!-- Panoramic Mountain Biome Image -->
+      <div class="quote-visual">
+        <img
+          src="/assets/images/quote-landscape.jpg"
+          alt="Sprawling panoramic Minecraft mountain peaks with green hills and pine forests"
+          class="quote-landscape-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM / STYLE GUIDE FOOTER CARD -->
+  <footer class="design-system-card" id="design-system">
+    <div class="design-system-grid">
+      <!-- 1. COLOR PALETTE -->
+      <div class="ds-column ds-palette">
+        <h4 class="ds-header">COLOR PALETTE</h4>
+        <div class="palette-swatches">
+          @for (color of colorSwatches(); track color.hex) {
+            <div
+              class="swatch-item"
+              (click)="copyColor(color)"
+              [title]="'Click to copy ' + color.hex"
+            >
+              <div
+                class="swatch-chip"
+                [style.background-color]="color.hex"
+                [class.swatch-border]="color.hex === '#F9FAFB'"
+              >
+                @if (color.copied) {
+                  <span class="swatch-check">✓</span>
+                }
+              </div>
+              <span class="swatch-hex font-inter">{{ color.hex }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- 2. TYPOGRAPHY -->
+      <div class="ds-column ds-typography">
+        <h4 class="ds-header">TYPOGRAPHY</h4>
+        
+        <div class="typo-group">
+          <div class="typo-row">
+            <span class="typo-sample font-pixel">Aa</span>
+            <div class="typo-meta">
+              <strong class="font-pixel typo-name">Minecraftia</strong>
+              <span class="typo-usage">(Headings)</span>
+            </div>
+          </div>
+
+          <div class="typo-row">
+            <span class="typo-sample font-inter">Aa</span>
+            <div class="typo-meta">
+              <strong class="font-inter typo-name">Inter</strong>
+              <span class="typo-usage">(Body &amp; UI)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. UI COMPONENTS -->
+      <div class="ds-column ds-components">
+        <h4 class="ds-header">UI COMPONENTS</h4>
+
+        <!-- Buttons Row -->
+        <div class="components-buttons-row">
+          <button class="btn-primary" (click)="openContact()">
+            <span>Primary Button</span>
+            <span class="arrow-icon">→</span>
+          </button>
+
+          <button class="btn-secondary" (click)="openAboutModal()">
+            <span>Secondary</span>
+          </button>
+        </div>
+
+        <!-- Controls Row: Arrows, Play, Pagination Dots -->
+        <div class="components-controls-row">
+          <div class="circle-buttons-group">
+            <button
+              class="btn-circle"
+              (click)="prevProject()"
+              title="Previous Item"
+              aria-label="Previous"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </button>
+
+            <button
+              class="btn-circle"
+              (click)="nextProject()"
+              title="Next Item"
+              aria-label="Next"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+              </svg>
+            </button>
+
+            <button
+              class="btn-circle"
+              (click)="openReel()"
+              title="Watch Reel"
+              aria-label="Play"
+            >
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                <polygon points="8,5 19,12 8,19"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Pagination Dots matching mockup -->
+          <div class="pagination-dots">
+            @for (project of projects(); track project.id; let idx = $index) {
+              <button
+                class="dot"
+                [class.active]="idx === activeDotIndex()"
+                (click)="setProjectIndex(idx)"
+                [attr.aria-label]="'Go to item ' + (idx + 1)"
+              ></button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- PROJECT DETAILS MODAL -->
+@if (selectedProject()) {
+  <div class="modal-backdrop" (click)="closeProjectModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeProjectModal()">✕</button>
+      
+      <div class="modal-media">
+        <img [src]="selectedProject()!.image" [alt]="selectedProject()!.title" class="modal-img" />
+        <span class="modal-biome-tag font-pixel">{{ selectedProject()!.biome }}</span>
+      </div>
+
+      <div class="modal-body">
+        <h2 class="modal-title font-pixel">{{ selectedProject()!.title }}</h2>
+        <h4 class="modal-subtitle">{{ selectedProject()!.subtitle }}</h4>
+        
+        <p class="modal-desc">{{ selectedProject()!.description }}</p>
+
+        <div class="modal-stats-grid">
+          <div class="modal-stat">
+            <span class="stat-title">Blocks Estimated</span>
+            <span class="stat-value font-pixel">{{ selectedProject()!.blocksUsed }}</span>
+          </div>
+          <div class="modal-stat">
+            <span class="stat-title">Completion Time</span>
+            <span class="stat-value font-pixel">{{ selectedProject()!.completionTime }}</span>
+          </div>
+        </div>
+
+        <div class="modal-tags">
+          @for (tag of selectedProject()!.tags; track tag) {
+            <span class="tag-pill">#{{ tag }}</span>
+          }
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-primary" (click)="openContact(); closeProjectModal()">
+            <span>Inquire About Similar Build</span>
+            <span class="arrow-icon">→</span>
+          </button>
+          <button class="btn-secondary" (click)="closeProjectModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- WATCH REEL MODAL -->
+@if (isReelOpen()) {
+  <div class="modal-backdrop" (click)="closeReel()">
+    <div class="modal-card reel-modal" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeReel()">✕</button>
+      
+      <div class="reel-container">
+        <div class="reel-video-placeholder">
+          <img
+            src="/assets/images/hero-landscape.jpg"
+            alt="Cinematic Minecraft World Reel"
+            class="reel-poster"
+          />
+          <div class="reel-play-overlay">
+            <div class="animated-soundwave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="reel-status font-pixel">Cinematic Showcase Playing</p>
+            <p class="reel-caption font-inter">"Crafting worlds, capturing light and storytelling in blocks."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <h3 class="modal-title font-pixel">Blockfolio Creative Reel 2026</h3>
+        <p class="modal-desc">
+          A showcase compilation of architectural landmarks, redstone automation contraptions, and breathtaking custom terraformed biomes.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-primary" (click)="closeReel(); openContact()">
+            <span>Commission a Build</span>
+            <span class="arrow-icon">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- LET'S BUILD CONTACT MODAL -->
+@if (isContactOpen()) {
+  <div class="modal-backdrop" (click)="closeContact()">
+    <div class="modal-card contact-modal" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeContact()">✕</button>
+
+      <div class="modal-body">
+        <div class="contact-header">
+          <div class="grass-block-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" class="block-svg">
+              <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
+              <polygon points="2,9 16,16 16,29 2,22" fill="#865731" />
+              <polygon points="16,16 30,9 30,22 16,29" fill="#6B4323" />
+            </svg>
+          </div>
+          <h2 class="modal-title font-pixel">Let's Build Together</h2>
+          <p class="modal-desc">Tell me about your world, server project, or architectural vision.</p>
+        </div>
+
+        @if (!contactSubmitted()) {
+          <form (submit)="submitContact(); $event.preventDefault()" class="contact-form">
+            <div class="form-group">
+              <label for="c-name" class="form-label">Your Name / Gamertag</label>
+              <input
+                type="text"
+                id="c-name"
+                name="name"
+                class="form-input"
+                [(ngModel)]="contactForm.name"
+                placeholder="e.g. Steve_Builder"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="c-email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="c-email"
+                name="email"
+                class="form-input"
+                [(ngModel)]="contactForm.email"
+                placeholder="steve@minecraft.net"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="c-biome" class="form-label">Desired Biome / Theme</label>
+              <select
+                id="c-biome"
+                name="biome"
+                class="form-select"
+                [(ngModel)]="contactForm.biome"
+              >
+                <option value="Plains Biome">Plains / Medieval Castle</option>
+                <option value="Cherry Biome">Cherry Grove / Japanese Pagoda</option>
+                <option value="Snowy Biome">Snowy Slopes / Ice Citadel</option>
+                <option value="Nether Biome">Nether / Blackstone Fortress</option>
+                <option value="Custom Terraforming">Full Custom Terraform Map</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-message" class="form-label">Project Details</label>
+              <textarea
+                id="c-message"
+                name="message"
+                rows="4"
+                class="form-textarea"
+                [(ngModel)]="contactForm.message"
+                placeholder="Describe the scale, blocks, lore and features..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn-primary w-full">
+                <span>Dispatch Carrier Pigeon 🕊️</span>
+                <span class="arrow-icon">→</span>
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="success-message">
+            <div class="success-icon">⛏️</div>
+            <h4 class="font-pixel">Request Delivered!</h4>
+            <p>Your blueprint inquiry has been placed into the chest. I will respond within 24 hours!</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ABOUT BUILDER MODAL -->
+@if (isAboutModalOpen()) {
+  <div class="modal-backdrop" (click)="closeAboutModal()">
+    <div class="modal-card about-modal" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeAboutModal()">✕</button>
+
+      <div class="modal-media-duo">
+        <img src="/assets/images/cabin.jpg" alt="Cabin" class="modal-duo-img" />
+        <img src="/assets/images/creeper.jpg" alt="Creeper" class="modal-duo-avatar" />
+      </div>
+
+      <div class="modal-body">
+        <h2 class="modal-title font-pixel">About Blockfolio Creator</h2>
+        <h4 class="modal-subtitle">Architect • Level Designer • Terraformer</h4>
+        <p class="modal-desc">
+          Passionate about blending functional survival builds with breathtaking artistic aesthetics. Specialized in large-scale medieval fortresses, Asian traditional pagoda complexes, complex redstone sorting mechanisms, and fantasy biome terraforming.
+        </p>
+        <div class="modal-actions">
+          <button class="btn-primary" (click)="closeAboutModal(); openContact()">
+            <span>Start a Project</span>
+            <span class="arrow-icon">→</span>
+          </button>
+          <button class="btn-secondary" (click)="closeAboutModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
