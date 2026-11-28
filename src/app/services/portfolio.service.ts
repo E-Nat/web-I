@@ -158,7 +158,7 @@ export class PortfolioService {
       dimension: 'Overworld',
       climate: 'Temperate & Sunny',
       temperature: '0.8 // Mild Daylight',
-      image: '/assets/images/project-windmill.jpg',
+      image: 'assets/images/project-windmill.jpg',
       description:
         'Expansive rolling grasslands filled with golden wheat, grazing livestock, kinetic redstone windmills, and vibrant wildflower patches. The classic heartland of Minecraft creation.',
       keyBlocks: ['Grass Block', 'Oak Wood', 'Hay Bale', 'Sunflowers'],
@@ -171,7 +171,7 @@ export class PortfolioService {
       dimension: 'Overworld',
       climate: 'Sub-Zero Alpine',
       temperature: '-0.5 // Freezing Frost',
-      image: '/assets/images/project-snow.jpg',
+      image: 'assets/images/project-snow.jpg',
       description:
         'Towering snow-draped mountain spires touching the clouds, treacherous powder snow traps, ancient glacial citadels, and compressed blue ice formations under northern lights.',
       keyBlocks: ['Packed Ice', 'Blue Ice', 'Powder Snow', 'Spruce Wood'],
@@ -184,7 +184,7 @@ export class PortfolioService {
       dimension: 'Overworld',
       climate: 'Floral Spring',
       temperature: '0.7 // Warm Blossom',
-      image: '/assets/images/project-cherry.jpg',
+      image: 'assets/images/project-cherry.jpg',
       description:
         'Enchanting mountain groves blanketed in pastel pink sakura leaves, carpeted with pink petals, and featuring crystal-clear spring lakes reflecting the fluffy voxel clouds above.',
       keyBlocks: ['Cherry Leaves', 'Cherry Wood', 'Pink Petals', 'Bee Nest'],
@@ -197,7 +197,7 @@ export class PortfolioService {
       dimension: 'Nether',
       climate: 'Volcanic Hellscape',
       temperature: '2.0 // Extreme Magma',
-      image: '/assets/images/project-nether.jpg',
+      image: 'assets/images/project-nether.jpg',
       description:
         'A subterranean dimension of roaring lava oceans, jagged blackstone fortress spires, glowing glowstone clusters, and ancient debris hidden within fiery bedrock foundations.',
       keyBlocks: ['Netherrack', 'Blackstone', 'Ancient Debris', 'Lava / Magma'],
@@ -367,7 +367,7 @@ export class PortfolioService {
       scale: '14,200 Blocks Placed',
       description:
         'A sprawling cliffside medieval citadel overlooking cascading waterfalls and vast pine valleys, featuring working redstone portcullises and automated crop harvesters.',
-      image: '/assets/images/hero-landscape.jpg',
+      image: 'assets/images/hero-landscape.jpg',
       features: ['60 FPS WebGL Simulation', 'Working Redstone Gateways', 'Panoramic Mountain Viewports'],
       difficulty: 'Master Builder'
     },
@@ -378,7 +378,7 @@ export class PortfolioService {
       scale: '28,500 Blocks Placed',
       description:
         'A high-altitude celestial observatory carved directly into blue ice peaks, equipped with astronomical telescopes, warm indoor fireplaces, and wool pathways.',
-      image: '/assets/images/project-snow.jpg',
+      image: 'assets/images/project-snow.jpg',
       features: ['Blue Ice Refraction', 'Powder Snow Hazard Walkways', 'Sub-Zero Astronomical LOD'],
       difficulty: 'Adventurer'
     },
@@ -389,7 +389,7 @@ export class PortfolioService {
       scale: '36,100 Blocks Placed',
       description:
         'A massive industrial smelting complex suspended directly over oceans of lava, harvesting ancient debris with flying slimeblock quarries and magma conduits.',
-      image: '/assets/images/project-nether.jpg',
+      image: 'assets/images/project-nether.jpg',
       features: ['Ancient Debris Smelters', 'Magma Fluid Simulation', 'Blast-Proof Obsidian Vaults'],
       difficulty: 'Master Builder'
     }
