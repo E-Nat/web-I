@@ -23,6 +23,17 @@ export interface CreeperTrait {
   lore: string[];
 }
 
+interface OrbitingBlock {
+  group: THREE.Group;
+  mesh: THREE.Mesh;
+  angle: number;
+  speed: number;
+  radius: number;
+  yBase: number;
+  inclination: number;
+  rotSpeed: { x: number; y: number; z: number };
+}
+
 @Component({
   selector: 'app-developer-core',
   standalone: true,
@@ -43,7 +54,7 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   public isLoaded = signal<boolean>(false);
   public creeperMood = signal<'curious' | 'primed' | 'playful'>('curious');
 
-  // Creeper merchandise & design traits
+  // Creeper traits
   public readonly traits: CreeperTrait[] = [
     {
       id: 1,
@@ -94,17 +105,22 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   private creeperHead!: THREE.Mesh;
   private creeperBody!: THREE.Mesh;
   private legs: THREE.Mesh[] = [];
-  private floatingBlocks: THREE.Group[] = [];
+  private orbitingBlocks: OrbitingBlock[] = [];
   private particleSystem!: THREE.Points;
   private creeperSpotlight!: THREE.PointLight;
+  private ambientLight!: THREE.AmbientLight;
+  private dirLight!: THREE.DirectionalLight;
   private floorGrid!: THREE.GridHelper;
 
-  // Animation values
+  // Animation physics values
   private walkClock = 0;
   private swellFactor = 1.0;
   private targetSwell = 1.0;
-  private flashIntensity = 0.0;
+  private entranceProgress = 0.0;
+  private hopY = 0.0;
+  private hopVelocity = 0.0;
   private mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  private isPointerOver = false;
 
   ngOnInit(): void {}
 
@@ -133,15 +149,15 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
 
   private initThree(): void {
     const container = this.containerRef.nativeElement;
-    const width = container.clientWidth || 500;
-    const height = container.clientHeight || 500;
+    const width = container.clientWidth || 320;
+    const height = container.clientHeight || 400;
 
     this.scene = new THREE.Scene();
 
-    // Isometric perspective camera
-    this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    this.camera.position.set(6, 4.5, 7.5);
-    this.camera.lookAt(0, 0.4, 0);
+    // Responsive isometric perspective camera
+    const aspect = width / height;
+    this.camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 100);
+    this.adjustCameraForAspect(aspect);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -154,35 +170,63 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(this.renderer.domElement);
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
-    this.scene.add(ambientLight);
+    // Dynamic Lighting
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 1.15);
+    this.scene.add(this.ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0x8fe34b, 1.4);
-    dirLight.position.set(6, 10, 6);
-    dirLight.castShadow = true;
-    this.scene.add(dirLight);
+    this.dirLight = new THREE.DirectionalLight(0x8fe34b, 1.5);
+    this.dirLight.position.set(6, 10, 6);
+    this.dirLight.castShadow = true;
+    this.scene.add(this.dirLight);
 
     const fillLight = new THREE.DirectionalLight(0x65b82e, 1.0);
     fillLight.position.set(-6, 4, -6);
     this.scene.add(fillLight);
 
-    this.creeperSpotlight = new THREE.PointLight(0x8fe34b, 2.5, 10);
+    this.creeperSpotlight = new THREE.PointLight(0x8fe34b, 2.8, 12);
     this.creeperSpotlight.position.set(0, 3, 2);
     this.scene.add(this.creeperSpotlight);
 
     // Build Character & Scene
     this.buildProceduralCreeper();
-    this.buildFloatingMinecraftBlocks();
-    this.buildEmeraldParticles();
+    this.buildDiverseOrbitingBlocks();
+    this.buildVolumetricParticles();
     this.buildFloorGrid();
 
+    // Start with entrance offset
+    this.creeperRoot.position.y = -2;
+    this.creeperRoot.scale.set(0.1, 0.1, 0.1);
     this.scene.add(this.creeperRoot);
 
-    // Mouse & Touch listeners
+    // Desktop pointer events
     container.addEventListener('mousemove', this.onMouseMove.bind(this));
+    container.addEventListener('mouseenter', () => (this.isPointerOver = true));
     container.addEventListener('mouseleave', this.onMouseLeave.bind(this));
     container.addEventListener('click', this.triggerCreeperSwell.bind(this));
+
+    // Touch events for mobile/tablet
+    container.addEventListener('touchstart', this.onTouchStart.bind(this), { passive: true });
+    container.addEventListener('touchmove', this.onTouchMove.bind(this), { passive: true });
+    container.addEventListener('touchend', this.onTouchEnd.bind(this), { passive: true });
+  }
+
+  /**
+   * Adapts camera FOV and distance based on aspect ratio
+   * Guarantees the Creeper and surrounding cubes NEVER crop on 320px, 375px, 768px, or any screen.
+   */
+  private adjustCameraForAspect(aspect: number): void {
+    const baseFov = 38;
+    if (aspect < 1.15) {
+      // Narrow portrait screen: widen FOV proportionally
+      const scale = 1.15 / aspect;
+      this.camera.fov = Math.min(baseFov * scale, 58);
+      this.camera.position.set(6 * Math.min(scale, 1.3), 4.6 * Math.min(scale, 1.25), 7.5 * Math.min(scale, 1.3));
+    } else {
+      this.camera.fov = baseFov;
+      this.camera.position.set(6, 4.5, 7.5);
+    }
+    this.camera.lookAt(0, 0.45, 0);
+    this.camera.updateProjectionMatrix();
   }
 
   /**
@@ -293,44 +337,68 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     this.creeperHead.add(headEdges);
   }
 
-  private buildFloatingMinecraftBlocks(): void {
-    const blockTypes = [
-      { name: 'TNT', color: 0xd93829 },
-      { name: 'Emerald', color: 0x65b82e },
-      { name: 'Diamond', color: 0xa7d8ff },
-      { name: 'Grass', color: 0x8fe34b }
+  /**
+   * 6 Distinct Orbiting Minecraft Cubes with inclined 3D paths
+   */
+  private buildDiverseOrbitingBlocks(): void {
+    const blockDefs = [
+      { name: 'TNT', color: 0xd93829, radius: 2.6, inclination: 0.3, speed: 0.012, size: 0.55 },
+      { name: 'Emerald', color: 0x65b82e, radius: 3.1, inclination: -0.4, speed: -0.009, size: 0.48 },
+      { name: 'Diamond', color: 0x55ffff, radius: 2.3, inclination: 0.2, speed: 0.015, size: 0.45 },
+      { name: 'Redstone', color: 0xff2200, radius: 3.4, inclination: -0.25, speed: -0.011, size: 0.5 },
+      { name: 'Gold', color: 0xfce803, radius: 2.8, inclination: 0.45, speed: 0.013, size: 0.48 },
+      { name: 'Grass', color: 0x7ec850, radius: 3.0, inclination: -0.35, speed: 0.01, size: 0.52 }
     ];
 
-    blockTypes.forEach((block, idx) => {
-      const blockGroup = new THREE.Group();
-      const geo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+    this.orbitingBlocks = [];
+
+    blockDefs.forEach((def, idx) => {
+      const group = new THREE.Group();
+      const geo = new THREE.BoxGeometry(def.size, def.size, def.size);
       const mat = new THREE.MeshStandardMaterial({
-        color: block.color,
-        roughness: 0.2,
-        metalness: 0.2
+        color: def.color,
+        roughness: 0.25,
+        metalness: 0.25
       });
       const mesh = new THREE.Mesh(geo, mat);
 
       // Pixel wireframe
       const wire = new THREE.LineSegments(
         new THREE.EdgesGeometry(geo),
-        new THREE.LineBasicMaterial({ color: 0x101510, opacity: 0.5, transparent: true })
+        new THREE.LineBasicMaterial({ color: 0x101510, opacity: 0.45, transparent: true })
       );
       mesh.add(wire);
+      mesh.castShadow = true;
 
-      const angle = (idx / blockTypes.length) * Math.PI * 2;
-      const radius = 2.4;
-      mesh.position.set(Math.cos(angle) * radius, 0.6 + Math.sin(idx) * 0.8, Math.sin(angle) * radius);
+      // Initial angle spaced evenly
+      const angle = (idx / blockDefs.length) * Math.PI * 2;
+      const yBase = 0.5 + Math.sin(idx * 1.5) * 0.7;
 
-      blockGroup.add(mesh);
-      blockGroup.userData = { angle, speed: 0.008 + idx * 0.003, radius, yBase: mesh.position.y };
-      this.floatingBlocks.push(blockGroup);
-      this.scene.add(blockGroup);
+      group.add(mesh);
+      this.scene.add(group);
+
+      this.orbitingBlocks.push({
+        group,
+        mesh,
+        angle,
+        speed: def.speed,
+        radius: def.radius,
+        yBase,
+        inclination: def.inclination,
+        rotSpeed: {
+          x: 0.012 + (idx % 3) * 0.006,
+          y: 0.018 + (idx % 2) * 0.005,
+          z: 0.008 + (idx % 4) * 0.004
+        }
+      });
     });
   }
 
-  private buildEmeraldParticles(): void {
-    const count = 160;
+  /**
+   * Volumetric continuously rising emerald and lime particles
+   */
+  private buildVolumetricParticles(): void {
+    const count = 180;
     const geo = new THREE.BufferGeometry();
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
@@ -340,9 +408,9 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     const cWhite = new THREE.Color(0xf5f8f1);
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 8;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 6 + 1;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      positions[i * 3] = (Math.random() - 0.5) * 8.5;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 6 + 1.2;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 8.5;
 
       const pick = Math.random();
       const col = pick > 0.6 ? cLime : pick > 0.2 ? cGreen : cWhite;
@@ -355,10 +423,10 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: 0.1,
+      size: 0.12,
       vertexColors: true,
       transparent: true,
-      opacity: 0.8
+      opacity: 0.85
     });
 
     this.particleSystem = new THREE.Points(geo, mat);
@@ -366,20 +434,20 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   private buildFloorGrid(): void {
-    this.floorGrid = new THREE.GridHelper(12, 16, 0x65b82e, 0x183d19);
+    this.floorGrid = new THREE.GridHelper(14, 18, 0x65b82e, 0x183d19);
     this.floorGrid.position.y = -0.9;
     this.scene.add(this.floorGrid);
   }
 
   public triggerCreeperSwell(): void {
+    // Playful jump hop + swell expansion
     this.targetSwell = 1.35;
-    this.flashIntensity = 0.8;
+    this.hopVelocity = 0.2;
     this.isPrimed.set(true);
     this.creeperMood.set('primed');
 
     setTimeout(() => {
       this.targetSwell = 1.0;
-      this.flashIntensity = 0.0;
       this.isPrimed.set(false);
       this.creeperMood.set('playful');
     }, 1200);
@@ -389,11 +457,11 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
     this.activeTraitIndex.set(index);
   }
 
+  // Pointer & Touch Handlers
   private onMouseMove(event: MouseEvent): void {
     const rect = this.containerRef.nativeElement.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
     this.mouse.targetX = x;
     this.mouse.targetY = y;
   }
@@ -401,17 +469,44 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
   private onMouseLeave(): void {
     this.mouse.targetX = 0;
     this.mouse.targetY = 0;
+    this.isPointerOver = false;
+  }
+
+  private onTouchStart(event: TouchEvent): void {
+    if (event.touches.length > 0) {
+      this.isPointerOver = true;
+      const touch = event.touches[0];
+      const rect = this.containerRef.nativeElement.getBoundingClientRect();
+      this.mouse.targetX = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouse.targetY = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+  }
+
+  private onTouchMove(event: TouchEvent): void {
+    if (event.touches.length > 0) {
+      const touch = event.touches[0];
+      const rect = this.containerRef.nativeElement.getBoundingClientRect();
+      this.mouse.targetX = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouse.targetY = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+  }
+
+  private onTouchEnd(): void {
+    this.mouse.targetX = 0;
+    this.mouse.targetY = 0;
+    this.isPointerOver = false;
   }
 
   @HostListener('window:resize')
   public onResize(): void {
     if (!this.containerRef || !this.renderer || !this.camera) return;
     const container = this.containerRef.nativeElement;
-    const width = container.clientWidth;
-    const height = container.clientHeight;
+    const width = container.clientWidth || 320;
+    const height = container.clientHeight || 400;
 
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    const aspect = width / height;
+    this.camera.aspect = aspect;
+    this.adjustCameraForAspect(aspect);
     this.renderer.setSize(width, height);
   }
 
@@ -420,60 +515,104 @@ export class DeveloperCoreComponent implements OnInit, AfterViewInit, OnDestroy 
       this.animationFrameId = requestAnimationFrame(loop);
       this.walkClock += 0.04;
 
-      // Smooth mouse follow
+      // Entrance animation on load (spring scale-in from bottom)
+      if (this.entranceProgress < 1.0) {
+        this.entranceProgress += 0.035;
+        const p = Math.min(this.entranceProgress, 1.0);
+        const spring = Math.sin(p * Math.PI * 0.5);
+        this.creeperRoot.position.y = -2 + 2 * spring;
+        const scaleVal = 0.1 + 0.9 * spring;
+        this.creeperRoot.scale.set(scaleVal, scaleVal, scaleVal);
+      }
+
+      // Smooth mouse / touch tracking
       this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.08;
       this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.08;
 
-      // Creeper Head cursor tracking (look-at)
+      // 1. Creeper Head Cursor Look-At Tracking + Idle Gaze Tilt
       if (this.creeperHead) {
-        this.creeperHead.rotation.y = this.mouse.x * 0.7;
-        this.creeperHead.rotation.x = -this.mouse.y * 0.4;
+        const idleGaze = Math.sin(this.walkClock * 0.7) * 0.06;
+        this.creeperHead.rotation.y = this.mouse.x * 0.75 + idleGaze;
+        this.creeperHead.rotation.x = -this.mouse.y * 0.45;
+        this.creeperHead.rotation.z = -this.mouse.x * 0.12;
       }
 
-      // Synchronized 4-leg walking gait
+      // 2. Synchronized 4-Leg Gait Physics
       if (this.legs.length === 4) {
-        const legAngle = Math.sin(this.walkClock) * 0.28;
+        const legAngle = Math.sin(this.walkClock) * 0.3;
         this.legs[0].rotation.x = legAngle; // Front-Left
         this.legs[1].rotation.x = -legAngle; // Front-Right
         this.legs[2].rotation.x = -legAngle; // Back-Left
         this.legs[3].rotation.x = legAngle; // Back-Right
       }
 
-      // Idle breathing & swell expansion physics
-      this.swellFactor += (this.targetSwell - this.swellFactor) * 0.1;
-      const breath = Math.sin(this.walkClock * 0.6) * 0.02;
-      this.creeperRoot.scale.set(
-        (1 + breath) * this.swellFactor,
-        (1 + breath) * this.swellFactor,
-        (1 + breath) * this.swellFactor
-      );
-      this.creeperRoot.position.y = Math.sin(this.walkClock * 0.8) * 0.04;
+      // 3. Playful Hop & Swell Physics
+      if (this.hopVelocity !== 0 || this.hopY > 0) {
+        this.hopY += this.hopVelocity;
+        this.hopVelocity -= 0.015; // Gravity
+        if (this.hopY <= 0) {
+          this.hopY = 0;
+          this.hopVelocity = 0;
+        }
+      }
 
-      // Orbiting Minecraft blocks
-      this.floatingBlocks.forEach(bg => {
-        const data = bg.userData as { angle: number; speed: number; radius: number; yBase: number };
-        data['angle'] += data['speed'];
-        const mesh = bg.children[0];
-        mesh.position.x = Math.cos(data['angle']) * data['radius'];
-        mesh.position.z = Math.sin(data['angle']) * data['radius'];
-        mesh.position.y = data['yBase'] + Math.sin(this.walkClock + data['angle']) * 0.2;
-        mesh.rotation.x += 0.015;
-        mesh.rotation.y += 0.02;
+      this.swellFactor += (this.targetSwell - this.swellFactor) * 0.12;
+      const breath = Math.sin(this.walkClock * 0.8) * 0.025;
+      const baseScale = (1 + breath) * this.swellFactor;
+      if (this.entranceProgress >= 1.0) {
+        this.creeperRoot.scale.set(baseScale, baseScale, baseScale);
+        const floatBob = Math.sin(this.walkClock * 0.9) * 0.06;
+        this.creeperRoot.position.y = floatBob + this.hopY;
+      }
+
+      // Natural body sway
+      this.creeperRoot.rotation.z = Math.sin(this.walkClock * 0.5) * 0.02;
+
+      // 4. Orbiting Minecraft Voxel Blocks
+      const pointerDist = Math.hypot(this.mouse.x, this.mouse.y);
+      this.orbitingBlocks.forEach(b => {
+        // Accelerate slightly when pointer is active
+        const activeMultiplier = this.isPointerOver ? 1.4 : 1.0;
+        b.angle += b.speed * activeMultiplier;
+
+        // Position on inclined 3D orbit
+        const xRaw = Math.cos(b.angle) * b.radius;
+        const zRaw = Math.sin(b.angle) * b.radius;
+
+        // Apply inclination tilt
+        b.mesh.position.x = xRaw;
+        b.mesh.position.y = b.yBase + Math.sin(this.walkClock + b.angle) * 0.25 + zRaw * Math.sin(b.inclination);
+        b.mesh.position.z = zRaw * Math.cos(b.inclination);
+
+        // Continuous multi-axis rotation
+        b.mesh.rotation.x += b.rotSpeed.x;
+        b.mesh.rotation.y += b.rotSpeed.y;
+        b.mesh.rotation.z += b.rotSpeed.z;
       });
 
-      // Particle float
+      // 5. Volumetric Rising Particle Stream
       if (this.particleSystem) {
-        this.particleSystem.rotation.y += 0.001;
+        this.particleSystem.rotation.y += 0.0012;
         const pos = this.particleSystem.geometry.attributes['position'].array as Float32Array;
         for (let i = 1; i < pos.length; i += 3) {
-          pos[i] += 0.008;
-          if (pos[i] > 4.5) pos[i] = -1.5;
+          pos[i] += 0.009; // Float upward
+          // Gentle horizontal sine drift
+          pos[i - 1] += Math.sin(this.walkClock * 0.5 + pos[i]) * 0.002;
+          if (pos[i] > 4.6) {
+            pos[i] = -1.2;
+          }
         }
         this.particleSystem.geometry.attributes['position'].needsUpdate = true;
       }
 
-      this.creeperSpotlight.position.x = this.mouse.x * 3;
-      this.creeperSpotlight.position.z = 2 + this.mouse.y * 2;
+      // 6. Dynamic Moving Spotlight following pointer
+      this.creeperSpotlight.position.x = this.mouse.x * 3.5;
+      this.creeperSpotlight.position.z = 2 + this.mouse.y * 2.5;
+
+      // 7. Floor Grid subtle pulse
+      if (this.floorGrid) {
+        this.floorGrid.rotation.y += 0.0003;
+      }
 
       this.renderer.render(this.scene, this.camera);
     };

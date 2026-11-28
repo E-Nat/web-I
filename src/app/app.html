@@ -2,552 +2,490 @@
      FLOATING TOAST NOTIFICATION
      ========================================================================== -->
 @if (toastMessage()) {
-  <div class="toast-popup pixel-card" role="status" aria-live="polite">
-    <svg viewBox="0 0 16 16" width="16" height="16" class="toast-creeper-face">
-      <rect width="16" height="16" fill="#65B82E" />
-      <rect x="2" y="3" width="3" height="3" fill="#101510" />
-      <rect x="11" y="3" width="3" height="3" fill="#101510" />
-      <rect x="6" y="6" width="4" height="4" fill="#101510" />
-      <rect x="4" y="8" width="2" height="6" fill="#101510" />
-      <rect x="10" y="8" width="2" height="6" fill="#101510" />
-      <rect x="6" y="10" width="4" height="2" fill="#101510" />
-    </svg>
-    <span class="toast-text font-pixel">{{ toastMessage() }}</span>
+  <div class="toast-popup" role="status" aria-live="polite">
+    <span class="toast-icon">✨</span>
+    <span class="toast-text font-body">{{ toastMessage() }}</span>
   </div>
 }
 
 <!-- ==========================================================================
-     FLOATING MINECRAFT HUD NAVIGATION (ONLY ONE NAVBAR)
+     MAIN BLOCKFOLIO CANVAS (ROUNDED FLOATING CARD OVER MINECRAFT TERRAIN)
      ========================================================================== -->
-<header class="floating-nav-container" [class.scrolled]="isScrolled()">
-  <nav class="glass-nav pixel-card">
+<div class="blockfolio-canvas">
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="blockfolio-navbar" [class.scrolled]="isScrolled()">
     <!-- Brand Logo -->
     <a href="javascript:void(0)" class="nav-brand" (click)="scrollTo('home')">
-      <div class="brand-monogram">
-        <svg viewBox="0 0 16 16" class="creeper-logo-face">
-          <rect width="16" height="16" fill="#65B82E" />
-          <rect x="2" y="3" width="3" height="3" fill="#101510" />
-          <rect x="11" y="3" width="3" height="3" fill="#101510" />
-          <rect x="6" y="6" width="4" height="4" fill="#101510" />
-          <rect x="4" y="8" width="2" height="6" fill="#101510" />
-          <rect x="10" y="8" width="2" height="6" fill="#101510" />
-          <rect x="6" y="10" width="4" height="2" fill="#101510" />
-        </svg>
-        <span class="brand-pulse-dot"></span>
-      </div>
-      <div class="brand-meta">
-        <span class="brand-name font-pixel">NEXORA VISIONARY</span>
-        <span class="brand-role font-code">CREEPER LABS</span>
-      </div>
+      <!-- 3D Isometric Grass Block Icon -->
+      <svg class="grass-block-icon" viewBox="0 0 32 32" width="30" height="30">
+        <!-- Top Grass Polygon -->
+        <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
+        <!-- Right Dirt Polygon -->
+        <polygon points="16,16 30,9 30,23 16,30" fill="#8B5A2B" />
+        <!-- Left Dirt Polygon -->
+        <polygon points="2,9 16,16 16,30 2,23" fill="#6D431D" />
+        <!-- Grass drips -->
+        <polygon points="16,16 21,13.5 21,17 16,19.5" fill="#5A9E4D" />
+        <polygon points="11,13.5 16,16 16,19.5 11,17" fill="#5A9E4D" />
+      </svg>
+      <span class="brand-name font-pixel">Blockfolio</span>
     </a>
 
     <!-- Desktop Navigation Links -->
-    <div class="nav-links">
+    <nav class="nav-links">
       <button
         type="button"
-        class="nav-link font-pixel"
+        class="nav-item font-body"
         [class.active]="activeSection() === 'home'"
         (click)="scrollTo('home')"
       >
-        <span>Spawn</span>
+        Home
       </button>
       <button
         type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'manifesto'"
-        (click)="scrollTo('manifesto')"
+        class="nav-item font-body"
+        [class.active]="activeSection() === 'projects'"
+        (click)="scrollTo('projects')"
       >
-        <span>Manifesto</span>
+        Projects
       </button>
       <button
         type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'creations'"
-        (click)="scrollTo('creations')"
+        class="nav-item font-body"
+        [class.active]="activeSection() === 'about'"
+        (click)="scrollTo('about')"
       >
-        <span>Creations</span>
+        About
       </button>
       <button
         type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'biomes'"
-        (click)="scrollTo('biomes')"
+        class="nav-item font-body"
+        [class.active]="activeSection() === 'journal'"
+        (click)="scrollTo('journal')"
       >
-        <span>Biome Labs</span>
+        Journal
       </button>
       <button
         type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'chronicles'"
-        (click)="scrollTo('chronicles')"
+        class="nav-item font-body"
+        [class.active]="activeSection() === 'contact'"
+        (click)="scrollTo('contact')"
       >
-        <span>Chronicles</span>
+        Contact
       </button>
-      <button
-        type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'notes'"
-        (click)="scrollTo('notes')"
-      >
-        <span>Field Notes</span>
-      </button>
-      <button
-        type="button"
-        class="nav-link font-pixel"
-        [class.active]="activeSection() === 'spawn'"
-        (click)="scrollTo('spawn')"
-      >
-        <span>Transmit</span>
-      </button>
-    </div>
+    </nav>
 
-    <!-- Nav Utilities & CTA -->
+    <!-- Nav Right Actions -->
     <div class="nav-actions">
-      <!-- Theme Toggle (Deep Forest vs. Daylight Meadow) -->
+      <!-- Theme Toggle (Light Meadow vs. Dark Forest) -->
       <button
         type="button"
-        class="hud-tool-btn"
+        class="btn-circle nav-tool-btn"
         (click)="toggleTheme()"
-        [title]="'Switch to ' + (currentTheme() === 'dark' ? 'Daylight Meadow' : 'Deep Forest') + ' Mode'"
-        aria-label="Toggle Biome Mode"
+        [title]="'Switch to ' + (currentTheme() === 'dark' ? 'Light Meadow' : 'Dark Forest') + ' Mode'"
+        aria-label="Toggle Theme"
       >
         @if (currentTheme() === 'dark') {
-          <span class="tool-icon">🌲</span>
+          <span>🌲</span>
         } @else {
-          <span class="tool-icon">☀️</span>
+          <span>☀️</span>
         }
       </button>
 
-      <!-- Audio FX Toggle -->
+      <!-- Audio SFX Toggle -->
       <button
         type="button"
-        class="hud-tool-btn"
+        class="btn-circle nav-tool-btn"
         (click)="toggleSound()"
-        [title]="sound.isSoundEnabled() ? 'Mute Minecraft Audio' : 'Enable Minecraft Audio'"
-        aria-label="Toggle Audio Feedback"
+        [title]="sound.isSoundEnabled() ? 'Mute Audio' : 'Enable Audio'"
+        aria-label="Toggle Audio"
       >
         @if (sound.isSoundEnabled()) {
-          <span class="tool-icon">🔊</span>
+          <span>🔊</span>
         } @else {
-          <span class="tool-icon">🔇</span>
+          <span>🔇</span>
         }
       </button>
 
-      <!-- Commission CTA Button -->
-      <button type="button" class="btn-minecraft nav-cta-btn" (click)="scrollTo('spawn')">
-        <span>Spawn Build</span>
+      <!-- Let's Build CTA Pill Button -->
+      <button type="button" class="btn-pill-primary nav-build-btn" (click)="scrollTo('contact')">
+        <span>Let's Build</span>
         <span class="arrow-icon">↗</span>
       </button>
 
       <!-- Mobile Hamburger Menu Button -->
       <button
         type="button"
-        class="mobile-menu-toggle hud-tool-btn"
+        class="mobile-menu-btn"
         (click)="toggleMobileMenu()"
         aria-label="Toggle Mobile Menu"
       >
-        <span class="hamburger-bar" [class.open]="isMobileMenuOpen()"></span>
+        <span class="hamburger-line" [class.open]="isMobileMenuOpen()"></span>
       </button>
     </div>
-  </nav>
+  </header>
 
   <!-- Mobile Drawer Menu -->
   @if (isMobileMenuOpen()) {
     <div class="mobile-drawer-backdrop" (click)="isMobileMenuOpen.set(false)">
-      <div class="mobile-drawer pixel-card" (click)="$event.stopPropagation()">
+      <div class="mobile-drawer" (click)="$event.stopPropagation()">
         <div class="mobile-drawer-header">
-          <span class="brand-name font-pixel">NEXORA VISIONARY</span>
-          <button type="button" class="hud-tool-btn" (click)="isMobileMenuOpen.set(false)">✕</button>
+          <div class="drawer-brand">
+            <svg class="grass-block-icon" viewBox="0 0 32 32" width="24" height="24">
+              <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
+              <polygon points="16,16 30,9 30,23 16,30" fill="#8B5A2B" />
+              <polygon points="2,9 16,16 16,30 2,23" fill="#6D431D" />
+            </svg>
+            <span class="brand-name font-pixel">Blockfolio</span>
+          </div>
+          <button type="button" class="btn-circle drawer-close-btn" (click)="isMobileMenuOpen.set(false)">✕</button>
         </div>
 
         <div class="mobile-drawer-links">
-          <button type="button" class="font-pixel" (click)="scrollTo('home')">Spawn Point</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('manifesto')">Creeper Manifesto</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('creations')">Biome Creations</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('biomes')">Biome Labs</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('chronicles')">World Chronicles</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('notes')">Field Notes</button>
-          <button type="button" class="font-pixel" (click)="scrollTo('spawn')">Transmit to Spawn</button>
+          <button type="button" class="drawer-nav-item font-pixel" (click)="scrollTo('home')">Home</button>
+          <button type="button" class="drawer-nav-item font-pixel" (click)="scrollTo('projects')">Projects</button>
+          <button type="button" class="drawer-nav-item font-pixel" (click)="scrollTo('about')">About</button>
+          <button type="button" class="drawer-nav-item font-pixel" (click)="scrollTo('journal')">Journal &amp; Styleguide</button>
+          <button type="button" class="drawer-nav-item font-pixel" (click)="scrollTo('contact')">Contact</button>
         </div>
 
         <div class="mobile-drawer-footer">
-          <button type="button" class="btn-minecraft w-full" (click)="scrollTo('spawn')">
-            <span>Spawn Commission</span>
-            <span class="arrow-icon">→</span>
+          <button type="button" class="btn-pill-primary w-full" (click)="scrollTo('contact')">
+            <span>Let's Build</span>
+            <span class="arrow-icon">↗</span>
           </button>
         </div>
       </div>
     </div>
   }
-</header>
-
-<!-- ==========================================================================
-     MAIN CREEPER BRAND EXPERIENCE
-     ========================================================================== -->
-<main class="portfolio-main">
 
   <!-- ========================================================================
-       1. HERO SECTION (INTERACTIVE CREEPER 3D)
+       1. HERO SECTION
        ======================================================================== -->
-  <section class="hero-section" id="home">
-    <div class="section-container hero-grid">
-      <!-- Left Column: Vision Statement & Headline -->
+  <section class="hero-block reveal-on-scroll in-view" id="home">
+    <div class="hero-grid">
+      <!-- Left Column: Copy & CTAs -->
       <div class="hero-text-col">
-        <div class="creeper-badge hero-status-badge">
-          <svg viewBox="0 0 16 16" class="creeper-mini-face">
-            <rect width="16" height="16" fill="#65B82E" />
-            <rect x="2" y="3" width="3" height="3" fill="#101510" />
-            <rect x="11" y="3" width="3" height="3" fill="#101510" />
-            <rect x="6" y="6" width="4" height="4" fill="#101510" />
-            <rect x="4" y="8" width="2" height="6" fill="#101510" />
-            <rect x="10" y="8" width="2" height="6" fill="#101510" />
-            <rect x="6" y="10" width="4" height="2" fill="#101510" />
-          </svg>
-          <span class="font-pixel">{{ portfolio.studioInfo.status }}</span>
+        <div class="hero-eyebrow">
+          <span class="eyebrow-tag font-code">A CREATIVE PORTFOLIO</span>
         </div>
 
-        <h1 class="hero-headline font-pixel">
-          BUILD. EXPLODE.<br />
-          <span class="headline-gradient">INVENT THE NEXT</span><br />
-          DIGITAL REALM.
+        <h1 class="hero-title font-pixel">
+          Build<br />
+          Create<br />
+          <span class="explore-word">
+            Explore
+            <svg class="explore-leaf-sparks" viewBox="0 0 24 24" width="28" height="28">
+              <path d="M12 2L14 7L19 9L14 11L12 16L10 11L5 9L10 7Z" fill="#6BAF5D" />
+              <circle cx="19" cy="4" r="2.2" fill="#8FE34B" />
+              <circle cx="21" cy="14" r="1.6" fill="#6BAF5D" />
+            </svg>
+          </span>
         </h1>
 
-        <p class="hero-summary font-body">
-          {{ portfolio.studioInfo.manifesto }}
+        <p class="hero-subtitle font-body">
+          A portfolio crafted with the spirit of creativity, exploration and building new ideas.
         </p>
 
-        <!-- CTA Action Buttons -->
-        <div class="hero-cta-group">
-          <button type="button" class="btn-minecraft" (click)="scrollTo('creations')">
-            <span>Explore Biome Creations</span>
+        <!-- CTA Buttons -->
+        <div class="hero-cta-row">
+          <button type="button" class="btn-pill-primary hero-primary-btn" (click)="scrollTo('projects')">
+            <span>Explore Projects</span>
             <span class="arrow-icon">→</span>
           </button>
 
-          <button type="button" class="btn-minecraft-dark" (click)="scrollTo('spawn')">
-            <span>Transmit to Spawn</span>
+          <button type="button" class="btn-pill-secondary hero-reel-btn" (click)="openReelModal()">
+            <span class="play-icon">▶</span>
+            <span>Watch Reel</span>
           </button>
         </div>
+      </div>
 
-        <!-- Telemetry Metrics Strip -->
-        <div class="hero-metrics-strip">
-          <div class="metric-item">
-            <span class="metric-value font-pixel">14,200+</span>
-            <span class="metric-label font-body">Blocks Placed</span>
+      <!-- Right Column: Scenic Minecraft Landscape + Interactive 3D Creeper -->
+      <div class="hero-visual-col">
+        <div class="hero-media-card">
+          <!-- View Switcher Tabs -->
+          <div class="hero-view-toggle">
+            <button
+              type="button"
+              class="toggle-tab font-pixel"
+              [class.active]="heroVisualMode() === '3d'"
+              (click)="setHeroVisualMode('3d')"
+            >
+              <span>🎮 3D Voxel Core</span>
+            </button>
+            <button
+              type="button"
+              class="toggle-tab font-pixel"
+              [class.active]="heroVisualMode() === 'scenic'"
+              (click)="setHeroVisualMode('scenic')"
+            >
+              <span>🌄 Scenic Vista</span>
+            </button>
           </div>
-          <div class="metric-separator"></div>
-          <div class="metric-item">
-            <span class="metric-value font-pixel">60 FPS</span>
-            <span class="metric-label font-body">Real-Time Voxel Compute</span>
+
+          <!-- 3D Interactive WebGL Creeper Mode -->
+          @if (heroVisualMode() === '3d') {
+            <div class="hero-3d-container">
+              <app-developer-core></app-developer-core>
+            </div>
+          } @else {
+            <!-- Scenic Minecraft Render Mode -->
+            <div class="hero-landscape-container">
+              <img
+                src="/assets/images/hero-landscape.jpg"
+                alt="Minecraft Scenic Landscape with Steve, Dog, and Castle"
+                class="landscape-image"
+              />
+              <div class="scenic-caption font-pixel">
+                <span>OVERWORLD CITADEL // SEED: 7289104</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smooth Curved Wave Separator -->
+  <div class="curve-divider">
+    <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+      <path d="M0,0 C320,42 880,12 1200,32 L1200,48 L0,48 Z" fill="var(--canvas-bg)"></path>
+    </svg>
+  </div>
+
+  <!-- ========================================================================
+       2. ABOUT ME SECTION
+       ======================================================================== -->
+  <section class="about-block reveal-on-scroll" id="about">
+    <div class="about-grid">
+      <!-- Left: Visual Collage (Cabin + Inset Creeper + Pickaxe Watermark) -->
+      <div class="about-visual-col">
+        <div class="collage-stage">
+          <!-- Main Cabin Image Card -->
+          <div class="cabin-card">
+            <img
+              src="/assets/images/cabin.jpg"
+              alt="Cozy Wooden Minecraft Cabin with Lantern"
+              class="cabin-img"
+            />
           </div>
-          <div class="metric-separator"></div>
-          <div class="metric-item">
-            <span class="metric-value font-pixel">100%</span>
-            <span class="metric-label font-body">Creeper Stealth</span>
+
+          <!-- Overlapping Inset Creeper Card -->
+          <div class="creeper-inset-card" (click)="triggerCreeperSwell()" title="Click me! 🍃">
+            <img
+              src="/assets/images/creeper.jpg"
+              alt="Cute Creeper in Grass"
+              class="creeper-img"
+            />
+            <span class="creeper-peek-badge font-pixel">HELLO!</span>
+          </div>
+
+          <!-- Watermark Pickaxe Silhouette -->
+          <div class="pickaxe-watermark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="180" height="180">
+              <path
+                d="M48 8 C54 14, 56 22, 54 28 L46 36 L28 18 L36 10 C42 8, 46 8, 48 8 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              />
+              <line x1="28" y1="28" x2="8" y2="48" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              <rect x="6" y="46" width="6" height="6" fill="currentColor" />
+            </svg>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Interactive 3D Minecraft Creeper Component -->
-      <div class="hero-3d-col">
-        <app-developer-core></app-developer-core>
+      <!-- Right: About Description -->
+      <div class="about-text-col">
+        <span class="section-tag font-code">ABOUT ME</span>
+        <h2 class="about-heading font-pixel">A Creative Builder</h2>
+        <p class="about-paragraph font-body">
+          Designing, developing and bringing ideas to life, one block at a time.
+        </p>
+
+        <p class="about-subtext font-body">
+          From procedural voxel worlds and real-time WebGL engines to polished design systems, I combine creative imagination with engineering rigor to forge unforgettable digital journeys.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            <span class="pillar-title font-pixel">Spatial 3D &amp; WebGL Physics</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            <span class="pillar-title font-pixel">Reactive Angular Signals Architecture</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            <span class="pillar-title font-pixel">Pixel-Perfect Gaming Aesthetics</span>
+          </div>
+        </div>
+
+        <button type="button" class="know-more-btn font-pixel" (click)="scrollTo('projects')">
+          <span>Know More</span>
+          <span class="arrow-icon">→</span>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       2. MANIFESTO & PHILOSOPHY SECTION
+       3. FEATURED PROJECTS SECTION
        ======================================================================== -->
-  <section class="about-section section-padding" id="manifesto">
-    <div class="section-container about-grid">
-      <!-- Left: Creeper Composition Card -->
-      <div class="about-profile-col">
-        <div class="profile-composition-card pixel-card">
-          <div class="profile-header">
-            <div class="creeper-avatar-card">
-              <svg viewBox="0 0 16 16" class="creeper-avatar-face">
-                <rect width="16" height="16" fill="#65B82E" />
-                <rect x="2" y="3" width="3" height="3" fill="#101510" />
-                <rect x="11" y="3" width="3" height="3" fill="#101510" />
-                <rect x="6" y="6" width="4" height="4" fill="#101510" />
-                <rect x="4" y="8" width="2" height="6" fill="#101510" />
-                <rect x="10" y="8" width="2" height="6" fill="#101510" />
-                <rect x="6" y="10" width="4" height="2" fill="#101510" />
-              </svg>
-            </div>
-            <div class="profile-meta">
-              <h3 class="profile-name font-pixel">{{ portfolio.studioInfo.name }}</h3>
-              <span class="profile-title font-code">{{ portfolio.studioInfo.tagline }}</span>
-            </div>
-          </div>
+  <section class="featured-projects-block reveal-on-scroll" id="projects">
+    <div class="section-heading-wrap">
+      <h2 class="section-title font-pixel">FEATURED PROJECTS</h2>
+    </div>
 
-          <div class="philosophy-quote">
-            <span class="quote-glyph font-pixel">“</span>
-            <p class="quote-text font-body">
-              We channel the spirit of the Creeper: silent, calculated precision until the sudden release of explosive creative energy. Every voxel is intentional.
-            </p>
-          </div>
+    <!-- 4 Projects Row with Carousel Navigation Arrow -->
+    <div class="projects-carousel-container">
+      <div class="projects-grid">
+        @for (project of portfolio.projects(); track project.id) {
+          <article class="project-item-card" (click)="openProjectModal(project)">
+            <div class="project-img-frame">
+              <img [src]="project.image" [alt]="project.title" class="project-photo" />
+              <span class="project-category-chip font-pixel">{{ project.category }}</span>
+              <div class="project-hover-overlay">
+                <span class="inspect-text font-pixel">EXPLORE WORLD ↗</span>
+              </div>
+            </div>
 
-          <!-- Studio Principles -->
-          <div class="core-values-list">
-            <div class="value-item">
-              <span class="value-dot"></span>
-              <span class="value-title font-pixel">01 // STEALTH PRECISION</span>
+            <div class="project-caption">
+              <h3 class="project-item-title font-pixel">{{ project.title }}</h3>
+              <p class="project-item-subtitle font-body">{{ project.subtitle }}</p>
             </div>
-            <div class="value-item">
-              <span class="value-dot"></span>
-              <span class="value-title font-pixel">02 // VOLATILE CREATIVITY</span>
-            </div>
-            <div class="value-item">
-              <span class="value-dot"></span>
-              <span class="value-title font-pixel">03 // UNCOMPROMISING PIXEL PERFECTION</span>
-            </div>
-          </div>
+          </article>
+        }
+
+        <!-- Next / Explore Arrow Button -->
+        <div class="carousel-arrow-col">
+          <button
+            type="button"
+            class="btn-circle carousel-next-btn"
+            (click)="scrollTo('quote')"
+            title="Explore More Worlds"
+            aria-label="Next Projects"
+          >
+            <span>→</span>
+          </button>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Right: Manifesto Narrative -->
-      <div class="about-narrative-col">
-        <span class="section-prefix font-code">// 01. CREEPER MANIFESTO</span>
-        <h2 class="section-heading font-pixel">
-          Quiet Precision. Volatile Creative Impact.
+  <!-- ========================================================================
+       4. QUOTE / CALLOUT BANNER SECTION
+       ======================================================================== -->
+  <section class="quote-block reveal-on-scroll" id="quote">
+    <div class="quote-banner-card">
+      <div class="quote-content-wrapper">
+        <span class="quote-symbol font-pixel">“</span>
+        <h2 class="quote-text font-pixel">
+          Build small<br />
+          ideas into<br />
+          big worlds. <span class="quote-dash">—</span>
         </h2>
-
-        <div class="narrative-body font-body">
-          <p>
-            Born from the unmistakable aesthetic of the Minecraft Creeper, <strong>NEXORA VISIONARY</strong> crafts digital worlds that reject boring templates in favor of high-energy pixel artistry, kinetic Three.js WebGL physics, and atmospheric lighting.
-          </p>
-          <p>
-            By combining procedural voxel shaders, reactive Angular Signals telemetry, and authentic Minecraft audio cues, we build digital experiences that immerse visitors as active adventurers inside a living gaming universe.
-          </p>
-        </div>
-
-        <!-- Highlights Grid -->
-        <div class="about-highlights-grid">
-          <div class="highlight-box pixel-card">
-            <span class="highlight-number font-pixel">45%</span>
-            <span class="highlight-desc font-body">Payload optimization achieved on interactive WebGL voxel biomes</span>
-          </div>
-          <div class="highlight-box pixel-card">
-            <span class="highlight-number font-pixel">Sub-10ms</span>
-            <span class="highlight-desc font-body">Level-of-Detail voxel mesh compute across all responsive screens</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       3. FLAGSHIP CREATIONS (SELECTED WORLDS)
+       5. DESIGN SYSTEM & STYLEGUIDE SECTION (FROM COLLAGE BOTTOM)
        ======================================================================== -->
-  <section class="projects-section section-padding" id="creations">
-    <div class="section-container">
-      <div class="section-header-row">
-        <div>
-          <span class="section-prefix font-code">// 02. FLAGSHIP CREATIONS</span>
-          <h2 class="section-heading font-pixel">Selected Minecraft Voxel Worlds</h2>
-        </div>
+  <section class="design-system-block reveal-on-scroll" id="journal">
+    <div class="styleguide-panel">
+      <!-- Column 1: Color Palette -->
+      <div class="spec-col palette-spec">
+        <h4 class="spec-col-title font-code">COLOR PALETTE</h4>
+        <div class="palette-swatches-row">
+          <div class="swatch-card" (click)="copyColor('#6BAF5D', 'Primary Green')">
+            <div class="swatch-box" style="background-color: #6BAF5D;"></div>
+            <span class="swatch-code font-code">#6BAF5D</span>
+          </div>
 
-        <!-- Category Filters -->
-        <div class="category-filters" role="tablist">
-          @for (biome of biomeCategories; track biome) {
+          <div class="swatch-card" (click)="copyColor('#B57A4E', 'Secondary Brown')">
+            <div class="swatch-box" style="background-color: #B57A4E;"></div>
+            <span class="swatch-code font-code">#B57A4E</span>
+          </div>
+
+          <div class="swatch-card" (click)="copyColor('#F5E6D3', 'Cream')">
+            <div class="swatch-box" style="background-color: #F5E6D3;"></div>
+            <span class="swatch-code font-code">#F5E6D3</span>
+          </div>
+
+          <div class="swatch-card" (click)="copyColor('#A7D8FF', 'Light Blue')">
+            <div class="swatch-box" style="background-color: #A7D8FF;"></div>
+            <span class="swatch-code font-code">#A7D8FF</span>
+          </div>
+
+          <div class="swatch-card" (click)="copyColor('#F9FAFB', 'Off White')">
+            <div class="swatch-box swatch-bordered" style="background-color: #F9FAFB;"></div>
+            <span class="swatch-code font-code">#F9FAFB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Typography -->
+      <div class="spec-col typo-spec">
+        <h4 class="spec-col-title font-code">TYPOGRAPHY</h4>
+        <div class="typo-items-group">
+          <div class="typo-row">
+            <span class="typo-sample font-pixel">Aa</span>
+            <div class="typo-details">
+              <span class="typo-family font-pixel">Minecraftia</span>
+              <span class="typo-role font-body">(Headings)</span>
+            </div>
+          </div>
+
+          <div class="typo-row">
+            <span class="typo-sample font-body typo-bold">Aa</span>
+            <div class="typo-details">
+              <span class="typo-family font-body typo-semibold">Inter</span>
+              <span class="typo-role font-body">(Body &amp; UI)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: UI Components -->
+      <div class="spec-col ui-spec">
+        <h4 class="spec-col-title font-code">UI COMPONENTS</h4>
+        <div class="ui-samples-group">
+          <div class="ui-buttons-preview">
             <button
               type="button"
-              class="filter-tab-btn font-pixel"
-              [class.active]="selectedBiome() === biome"
-              (click)="setBiomeFilter(biome)"
+              class="btn-pill-primary comp-btn-demo"
+              (click)="showToast('Primary Button clicked! ✨')"
             >
-              {{ biome }}
+              <span>Primary Button</span>
+              <span class="arrow-icon">→</span>
             </button>
-          }
-        </div>
-      </div>
 
-      <!-- Creations Grid -->
-      <div class="projects-showcase-grid">
-        @for (project of filteredProjects(); track project.id) {
-          <article class="project-showcase-card pixel-card">
-            <!-- Project Image Banner -->
-            <div class="project-media-wrapper" (click)="openProjectModal(project)">
-              <img [src]="project.image" [alt]="project.title" class="project-preview-img" />
-              <div class="project-media-overlay">
-                <span class="btn-minecraft inspect-btn font-pixel">INSPECT WORLD ↗</span>
-              </div>
-              <span class="project-category-badge font-pixel">{{ project.category }}</span>
-            </div>
-
-            <!-- Project Content -->
-            <div class="project-content">
-              <div class="project-meta-row">
-                <span class="project-metric font-code">{{ project.metrics }}</span>
-                <span class="project-year font-code">{{ project.completionYear }}</span>
-              </div>
-
-              <span class="project-client font-pixel">{{ project.client }}</span>
-
-              <h3 class="project-title font-pixel" (click)="openProjectModal(project)">
-                {{ project.title }}
-              </h3>
-
-              <p class="project-desc font-body">
-                {{ project.description }}
-              </p>
-
-              <!-- Tags -->
-              <div class="project-tags">
-                @for (tag of project.tags; track tag) {
-                  <span class="tech-tag font-pixel">{{ tag }}</span>
-                }
-              </div>
-
-              <!-- Action Links -->
-              <div class="project-actions">
-                <a
-                  [href]="project.demoUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link-btn font-pixel"
-                >
-                  <span>Launch Biome</span>
-                  <span class="arrow-glyph">↗</span>
-                </a>
-                <a
-                  [href]="project.githubUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link-btn secondary font-pixel"
-                >
-                  <span>Redstone Specs</span>
-                  <span class="arrow-glyph">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       4. BIOME LABS (DISCIPLINES & CAPABILITIES)
-       ======================================================================== -->
-  <section class="tech-section section-padding" id="biomes">
-    <div class="section-container">
-      <div class="section-header-centered">
-        <span class="section-prefix font-code">// 03. BIOME CAPABILITIES</span>
-        <h2 class="section-heading font-pixel">Voxel Engineering &amp; Crafting Tiers</h2>
-        <p class="section-subheading font-body">
-          Our specialized disciplines span real-time 3D voxel graphics, redstone reactive signals, and indestructible cloud architecture.
-        </p>
-
-        <!-- Biome Tier Tabs -->
-        <div class="tech-filter-tabs">
-          @for (tier of skillTiers; track tier) {
             <button
               type="button"
-              class="tech-tab-btn font-pixel"
-              [class.active]="selectedTier() === tier"
-              (click)="setTierFilter(tier)"
+              class="btn-pill-secondary comp-btn-demo"
+              (click)="showToast('Secondary Button clicked! ✨')"
             >
-              {{ tier }}
+              <span>Secondary</span>
             </button>
-          }
-        </div>
-      </div>
-
-      <!-- Skills Cards Grid -->
-      <div class="skills-showcase-grid">
-        @for (skill of filteredBiomeSkills(); track skill.name) {
-          <div class="skill-card pixel-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-box">
-                <span class="skill-icon-bullet">{{ skill.icon }}</span>
-              </div>
-              <div class="skill-meta">
-                <h4 class="skill-name font-pixel">{{ skill.name }}</h4>
-                <span class="skill-domain font-code">{{ skill.category }} • {{ skill.experience }}</span>
-              </div>
-            </div>
-
-            <p class="skill-highlight font-body">
-              {{ skill.highlight }}
-            </p>
-
-            <div class="skill-tier-footer">
-              <span class="tier-badge font-pixel">
-                TIER PROFICIENCY: {{ skill.proficiency }}%
-              </span>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       5. CHRONICLES & TRAJECTORY (MILESTONES)
-       ======================================================================== -->
-  <section class="experience-section section-padding" id="chronicles">
-    <div class="section-container experience-grid">
-      <!-- Left: Chronicles Timeline -->
-      <div class="timeline-col">
-        <span class="section-prefix font-code">// 04. WORLD CHRONICLES</span>
-        <h2 class="section-heading font-pixel">Territorial Advancements &amp; Milestones</h2>
-
-        <div class="timeline-container">
-          @for (item of portfolio.chronicles(); track item.title) {
-            <div class="timeline-item pixel-card">
-              <div class="timeline-indicator">
-                <div class="indicator-dot"></div>
-                <div class="indicator-line"></div>
-              </div>
-
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <span class="timeline-period font-code">{{ item.period }} • {{ item.biome }}</span>
-                  <h3 class="timeline-role font-pixel">{{ item.title }}</h3>
-                </div>
-
-                <p class="timeline-desc font-body">{{ item.impact }}</p>
-
-                <ul class="timeline-achievements font-body">
-                  @for (del of item.deliverables; track del) {
-                    <li>{{ del }}</li>
-                  }
-                </ul>
-
-                <div class="timeline-tags">
-                  @for (block of item.blockTypes; track block) {
-                    <span class="tech-tag font-pixel">{{ block }}</span>
-                  }
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-
-      <!-- Right: Voxel Standards -->
-      <div class="education-col">
-        <span class="section-prefix font-code">// STANDARDS</span>
-        <h2 class="section-heading font-pixel">Voxel Governance</h2>
-
-        <div class="education-cards">
-          <div class="edu-card pixel-card">
-            <span class="edu-period font-code">VOXEL STANDARD</span>
-            <h3 class="edu-degree font-pixel">60 FPS Real-Time Compute</h3>
-            <h4 class="edu-inst font-body">Decoupled Three.js WebGL Loops</h4>
-            <p class="edu-details font-body">
-              All 3D voxel scenes execute outside the Angular change detection zone, ensuring zero micro-stutters even during massive particle explosions.
-            </p>
           </div>
 
-          <div class="edu-card pixel-card">
-            <span class="edu-period font-code">CREEPER PALETTE GOVERNANCE</span>
-            <h3 class="edu-degree font-pixel">Dual-Contrast Modality</h3>
-            <h4 class="edu-inst font-body">WCAG AAA Compliance in Green</h4>
-            <p class="edu-details font-body">
-              Mathematically balanced contrast ratios between Creeper primary green (#65B82E), glowing lime (#8FE34B), and deep forest charcoal surfaces.
-            </p>
+          <div class="ui-controls-preview">
+            <button type="button" class="btn-circle" (click)="showToast('Previous ◀')" aria-label="Previous">←</button>
+            <button type="button" class="btn-circle" (click)="showToast('Next ▶')" aria-label="Next">→</button>
+            <button type="button" class="btn-circle" (click)="showToast('Play ▶')" aria-label="Play">▶</button>
+            <div class="spec-dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -555,254 +493,201 @@
   </section>
 
   <!-- ========================================================================
-       6. FIELD NOTES & RESEARCH (JOURNAL)
+       6. COMMISSION / CONTACT STATION SECTION
        ======================================================================== -->
-  <section class="journal-section section-padding" id="notes">
-    <div class="section-container">
-      <div class="section-header-centered">
-        <span class="section-prefix font-code">// 05. REDSTONE FIELD NOTES</span>
-        <h2 class="section-heading font-pixel">Technical Research from the Voxel Lab</h2>
-      </div>
-
-      <div class="articles-grid">
-        @for (art of portfolio.fieldNotes(); track art.id) {
-          <article class="article-card pixel-card">
-            <div class="article-meta font-code">
-              <span>{{ art.date }}</span>
-              <span>•</span>
-              <span>{{ art.readTime }}</span>
-            </div>
-
-            <h3 class="article-title font-pixel">{{ art.title }}</h3>
-            <p class="article-summary font-body">{{ art.summary }}</p>
-
-            <div class="article-tags">
-              @for (tag of art.tags; track tag) {
-                <span class="tech-tag font-pixel">{{ tag }}</span>
-              }
-            </div>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       7. SPAWN STATION / COMMISSION FORM (CONTACT)
-       ======================================================================== -->
-  <section class="contact-section section-padding" id="spawn">
-    <div class="section-container contact-wrapper pixel-card">
-      <!-- Left: Spawn Coordinates -->
-      <div class="contact-info-col">
-        <span class="section-prefix font-code">// 06. SPAWN TRANSMISSION</span>
-        <h2 class="section-heading font-pixel">Commission a Custom Minecraft Experience</h2>
-        <p class="contact-sub font-body">
-          NEXORA VISIONARY accepts world commissions each quarter for bespoke 3D spatial platforms, kinetic voxel installations, and gaming brand experiences.
+  <section class="contact-block reveal-on-scroll" id="contact">
+    <div class="contact-card">
+      <div class="contact-header">
+        <span class="section-tag font-code">COMMISSION STATION</span>
+        <h2 class="contact-title font-pixel">Ready to Build Your World?</h2>
+        <p class="contact-desc font-body">
+          Have an ambitious project, interactive 3D vision, or creative idea? Let's turn your vision into a living digital world.
         </p>
-
-        <div class="contact-channels">
-          <div class="channel-row">
-            <span class="channel-label font-code">SPAWN INQUIRIES</span>
-            <a [href]="'mailto:' + portfolio.studioInfo.email" class="channel-link font-pixel">
-              {{ portfolio.studioInfo.email }} ↗
-            </a>
-          </div>
-
-          <div class="channel-row">
-            <span class="channel-label font-code">REDSTONE LABS GITHUB</span>
-            <a [href]="portfolio.studioInfo.github" target="_blank" rel="noopener noreferrer" class="channel-link font-pixel">
-              github.com/E-Nat/web-I ↗
-            </a>
-          </div>
-
-          <div class="channel-row">
-            <span class="channel-label font-code">SPAWN COORDINATES</span>
-            <span class="channel-text font-body">{{ portfolio.studioInfo.location }}</span>
-          </div>
-
-          <div class="channel-row">
-            <span class="channel-label font-code">TRANSMISSION RESPONSE</span>
-            <span class="channel-text font-body">&lt; 24 Hours Guaranteed</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Right: Commission Transmission Form -->
-      <div class="contact-form-col">
-        @if (!contactSent()) {
-          <form class="glass-form" (submit)="submitContactForm(); $event.preventDefault()">
-            <div class="form-group">
-              <label for="form-builder" class="form-label font-pixel">BUILDER / BRAND NAME *</label>
+      @if (!contactSent()) {
+        <form class="contact-form" (submit)="submitContactForm(); $event.preventDefault()">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="form-name" class="field-label font-pixel">NAME / GUILD *</label>
               <input
                 type="text"
-                id="form-builder"
+                id="form-name"
                 name="builderName"
-                class="form-input font-body"
-                placeholder="Steve / Alex / Mojang Labs"
+                class="field-input font-body"
+                placeholder="Steve / Alex / Creator"
                 [(ngModel)]="contactModel.builderName"
                 required
               />
             </div>
 
-            <div class="form-group">
-              <label for="form-email" class="form-label font-pixel">DIRECT EMAIL *</label>
+            <div class="form-field">
+              <label for="form-email-input" class="field-label font-pixel">EMAIL *</label>
               <input
                 type="email"
-                id="form-email"
+                id="form-email-input"
                 name="email"
-                class="form-input font-body"
-                placeholder="builder@minecraft.net"
+                class="field-input font-body"
+                placeholder="creator@world.com"
                 [(ngModel)]="contactModel.email"
                 required
               />
             </div>
+          </div>
 
-            <div class="form-group">
-              <label for="form-scope" class="form-label font-pixel">DESIRED BIOME SCOPE</label>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="form-biome-select" class="field-label font-pixel">BIOME SCOPE</label>
               <select
-                id="form-scope"
+                id="form-biome-select"
                 name="biomeScope"
-                class="form-select font-body"
+                class="field-select font-body"
                 [(ngModel)]="contactModel.biomeScope"
               >
                 <option value="Plains Biome (Kinetic Architecture)">Plains Biome (Kinetic Architecture)</option>
                 <option value="Snowy Slopes (Citadel & Observatory)">Snowy Slopes (Citadel &amp; Observatory)</option>
-                <option value="Cherry Grove (Water Caustics Pavilion)">Cherry Grove (Water Caustics Pavilion)</option>
-                <option value="Nether Wastes (Telemetry Engine)">Nether Wastes (Telemetry Engine)</option>
-                <option value="Custom Terraformed World">Custom Terraformed Voxel World</option>
+                <option value="Cherry Grove (Water Caustics)">Cherry Grove (Water Caustics)</option>
+                <option value="Nether Cavern (Molten Telemetry)">Nether Cavern (Molten Telemetry)</option>
+                <option value="Custom Terraformed Voxel World">Custom Terraformed Voxel World</option>
               </select>
             </div>
 
-            <div class="form-group">
-              <label for="form-budget" class="form-label font-pixel">BLOCK BUDGET ESTIMATE</label>
+            <div class="form-field">
+              <label for="form-budget-select" class="field-label font-pixel">SCALE ESTIMATE</label>
               <select
-                id="form-budget"
+                id="form-budget-select"
                 name="blockBudget"
-                class="form-select font-body"
+                class="field-select font-body"
                 [(ngModel)]="contactModel.blockBudget"
               >
-                <option value="15,000 - 50,000 Blocks">15,000 - 50,000 Blocks (Medium Scale)</option>
+                <option value="15,000 - 50,000 Blocks">15,000 - 50,000 Blocks (Standard)</option>
                 <option value="50,000 - 150,000 Blocks">50,000 - 150,000 Blocks (Mega Build)</option>
-                <option value="Full World Generation">Full Custom World Generation</option>
+                <option value="Full World Experience">Full World Experience</option>
               </select>
             </div>
-
-            <div class="form-group">
-              <label for="form-message" class="form-label font-pixel">WORLD OUTLINE *</label>
-              <textarea
-                id="form-message"
-                name="message"
-                rows="4"
-                class="form-textarea font-body"
-                placeholder="Describe the biome mechanics, redstone requirements, lore, and visual atmosphere..."
-                [(ngModel)]="contactModel.message"
-                required
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="btn-minecraft w-full submit-btn"
-              [disabled]="contactSending()"
-            >
-              @if (contactSending()) {
-                <span>TRANSMITTING TO SPAWN...</span>
-              } @else {
-                <span>DISPATCH SPAWN BRIEF</span>
-                <span class="arrow-icon">→</span>
-              }
-            </button>
-          </form>
-        } @else {
-          <div class="contact-success-state">
-            <div class="success-glyph font-pixel">💥</div>
-            <h3 class="success-heading font-pixel">Brief Transmitted to Spawn!</h3>
-            <p class="success-desc font-body">
-              Your inquiry has been placed into the Creeper Spawn chest. A voxel architect will respond within 24 hours.
-            </p>
           </div>
-        }
-      </div>
+
+          <div class="form-field">
+            <label for="form-msg" class="field-label font-pixel">PROJECT BRIEF *</label>
+            <textarea
+              id="form-msg"
+              name="message"
+              rows="3"
+              class="field-textarea font-body"
+              placeholder="Describe what you want to build, tech requirements, or ideas..."
+              [(ngModel)]="contactModel.message"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill-primary submit-commission-btn" [disabled]="contactSending()">
+            @if (contactSending()) {
+              <span>TRANSMITTING BRIEF...</span>
+            } @else {
+              <span>Send Commission Brief</span>
+              <span class="arrow-icon">→</span>
+            }
+          </button>
+        </form>
+      } @else {
+        <div class="form-success-banner">
+          <span class="success-icon">🚀</span>
+          <h3 class="success-heading font-pixel">Commission Dispatched!</h3>
+          <p class="success-text font-body">
+            Thank you! Your project brief has been received. I'll get back to you within 24 hours.
+          </p>
+        </div>
+      }
     </div>
   </section>
 
   <!-- ========================================================================
-       8. COLOPHON & FOOTER
+       7. COLOPHON & FOOTER
        ======================================================================== -->
-  <footer class="portfolio-footer">
-    <div class="section-container footer-content">
-      <div class="footer-brand">
-        <div class="brand-monogram">
-          <svg viewBox="0 0 16 16" class="creeper-logo-sm">
-            <rect width="16" height="16" fill="#65B82E" />
-            <rect x="2" y="3" width="3" height="3" fill="#101510" />
-            <rect x="11" y="3" width="3" height="3" fill="#101510" />
-            <rect x="6" y="6" width="4" height="4" fill="#101510" />
-            <rect x="4" y="8" width="2" height="6" fill="#101510" />
-            <rect x="10" y="8" width="2" height="6" fill="#101510" />
-            <rect x="6" y="10" width="4" height="2" fill="#101510" />
+  <footer class="blockfolio-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-meta">
+        <div class="footer-logo">
+          <svg class="grass-block-icon" viewBox="0 0 32 32" width="24" height="24">
+            <polygon points="16,2 30,9 16,16 2,9" fill="#6BAF5D" />
+            <polygon points="16,16 30,9 30,23 16,30" fill="#8B5A2B" />
+            <polygon points="2,9 16,16 16,30 2,23" fill="#6D431D" />
           </svg>
+          <span class="brand-name font-pixel">Blockfolio</span>
         </div>
-        <div class="footer-text">
-          <span class="footer-name font-pixel">NEXORA VISIONARY</span>
-          <span class="footer-copy font-body">Minecraft Creeper Voxel Laboratory • 2026</span>
-        </div>
+        <p class="footer-copy font-body">
+          Crafted with the spirit of creativity, exploration and building new ideas.
+        </p>
       </div>
 
-      <div class="footer-nav">
-        <button type="button" class="font-pixel" (click)="scrollTo('home')">Spawn</button>
-        <button type="button" class="font-pixel" (click)="scrollTo('manifesto')">Manifesto</button>
-        <button type="button" class="font-pixel" (click)="scrollTo('creations')">Creations</button>
-        <button type="button" class="font-pixel" (click)="scrollTo('biomes')">Biome Labs</button>
-        <button type="button" class="font-pixel" (click)="scrollTo('spawn')">Transmit</button>
+      <div class="footer-nav-links">
+        <button type="button" class="footer-link font-body" (click)="scrollTo('home')">Home</button>
+        <button type="button" class="footer-link font-body" (click)="scrollTo('projects')">Projects</button>
+        <button type="button" class="footer-link font-body" (click)="scrollTo('about')">About</button>
+        <button type="button" class="footer-link font-body" (click)="scrollTo('journal')">Journal</button>
+        <button type="button" class="footer-link font-body" (click)="scrollTo('contact')">Contact</button>
       </div>
 
-      <button type="button" class="btn-minecraft-dark back-to-top-btn font-pixel" (click)="scrollTo('home')">
-        <span>↑ TOP</span>
-      </button>
+      <div class="footer-actions">
+        <a
+          href="https://github.com/E-Nat/web-I"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-pill-btn font-pixel"
+        >
+          <span>GitHub: E-Nat/web-I</span>
+          <span class="arrow-icon">↗</span>
+        </a>
+
+        <button type="button" class="btn-circle top-btn" (click)="scrollTo('home')" title="Back to Top">
+          <span>↑</span>
+        </button>
+      </div>
     </div>
   </footer>
-</main>
+</div>
 
 <!-- ==========================================================================
      PROJECT CASE STUDY MODAL
      ========================================================================== -->
 @if (activeModalProject()) {
   <div class="modal-backdrop" (click)="closeProjectModal()">
-    <div class="modal-window pixel-card" (click)="$event.stopPropagation()">
-      <button type="button" class="btn-minecraft-dark modal-close-btn" (click)="closeProjectModal()">✕</button>
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="btn-circle modal-close-btn" (click)="closeProjectModal()" aria-label="Close Modal">
+        ✕
+      </button>
 
-      <div class="modal-hero-img-wrap">
-        <img [src]="activeModalProject()!.image" [alt]="activeModalProject()!.title" class="modal-hero-img" />
-        <span class="modal-category-tag font-pixel">{{ activeModalProject()!.category }}</span>
+      <div class="modal-photo-wrap">
+        <img [src]="activeModalProject()!.image" [alt]="activeModalProject()!.title" class="modal-photo" />
+        <span class="modal-tag font-pixel">{{ activeModalProject()!.category }}</span>
       </div>
 
-      <div class="modal-body-content">
-        <div class="modal-header-meta font-code">
+      <div class="modal-details">
+        <div class="modal-meta-bar font-code">
           <span>{{ activeModalProject()!.metrics }}</span>
-          <span>// GUILD: {{ activeModalProject()!.client }}</span>
-          <span>// {{ activeModalProject()!.completionYear }}</span>
+          <span>•</span>
+          <span>YEAR: {{ activeModalProject()!.completionYear }}</span>
         </div>
 
         <h2 class="modal-title font-pixel">{{ activeModalProject()!.title }}</h2>
         <h4 class="modal-subtitle font-code">{{ activeModalProject()!.subtitle }}</h4>
 
-        <p class="modal-description font-body">
+        <p class="modal-desc font-body">
           {{ activeModalProject()!.description }}
         </p>
 
-        <div class="modal-tech-tags">
+        <div class="modal-tags-row">
           @for (tag of activeModalProject()!.tags; track tag) {
-            <span class="tech-tag font-pixel">{{ tag }}</span>
+            <span class="modal-tech-tag font-pixel">{{ tag }}</span>
           }
         </div>
 
-        <div class="modal-action-row">
+        <div class="modal-actions-row">
           <a
             [href]="activeModalProject()!.demoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-minecraft"
+            class="btn-pill-primary"
           >
             <span>Launch World</span>
             <span class="arrow-icon">↗</span>
@@ -811,12 +696,46 @@
             [href]="activeModalProject()!.githubUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-minecraft-dark"
+            class="btn-pill-secondary"
           >
-            <span>Redstone Blueprint</span>
+            <span>View Source</span>
             <span class="arrow-icon">↗</span>
           </a>
         </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ==========================================================================
+     WATCH REEL MODAL
+     ========================================================================== -->
+@if (isReelOpen()) {
+  <div class="modal-backdrop" (click)="closeReelModal()">
+    <div class="modal-card reel-modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="btn-circle modal-close-btn" (click)="closeReelModal()" aria-label="Close Modal">
+        ✕
+      </button>
+
+      <div class="reel-video-container">
+        <img
+          src="/assets/images/hero-landscape.jpg"
+          alt="Blockfolio Reel Preview"
+          class="reel-poster-img"
+        />
+        <div class="reel-play-overlay">
+          <div class="reel-big-play-btn">
+            <span>▶</span>
+          </div>
+          <span class="reel-live-tag font-pixel">BLOCKFOLIO REEL // 2026 EDITION</span>
+        </div>
+      </div>
+
+      <div class="reel-meta-content">
+        <h3 class="reel-title font-pixel">Building Digital Worlds: The Creative Reel</h3>
+        <p class="reel-desc font-body">
+          Experience kinetic Three.js WebGL procedural landscapes, Minecraft-inspired voxel physics, and interactive frontend architecture in motion.
+        </p>
       </div>
     </div>
   </div>

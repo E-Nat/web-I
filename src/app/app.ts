@@ -5,11 +5,12 @@ import {
   computed,
   HostListener,
   OnInit,
+  AfterViewInit,
   PLATFORM_ID
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PortfolioService, Project, BiomeLabSkill } from './services/portfolio.service';
+import { PortfolioService, Project } from './services/portfolio.service';
 import { SoundService } from './services/sound.service';
 import { DeveloperCoreComponent } from './components/developer-core/developer-core';
 
@@ -20,33 +21,36 @@ import { DeveloperCoreComponent } from './components/developer-core/developer-co
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements OnInit {
+export class App implements OnInit, AfterViewInit {
   public portfolio = inject(PortfolioService);
   public sound = inject(SoundService);
   private platformId = inject(PLATFORM_ID);
 
-  // Theme signal ('dark' | 'light')
-  public currentTheme = signal<'dark' | 'light'>('dark');
+  // Theme signal ('light' by default to match the Blockfolio design image, with 'dark' option)
+  public currentTheme = signal<'light' | 'dark'>('light');
 
   // Navigation state
   public activeSection = signal<string>('home');
   public isMobileMenuOpen = signal<boolean>(false);
   public isScrolled = signal<boolean>(false);
 
-  // Creations category filtering & modal
-  public selectedBiome = signal<string>('All Biomes');
-  public biomeCategories = ['All Biomes', 'Plains Biome', 'Snowy Slopes', 'Cherry Grove', 'Nether Wastes'];
-  public activeModalProject = signal<Project | null>(null);
+  // Hero visual mode: '3d' (Interactive Three.js Core) or 'scenic' (Minecraft Landscape)
+  public heroVisualMode = signal<'3d' | 'scenic'>('3d');
 
-  // Biome lab tier filtering
-  public selectedTier = signal<string>('All Tiers');
-  public skillTiers = ['All Tiers', 'Emerald Tier', 'Redstone Tier', 'Diamond Tier', 'Obsidian Tier', 'Lapis Tier'];
+  // Reel modal state
+  public isReelOpen = signal<boolean>(false);
+
+  // Project modal state
+  public activeModalProject = signal<Project | null>(null);
 
   // Toast notification
   public toastMessage = signal<string | null>(null);
   private toastTimer: any = null;
 
-  // Spawn station commission inquiry model
+  // Active color swatch in styleguide
+  public activePaletteColor = signal<string>('#6BAF5D');
+
+  // Commission inquiry form model
   public contactModel = {
     builderName: '',
     email: '',
@@ -57,55 +61,65 @@ export class App implements OnInit {
   public contactSending = signal<boolean>(false);
   public contactSent = signal<boolean>(false);
 
-  // Filtered projects computed
-  public filteredProjects = computed(() => {
-    const biome = this.selectedBiome();
-    const list = this.portfolio.projects();
-    if (biome === 'All Biomes') return list;
-    return list.filter(p => p.category === biome);
-  });
-
-  // Filtered biome skills computed
-  public filteredBiomeSkills = computed(() => {
-    const tier = this.selectedTier();
-    const list = this.portfolio.biomeSkills();
-    if (tier === 'All Tiers') return list;
-    return list.filter(s => s.category === tier);
-  });
-
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      const savedTheme = localStorage.getItem('nexora_creeper_theme') as 'dark' | 'light' | null;
+      const savedTheme = localStorage.getItem('blockfolio_theme') as 'light' | 'dark' | null;
       if (savedTheme) {
         this.setTheme(savedTheme);
       } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        this.setTheme(prefersDark ? 'dark' : 'dark');
+        // Default to light to match the Blockfolio reference image
+        this.setTheme('light');
       }
     }
   }
 
-  // Theme Toggle (Dark Forest vs. Daylight Meadow)
+  ngAfterViewInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.setupScrollObserver();
+    }
+  }
+
+  // Set up IntersectionObserver for scroll-reveal animations
+  private setupScrollObserver(): void {
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    const elements = document.querySelectorAll('.reveal-on-scroll');
+    elements.forEach(el => observer.observe(el));
+  }
+
+  // Theme Toggle (Light Meadow vs. Dark Forest)
   public toggleTheme(): void {
     this.sound.playClick();
     const next = this.currentTheme() === 'dark' ? 'light' : 'dark';
     this.setTheme(next);
-    this.showToast(next === 'dark' ? 'Deep Forest Biome Mode 🌲' : 'Daylight Meadow Biome Mode ☀️');
+    this.showToast(next === 'light' ? 'Light Meadow Theme ☀️' : 'Dark Forest Theme 🌲');
   }
 
-  private setTheme(theme: 'dark' | 'light'): void {
+  private setTheme(theme: 'light' | 'dark'): void {
     this.currentTheme.set(theme);
     if (isPlatformBrowser(this.platformId)) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('nexora_creeper_theme', theme);
+      localStorage.setItem('blockfolio_theme', theme);
     }
   }
 
-  // Smooth scroll navigation
+  // Smooth scroll navigation with mobile menu auto-close
   public scrollTo(sectionId: string): void {
     this.sound.playClick();
     this.activeSection.set(sectionId);
     this.isMobileMenuOpen.set(false);
+    this.unlockBodyScroll();
 
     if (isPlatformBrowser(this.platformId)) {
       const el = document.getElementById(sectionId);
@@ -115,43 +129,91 @@ export class App implements OnInit {
     }
   }
 
+  // Mobile menu drawer toggle
   public toggleMobileMenu(): void {
     this.sound.playClick();
-    this.isMobileMenuOpen.update(v => !v);
+    const next = !this.isMobileMenuOpen();
+    this.isMobileMenuOpen.set(next);
+
+    if (next) {
+      this.lockBodyScroll();
+    } else {
+      this.unlockBodyScroll();
+    }
+  }
+
+  private lockBodyScroll(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  private unlockBodyScroll(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.style.overflow = '';
+    }
   }
 
   // Audio FX toggle
   public toggleSound(): void {
     const enabled = this.sound.toggleSound();
-    this.showToast(enabled ? 'Minecraft Audio FX Enabled 🔊' : 'Audio FX Muted 🔇');
+    this.showToast(enabled ? 'Audio FX Enabled 🔊' : 'Audio FX Muted 🔇');
   }
 
-  // Filter setters
-  public setBiomeFilter(biome: string): void {
+  // Hero visual toggle (3D Core vs Scenic Landscape)
+  public setHeroVisualMode(mode: '3d' | 'scenic'): void {
     this.sound.playPop();
-    this.selectedBiome.set(biome);
+    this.heroVisualMode.set(mode);
   }
 
-  public setTierFilter(tier: string): void {
+  // Copy Color Hex & show toast
+  public copyColor(hex: string, label: string): void {
     this.sound.playPop();
-    this.selectedTier.set(tier);
+    this.activePaletteColor.set(hex);
+    if (isPlatformBrowser(this.platformId)) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hex);
+      }
+    }
+    this.showToast(`Copied ${label} (${hex}) to clipboard! 📋`);
   }
 
-  // Project Modal
+  // Project modal
   public openProjectModal(project: Project): void {
     this.sound.playPop();
     this.activeModalProject.set(project);
+    this.lockBodyScroll();
   }
 
   public closeProjectModal(): void {
     this.sound.playClick();
     this.activeModalProject.set(null);
+    this.unlockBodyScroll();
+  }
+
+  // Watch reel modal
+  public openReelModal(): void {
+    this.sound.playPop();
+    this.isReelOpen.set(true);
+    this.lockBodyScroll();
+  }
+
+  public closeReelModal(): void {
+    this.sound.playClick();
+    this.isReelOpen.set(false);
+    this.unlockBodyScroll();
+  }
+
+  // Creeper playful click reaction
+  public triggerCreeperSwell(): void {
+    this.sound.playExplode();
+    this.showToast('Creeper peeked from the grass! 🍃');
   }
 
   // Spawn station commission submission
   public submitContactForm(): void {
     if (!this.contactModel.builderName || !this.contactModel.email || !this.contactModel.message) {
-      this.showToast('Please provide your Builder Name, Email, and Project Details.');
+      this.showToast('Please fill out your Builder Name, Email, and Project Details.');
       return;
     }
 
@@ -161,7 +223,7 @@ export class App implements OnInit {
     setTimeout(() => {
       this.contactSending.set(false);
       this.contactSent.set(true);
-      this.showToast('Transmission delivered to Creeper Spawn Station! 💥');
+      this.showToast('Commission dispatched to Blockfolio Guild! 🚀');
 
       setTimeout(() => {
         this.contactModel = {
@@ -173,7 +235,7 @@ export class App implements OnInit {
         };
         this.contactSent.set(false);
       }, 3500);
-    }, 1000);
+    }, 900);
   }
 
   // Toast notification helper
@@ -188,15 +250,15 @@ export class App implements OnInit {
   @HostListener('window:scroll')
   public onWindowScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.isScrolled.set(window.scrollY > 40);
+      this.isScrolled.set(window.scrollY > 30);
 
       // Section tracking
-      const sections = ['home', 'manifesto', 'creations', 'biomes', 'chronicles', 'notes', 'spawn'];
+      const sections = ['home', 'about', 'projects', 'quote', 'journal', 'contact'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 240 && rect.bottom >= 240) {
+          if (rect.top <= 240 && rect.bottom >= 140) {
             this.activeSection.set(id);
             break;
           }
@@ -208,6 +270,10 @@ export class App implements OnInit {
   @HostListener('document:keydown.escape')
   public onEsc(): void {
     if (this.activeModalProject()) this.closeProjectModal();
-    if (this.isMobileMenuOpen()) this.isMobileMenuOpen.set(false);
+    if (this.isReelOpen()) this.closeReelModal();
+    if (this.isMobileMenuOpen()) {
+      this.isMobileMenuOpen.set(false);
+      this.unlockBodyScroll();
+    }
   }
 }
