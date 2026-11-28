@@ -10,7 +10,14 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PortfolioService, Project } from './services/portfolio.service';
+import {
+  PortfolioService,
+  MinecraftCharacter,
+  MinecraftBiome,
+  MinecraftMob,
+  MinecraftBlock,
+  MinecraftAdventure
+} from './services/portfolio.service';
 import { SoundService } from './services/sound.service';
 import { DeveloperCoreComponent } from './components/developer-core/developer-core';
 
@@ -26,49 +33,76 @@ export class App implements OnInit, AfterViewInit {
   public sound = inject(SoundService);
   private platformId = inject(PLATFORM_ID);
 
-  // Theme signal ('light' by default to match the Blockfolio design image, with 'dark' option)
-  public currentTheme = signal<'light' | 'dark'>('light');
+  // Environmental Theme: 'dark' (Deep Forest / Nether Night) vs 'light' (Daylight Meadow)
+  public currentTheme = signal<'dark' | 'light'>('dark');
 
-  // Navigation state
-  public activeSection = signal<string>('home');
+  // Navigation tracking
+  public activeSection = signal<string>('world');
   public isMobileMenuOpen = signal<boolean>(false);
   public isScrolled = signal<boolean>(false);
 
-  // Hero visual mode: '3d' (Interactive Three.js Core) or 'scenic' (Minecraft Landscape)
-  public heroVisualMode = signal<'3d' | 'scenic'>('3d');
+  // 1. Characters Showcase State
+  public selectedCharacter = signal<MinecraftCharacter | null>(null);
 
-  // Reel modal state
-  public isReelOpen = signal<boolean>(false);
+  // 2. Biomes Explorer Filter & Modal
+  public biomeCategories = ['All Biomes', 'Overworld', 'Nether'];
+  public selectedBiomeFilter = signal<string>('All Biomes');
+  public activeModalBiome = signal<MinecraftBiome | null>(null);
 
-  // Project modal state
-  public activeModalProject = signal<Project | null>(null);
+  // 3. Creatures Bestiary Filter
+  public mobCategories = ['All Mobs', 'Hostile', 'Neutral', 'Passive', 'Guardian'];
+  public selectedMobFilter = signal<string>('All Mobs');
+  public inspectedMob = signal<MinecraftMob | null>(null);
+
+  // 4. Iconic Blocks Compendium
+  public selectedBlock = signal<MinecraftBlock | null>(null);
+
+  // 5. Adventures Modal
+  public activeModalAdventure = signal<MinecraftAdventure | null>(null);
 
   // Toast notification
   public toastMessage = signal<string | null>(null);
   private toastTimer: any = null;
 
-  // Active color swatch in styleguide
-  public activePaletteColor = signal<string>('#6BAF5D');
-
-  // Commission inquiry form model
-  public contactModel = {
-    builderName: '',
-    email: '',
-    biomeScope: 'Plains Biome (Kinetic Architecture)',
-    blockBudget: '15,000 - 50,000 Blocks',
-    message: ''
+  // Expedition Dispatch Transmission Form model
+  public expeditionModel = {
+    adventurerName: '',
+    channel: '',
+    biome: 'Plains Biome',
+    scale: 'Standard World Exploration',
+    brief: ''
   };
-  public contactSending = signal<boolean>(false);
-  public contactSent = signal<boolean>(false);
+  public expeditionSending = signal<boolean>(false);
+  public expeditionSent = signal<boolean>(false);
+
+  // Computed Biome List
+  public filteredBiomes = computed(() => {
+    const filter = this.selectedBiomeFilter();
+    const list = this.portfolio.biomes();
+    if (filter === 'All Biomes') return list;
+    return list.filter(b => b.dimension === filter);
+  });
+
+  // Computed Creatures List
+  public filteredCreatures = computed(() => {
+    const filter = this.selectedMobFilter();
+    const list = this.portfolio.creatures();
+    if (filter === 'All Mobs') return list;
+    return list.filter(m => m.category === filter);
+  });
 
   ngOnInit(): void {
+    // Set initial character and block selection
+    this.selectedCharacter.set(this.portfolio.characters()[0]);
+    this.selectedBlock.set(this.portfolio.blocks()[0]);
+    this.inspectedMob.set(this.portfolio.creatures()[0]);
+
     if (isPlatformBrowser(this.platformId)) {
-      const savedTheme = localStorage.getItem('blockfolio_theme') as 'light' | 'dark' | null;
+      const savedTheme = localStorage.getItem('nexora_universe_theme') as 'dark' | 'light' | null;
       if (savedTheme) {
         this.setTheme(savedTheme);
       } else {
-        // Default to light to match the Blockfolio reference image
-        this.setTheme('light');
+        this.setTheme('dark');
       }
     }
   }
@@ -79,7 +113,7 @@ export class App implements OnInit, AfterViewInit {
     }
   }
 
-  // Set up IntersectionObserver for scroll-reveal animations
+  // Scroll reveal observer
   private setupScrollObserver(): void {
     if (!('IntersectionObserver' in window)) return;
 
@@ -98,23 +132,23 @@ export class App implements OnInit, AfterViewInit {
     elements.forEach(el => observer.observe(el));
   }
 
-  // Theme Toggle (Light Meadow vs. Dark Forest)
+  // Theme Toggle: Deep Forest Night vs Daylight Meadow
   public toggleTheme(): void {
     this.sound.playClick();
     const next = this.currentTheme() === 'dark' ? 'light' : 'dark';
     this.setTheme(next);
-    this.showToast(next === 'light' ? 'Light Meadow Theme ☀️' : 'Dark Forest Theme 🌲');
+    this.showToast(next === 'dark' ? 'Deep Forest Realm 🌲' : 'Daylight Meadow Realm ☀️');
   }
 
-  private setTheme(theme: 'light' | 'dark'): void {
+  private setTheme(theme: 'dark' | 'light'): void {
     this.currentTheme.set(theme);
     if (isPlatformBrowser(this.platformId)) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('blockfolio_theme', theme);
+      localStorage.setItem('nexora_universe_theme', theme);
     }
   }
 
-  // Smooth scroll navigation with mobile menu auto-close
+  // Smooth scroll navigation
   public scrollTo(sectionId: string): void {
     this.sound.playClick();
     this.activeSection.set(sectionId);
@@ -129,7 +163,7 @@ export class App implements OnInit, AfterViewInit {
     }
   }
 
-  // Mobile menu drawer toggle
+  // Mobile drawer toggle
   public toggleMobileMenu(): void {
     this.sound.playClick();
     const next = !this.isMobileMenuOpen();
@@ -157,85 +191,97 @@ export class App implements OnInit, AfterViewInit {
   // Audio FX toggle
   public toggleSound(): void {
     const enabled = this.sound.toggleSound();
-    this.showToast(enabled ? 'Audio FX Enabled 🔊' : 'Audio FX Muted 🔇');
+    this.showToast(enabled ? 'Minecraft Audio FX Enabled 🔊' : 'Audio FX Muted 🔇');
   }
 
-  // Hero visual toggle (3D Core vs Scenic Landscape)
-  public setHeroVisualMode(mode: '3d' | 'scenic'): void {
+  // Character selection
+  public selectCharacter(char: MinecraftCharacter): void {
     this.sound.playPop();
-    this.heroVisualMode.set(mode);
-  }
-
-  // Copy Color Hex & show toast
-  public copyColor(hex: string, label: string): void {
-    this.sound.playPop();
-    this.activePaletteColor.set(hex);
-    if (isPlatformBrowser(this.platformId)) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(hex);
-      }
+    this.selectedCharacter.set(char);
+    if (char.id === 'creeper') {
+      this.sound.playExplode();
+    } else if (char.id === 'enderman') {
+      this.sound.playTeleport();
     }
-    this.showToast(`Copied ${label} (${hex}) to clipboard! 📋`);
   }
 
-  // Project modal
-  public openProjectModal(project: Project): void {
+  // Biome inspection modal
+  public openBiomeModal(biome: MinecraftBiome): void {
     this.sound.playPop();
-    this.activeModalProject.set(project);
+    this.activeModalBiome.set(biome);
     this.lockBodyScroll();
   }
 
-  public closeProjectModal(): void {
+  public closeBiomeModal(): void {
     this.sound.playClick();
-    this.activeModalProject.set(null);
+    this.activeModalBiome.set(null);
     this.unlockBodyScroll();
   }
 
-  // Watch reel modal
-  public openReelModal(): void {
+  // Adventure inspection modal
+  public openAdventureModal(adv: MinecraftAdventure): void {
     this.sound.playPop();
-    this.isReelOpen.set(true);
+    this.activeModalAdventure.set(adv);
     this.lockBodyScroll();
   }
 
-  public closeReelModal(): void {
+  public closeAdventureModal(): void {
     this.sound.playClick();
-    this.isReelOpen.set(false);
+    this.activeModalAdventure.set(null);
     this.unlockBodyScroll();
   }
 
-  // Creeper playful click reaction
+  // Mob selection
+  public inspectMob(mob: MinecraftMob): void {
+    this.sound.playPop();
+    this.inspectedMob.set(mob);
+    if (mob.category === 'Hostile') {
+      this.sound.playExplode();
+    } else if (mob.category === 'Neutral') {
+      this.sound.playTeleport();
+    }
+    this.showToast(`Encountered ${mob.name}! ${mob.specialAbility}`);
+  }
+
+  // Block selection
+  public selectBlock(block: MinecraftBlock): void {
+    this.sound.playBlockPlace();
+    this.selectedBlock.set(block);
+    this.showToast(`Inspecting ${block.name} (Hardness: ${block.hardness}) 🧱`);
+  }
+
+  // Creeper playful trigger
   public triggerCreeperSwell(): void {
     this.sound.playExplode();
-    this.showToast('Creeper peeked from the grass! 🍃');
+    this.showToast('Creeper primed: Ssssss... BOOM! 💥');
   }
 
-  // Spawn station commission submission
-  public submitContactForm(): void {
-    if (!this.contactModel.builderName || !this.contactModel.email || !this.contactModel.message) {
-      this.showToast('Please fill out your Builder Name, Email, and Project Details.');
+  // Expedition Dispatch Transmission Submission
+  public submitExpedition(): void {
+    if (!this.expeditionModel.adventurerName || !this.expeditionModel.channel || !this.expeditionModel.brief) {
+      this.showToast('Please provide your Adventurer Name, Communication Channel, and Quest Brief.');
       return;
     }
 
     this.sound.playSuccess();
-    this.contactSending.set(true);
+    this.expeditionSending.set(true);
 
     setTimeout(() => {
-      this.contactSending.set(false);
-      this.contactSent.set(true);
-      this.showToast('Commission dispatched to Blockfolio Guild! 🚀');
+      this.expeditionSending.set(false);
+      this.expeditionSent.set(true);
+      this.showToast('Expedition brief transmitted to NEXORA Spawn Station! ⚔️');
 
       setTimeout(() => {
-        this.contactModel = {
-          builderName: '',
-          email: '',
-          biomeScope: 'Plains Biome (Kinetic Architecture)',
-          blockBudget: '15,000 - 50,000 Blocks',
-          message: ''
+        this.expeditionModel = {
+          adventurerName: '',
+          channel: '',
+          biome: 'Plains Biome',
+          scale: 'Standard World Exploration',
+          brief: ''
         };
-        this.contactSent.set(false);
-      }, 3500);
-    }, 900);
+        this.expeditionSent.set(false);
+      }, 4000);
+    }, 1000);
   }
 
   // Toast notification helper
@@ -250,15 +296,15 @@ export class App implements OnInit, AfterViewInit {
   @HostListener('window:scroll')
   public onWindowScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.isScrolled.set(window.scrollY > 30);
+      this.isScrolled.set(window.scrollY > 40);
 
       // Section tracking
-      const sections = ['home', 'about', 'projects', 'quote', 'journal', 'contact'];
+      const sections = ['world', 'characters', 'biomes', 'creatures', 'blocks', 'adventures'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 240 && rect.bottom >= 140) {
+          if (rect.top <= 260 && rect.bottom >= 160) {
             this.activeSection.set(id);
             break;
           }
@@ -269,8 +315,8 @@ export class App implements OnInit, AfterViewInit {
 
   @HostListener('document:keydown.escape')
   public onEsc(): void {
-    if (this.activeModalProject()) this.closeProjectModal();
-    if (this.isReelOpen()) this.closeReelModal();
+    if (this.activeModalBiome()) this.closeBiomeModal();
+    if (this.activeModalAdventure()) this.closeAdventureModal();
     if (this.isMobileMenuOpen()) {
       this.isMobileMenuOpen.set(false);
       this.unlockBodyScroll();

@@ -1,100 +1,82 @@
 /* ==========================================================================
-   BLOCKFOLIO — MINECRAFT CREATIVE PORTFOLIO DESIGN SYSTEM
-   Official Palette: #6BAF5D, #B57A4E, #F5E6D3, #A7D8FF, #F9FAFB
+   NEXORA VISIONARY — THE LIVING MINECRAFT UNIVERSE DESIGN SYSTEM
+   Colors: #65B82E, #183D19, #102610, #8FE34B, #C5F5A1, #F5E6D3, #F9FAFB
    ========================================================================== */
 
 :root,
-[data-theme='light'] {
-  /* Official Palette Swatches */
-  --palette-green: #6baf5d;
-  --palette-brown: #b57a4e;
-  --palette-cream: #f5e6d3;
-  --palette-blue: #a7d8ff;
-  --palette-offwhite: #f9fafb;
-
-  /* Creeper & Minecraft Accents */
-  --creeper-primary: #6baf5d;
+[data-theme='dark'] {
+  /* Official Minecraft Creeper & World Foundation */
+  --creeper-primary: #65b82e;
   --creeper-bright: #8fe34b;
   --creeper-dark: #183d19;
   --creeper-deep: #102610;
-  --creeper-black: #101510;
+  --creeper-black: #0c120c;
   --creeper-light: #c5f5a1;
-  --creeper-white: #f5f8f1;
+  --creeper-cream: #f5e6d3;
+  --creeper-white: #f9fafb;
   --creeper-tnt: #e53e3e;
-
-  /* Canvas & Layout Semantics (Daylight Meadow / Blockfolio Canvas) */
-  --canvas-bg: #f9fafb;
-  --canvas-surface: #ffffff;
-  --canvas-surface-elevated: #f4f6f4;
-  --canvas-border: rgba(107, 175, 93, 0.18);
-  --canvas-shadow: 0 25px 60px -15px rgba(16, 38, 16, 0.22);
-
-  --body-outer-bg: #1c3619;
-  --text-primary: #171717;
-  --text-secondary: #576355;
-  --text-muted: #7d8c7c;
-  --text-inverse: #ffffff;
-
-  --accent-primary: #6baf5d;
-  --accent-hover: #5aa14c;
-  --accent-glow: rgba(107, 175, 93, 0.35);
-
-  --border-subtle: rgba(107, 175, 93, 0.14);
-  --border-card: rgba(107, 175, 93, 0.2);
-  --border-pill: #d6e2d3;
-
-  --nav-bg: rgba(249, 250, 251, 0.92);
-  --nav-border: rgba(107, 175, 93, 0.2);
-
-  --pixel-shadow: 3px 3px 0px rgba(16, 38, 16, 0.18);
-  --pixel-shadow-sm: 2px 2px 0px rgba(16, 38, 16, 0.12);
-  --pixel-shadow-lg: 6px 6px 0px rgba(16, 38, 16, 0.25);
-}
-
-[data-theme='dark'] {
-  /* Official Palette Swatches */
-  --palette-green: #6baf5d;
-  --palette-brown: #b57a4e;
-  --palette-cream: #f5e6d3;
-  --palette-blue: #a7d8ff;
-  --palette-offwhite: #f9fafb;
+  --creeper-redstone: #ff2e2e;
 
   /* Dark Theme Semantics (Deep Forest / Nether Night) */
-  --creeper-primary: #6baf5d;
-  --creeper-bright: #8fe34b;
+  --bg-sky: #0b170b;
+  --bg-sky-gradient: linear-gradient(180deg, #070e07 0%, #0d1e0d 40%, #102610 80%, #143014 100%);
+  --bg-surface: rgba(16, 38, 16, 0.82);
+  --bg-surface-elevated: rgba(24, 61, 25, 0.75);
+  --bg-surface-glass: rgba(16, 38, 16, 0.88);
+
+  --text-primary: #f9fafb;
+  --text-secondary: #c5f5a1;
+  --text-muted: #8ca388;
+  --text-inverse: #101510;
+
+  --accent-primary: #65b82e;
+  --accent-hover: #8fe34b;
+  --accent-glow: rgba(143, 227, 75, 0.45);
+
+  --border-subtle: rgba(101, 184, 46, 0.22);
+  --border-card: rgba(143, 227, 75, 0.35);
+  --border-focus: #8fe34b;
+
+  --pixel-shadow: 4px 4px 0px rgba(0, 0, 0, 0.75);
+  --pixel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.6);
+  --pixel-shadow-lg: 6px 6px 0px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme='light'] {
+  --creeper-primary: #65b82e;
+  --creeper-bright: #52a122;
   --creeper-dark: #183d19;
   --creeper-deep: #102610;
   --creeper-black: #101510;
   --creeper-light: #c5f5a1;
-  --creeper-white: #f5f8f1;
+  --creeper-cream: #f5e6d3;
+  --creeper-white: #f9fafb;
   --creeper-tnt: #e53e3e;
+  --creeper-redstone: #d91b1b;
 
-  --canvas-bg: #111711;
-  --canvas-surface: #182218;
-  --canvas-surface-elevated: #202c20;
-  --canvas-border: rgba(143, 227, 75, 0.22);
-  --canvas-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+  /* Light Theme Semantics (Daylight Meadow Overworld) */
+  --bg-sky: #70b5ff;
+  --bg-sky-gradient: linear-gradient(180deg, #5c9ef0 0%, #89c4f4 35%, #bfe3f7 70%, #d8f1d8 100%);
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-elevated: rgba(245, 248, 241, 0.92);
+  --bg-surface-glass: rgba(255, 255, 255, 0.92);
 
-  --body-outer-bg: #090e09;
-  --text-primary: #f9fafb;
-  --text-secondary: #c5dac0;
-  --text-muted: #859c82;
-  --text-inverse: #101510;
+  --text-primary: #101510;
+  --text-secondary: #183d19;
+  --text-muted: #4e664c;
+  --text-inverse: #ffffff;
 
-  --accent-primary: #6baf5d;
-  --accent-hover: #8fe34b;
-  --accent-glow: rgba(143, 227, 75, 0.4);
+  --accent-primary: #65b82e;
+  --accent-hover: #52a122;
+  --accent-glow: rgba(101, 184, 46, 0.35);
 
-  --border-subtle: rgba(143, 227, 75, 0.15);
-  --border-card: rgba(143, 227, 75, 0.25);
-  --border-pill: rgba(143, 227, 75, 0.35);
+  --border-subtle: rgba(24, 61, 25, 0.16);
+  --border-card: rgba(101, 184, 46, 0.3);
+  --border-focus: #65b82e;
 
-  --nav-bg: rgba(17, 23, 17, 0.94);
-  --nav-border: rgba(143, 227, 75, 0.25);
-
-  --pixel-shadow: 3px 3px 0px rgba(0, 0, 0, 0.6);
-  --pixel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.4);
-  --pixel-shadow-lg: 6px 6px 0px rgba(0, 0, 0, 0.8);
+  --pixel-shadow: 4px 4px 0px rgba(16, 21, 16, 0.22);
+  --pixel-shadow-sm: 2px 2px 0px rgba(16, 21, 16, 0.15);
+  --pixel-shadow-lg: 6px 6px 0px rgba(16, 21, 16, 0.35);
 }
 
 :root {
@@ -105,13 +87,12 @@
   --font-code: 'Silkscreen', monospace;
 
   /* Dimensions & Radius */
-  --radius-xs: 4px;
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
-  --radius-canvas: clamp(22px, 3.5vw, 42px);
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-full: 9999px;
-  --max-width: 1260px;
+  --max-content-width: 1280px;
 }
 
 *,
@@ -133,36 +114,30 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--body-outer-bg);
-  background-image: 
-    linear-gradient(rgba(16, 38, 16, 0.55), rgba(16, 38, 16, 0.55)),
-    url('/assets/images/site-backdrop.jpg');
-  background-size: cover;
-  background-position: center;
+  background: var(--bg-sky-gradient);
   background-attachment: fixed;
-  background-repeat: no-repeat;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   max-width: 100vw;
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+  margin: 0;
+  padding: 0;
   min-height: 100vh;
-  padding: clamp(10px, 2.5vw, 28px);
+  position: relative;
+  transition: background 0.4s ease, color 0.4s ease;
 }
 
-/* Custom Scrollbar */
+/* Custom Minecraft Emerald Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--body-outer-bg);
+  background: var(--creeper-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--palette-green);
-  border: 2px solid var(--body-outer-bg);
-  border-radius: 4px;
+  background: var(--creeper-primary);
+  border: 2px solid var(--creeper-deep);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--creeper-bright);
@@ -189,173 +164,91 @@ body {
 }
 
 /* ==========================================================================
-   BLOCKFOLIO PILL & BUTTON STYLES (MATCHING DESIGN COLLAGE)
+   MINECRAFT BUTTON DESIGN SYSTEM (POLISHED & TACTILE)
    ========================================================================== */
-
-/* Primary Pill Button */
-.btn-pill-primary {
-  font-family: var(--font-body);
-  font-weight: 600;
+.btn-minecraft-primary {
+  font-family: var(--font-pixel);
+  background: var(--creeper-primary);
+  color: #ffffff;
+  padding: 11px 22px;
   font-size: 14.5px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--palette-green);
-  color: #ffffff;
-  padding: 11px 22px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 14px rgba(107, 175, 93, 0.38);
+  border: 2px solid #0c120c;
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    inset 2px 2px 0px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+    var(--pixel-shadow-sm);
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.16s ease;
   user-select: none;
   white-space: nowrap;
 
   &:hover {
-    background: #5baa4e;
+    background: var(--creeper-bright);
+    color: #0c120c;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(107, 175, 93, 0.5);
-    color: #ffffff;
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.6),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+      var(--pixel-shadow);
   }
 
   &:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 8px rgba(107, 175, 93, 0.3);
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset -2px -2px 0px rgba(255, 255, 255, 0.4),
+      inset 2px 2px 0px rgba(0, 0, 0, 0.4);
   }
 
-  .arrow-icon {
-    font-size: 15px;
+  .arrow-glyph {
+    font-size: 14px;
     transition: transform 0.2s ease;
   }
-  &:hover .arrow-icon {
+  &:hover .arrow-glyph {
     transform: translateX(3px);
   }
 }
 
-/* Secondary Pill Button */
-.btn-pill-secondary {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14.5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--canvas-surface);
+.btn-minecraft-secondary {
+  @extend .btn-minecraft-primary;
+  background: var(--bg-surface-elevated);
   color: var(--text-primary);
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  border: 1.5px solid var(--border-pill);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-  white-space: nowrap;
+  border-color: var(--border-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
   &:hover {
-    background: var(--palette-cream);
-    color: #171717;
-    border-color: var(--palette-brown);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  }
-
-  &:active {
-    transform: translateY(1px);
-  }
-
-  .play-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--palette-green);
+    background: var(--creeper-primary);
     color: #ffffff;
-    font-size: 11px;
-    line-height: 1;
-    padding-left: 2px;
+    border-color: #0c120c;
   }
 }
 
-/* Circular Icon Button (Arrows, Play, Controls) */
-.btn-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--canvas-surface);
-  color: var(--text-primary);
-  border: 1.5px solid var(--border-pill);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  cursor: pointer;
-  font-size: 16px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.btn-minecraft-outline {
+  @extend .btn-minecraft-primary;
+  background: transparent;
+  color: var(--creeper-bright);
+  border: 2px solid var(--creeper-primary);
+  box-shadow: var(--pixel-shadow-sm);
 
   &:hover {
-    background: var(--palette-green);
+    background: rgba(101, 184, 46, 0.2);
     color: #ffffff;
-    border-color: var(--palette-green);
-    transform: scale(1.08);
-    box-shadow: 0 4px 16px rgba(107, 175, 93, 0.4);
-  }
-
-  &:active {
-    transform: scale(0.96);
+    border-color: var(--creeper-bright);
   }
 }
 
-/* Legacy Minecraft Block button support */
-.btn-minecraft {
-  @extend .btn-pill-primary;
-}
-
-.btn-minecraft-dark {
-  @extend .btn-pill-secondary;
-}
-
-/* Pixel Card Base */
-.pixel-card {
-  background: var(--canvas-surface);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.08);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.14);
-    border-color: var(--palette-green);
-  }
-}
-
-/* Subtle Badge */
-.creeper-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  background: rgba(107, 175, 93, 0.12);
-  border: 1px solid var(--palette-green);
-  border-radius: var(--radius-full);
-  color: var(--palette-green);
-  font-family: var(--font-pixel);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* Scroll-triggered reveal animations */
+/* Scroll-triggered reveal */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 
   &.in-view {
     opacity: 1;
@@ -363,7 +256,7 @@ body {
   }
 }
 
-/* Reduced motion preference */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
