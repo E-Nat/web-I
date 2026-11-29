@@ -74,8 +74,10 @@ export class PortfolioService {
     universe: 'THE LIVING MINECRAFT UNIVERSE',
     tagline: 'Immersive Voxel Worlds, Iconic Characters & Living Biomes',
     location: 'Overworld Spawn Point // X: 128 Y: 64 Z: -256',
-    email: 'creeper@nexoravisionary.com',
+    email: 'soknyenat1@gmail.com',
     github: 'https://github.com/E-Nat/web-I',
+    linkedin: 'https://www.linkedin.com/in/sokny-enat-293307377/',
+    telegram: 'https://t.me/e_nat13',
     status: 'REALM_ENGINE // 60 FPS VOXEL COMPUTE // ACTIVE',
     manifesto:
       'We celebrate the boundless creativity of Minecraft: an infinite sandbox of procedural terrain, kinetic redstone logic, unforgettable characters, and atmospheric biomes brought to life in real-time WebGL.'
